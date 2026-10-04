@@ -27,16 +27,16 @@ Aşağıdaki tasarım üçünü de kapsar. Önce alt proje 1 spec'lenip uygulan�
 
 ## Mimari
 - Route grupları: mevcut sayfalar `src/app/(site)/` altına taşınır. Header/footer/consent kök `layout.tsx`'ten `(site)/layout.tsx`'e iner. Yeni `src/app/(panel)/` grubu kendi kabuğunu (logolu sidebar) kullanır. URL'ler değişmez.
-- Yeni rotalar: `/giris` (login), `/panel` (role göre yönlendirme), `/panel/agents` (owner|team), `/panel/ekip` (owner: davet ve roller), `/panel/musteri` (client).
+- Yeni rotalar: `/giris` (login), `/panel` (role göre yönlendirme), `/panel/agents` (owner|team), `/panel/ekip` (owner: davet ve roller), `/panel/musteri` (client), `/panel/sifre` (şifre belirleme), `/auth/confirm` (davet ve şifre sıfırlama bağlantısını doğrular).
 - Paketler: `@supabase/supabase-js` ve `@supabase/ssr`. Env: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (yalnızca sunucuda, sadece davet işlemi için).
 - `robots.ts`/`sitemap.ts`: `/panel` ve `/giris` hariç tutulur. Panel sayfalarına `noindex` eklenir.
 
 ## Erişim kontrolü (savunma katmanları)
 1. **`src/proxy.ts`** (Next 16'da middleware yerine geçiyor): `/panel/:path*` için Supabase oturumunu tazeler. Oturum yoksa `/giris`'e yönlendirir. Yalnızca hızlı ön filtredir, tek başına güvenceye sayılmaz.
-2. **`src/lib/auth/dal.ts`** (server-only data access layer): `getSession()`, `requireUser()` ve `requireRole(...roles)`. Rol bilgisi DB'deki `profiles.role` alanından okunur, JWT içindeki kullanıcı-düzenlenebilir metadata'ya güvenilmez. Yetkisiz kullanıcıda `notFound()` döner; sayfanın varlığı da sızdırılmaz.
-3. **Sayfa/layout:** `(panel)/panel/agents/layout.tsx` en başta `requireRole('owner','team')` çağırır, `musteri/layout.tsx` ise `requireRole('client')`.
-4. **API ve server action'lar:** her route handler ve `"use server"` fonksiyonu ilk satırda `requireRole` çağırır. Yetkisiz isteğe 404 (JSON) döner.
-5. **RLS (asıl güvence):** tüm tablolarda RLS açıktır. `public.current_role()` ve `public.current_org()` SECURITY DEFINER yardımcı fonksiyonları tanımlanır. İç tablolar (`agents`, `agent_tasks`, `approvals`, `reports`, `memories`, `activity_log`) yalnızca `current_role() in ('owner','team')` koşuluyla okunur ve yazılır. Müşteri tabloları client'a yalnızca `org_id = current_org()` satırlarını, iç ekibe hepsini gösterir.
+2. **`src/lib/auth/dal.ts`** (server-only data access layer): `getCurrentUser()`, `requireUser()`, `requireRole(roles)` ve route handler/action'lar için `userWithRole(roles)`. Rol bilgisi DB'deki `profiles.role` alanından okunur, JWT içindeki kullanıcı-düzenlenebilir metadata'ya güvenilmez. Yetkisiz kullanıcıda `notFound()` döner; sayfanın varlığı da sızdırılmaz.
+3. **Sayfa:** Next 16 dokümanına göre layout kontrolleri sayfa geçişinde yeniden çalışmaz. Bu yüzden her korumalı `page.tsx` en başta `requireRole` çağırır: Agents için `requireRole(["owner","team"])`, müşteri paneli için `requireRole(["client"])`. Panel layout'u yalnızca `requireUser()` ile sidebar'ı kurar.
+4. **API ve server action'lar:** her route handler ve `"use server"` fonksiyonu ilk satırda `userWithRole` ile kontrol yapar. Yetkisiz isteğe 404 (JSON) döner.
+5. **RLS (asıl güvence):** tüm tablolarda RLS açıktır. `public.app_role()`, `public.app_org()` ve `public.is_internal()` SECURITY DEFINER yardımcı fonksiyonları tanımlanır (`current_role` Postgres'te ayrılmış sözcük olduğu için kullanılmaz). İç tablolar (`agents`, `agent_tasks`, `approvals`, `reports`, `memories`, `activity_log`) yalnızca `is_internal()` koşuluyla okunur ve yazılır. Müşteri tabloları client'a yalnızca `org_id = app_org()` satırlarını, iç ekibe hepsini gösterir.
 6. **Menü:** sidebar linkleri sunucuda role göre üretilir. client'a Agents linki HTML'de hiç gönderilmez.
 
 ## Veri modeli (Supabase migration'ları `supabase/migrations/`)
