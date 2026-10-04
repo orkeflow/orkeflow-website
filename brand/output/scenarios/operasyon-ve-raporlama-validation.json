@@ -1,0 +1,37 @@
+{
+  "slug": "operasyon-ve-raporlama",
+  "files": [
+    {
+      "path": "brand\\output\\scenarios\\operasyon-ve-raporlama-4k-60fps.mp4",
+      "width": 3840,
+      "height": 2160,
+      "fps": 60,
+      "duration": 12,
+      "frames": 720,
+      "bytes": 2357517,
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "audio": false,
+      "faststart": true,
+      "full_decode": true,
+      "sha256": "80990a2c1cd03503a40f7f6685628d40f8b2030dfb95d2762a4f3213d91e7f55"
+    },
+    {
+      "path": "public\\media\\scenarios\\operasyon-ve-raporlama-1080p.mp4",
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "duration": 12,
+      "frames": 720,
+      "bytes": 839537,
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "audio": false,
+      "faststart": true,
+      "full_decode": true,
+      "sha256": "f56c874c4b7df7598a526a50e26dee64fb921095c687f36962fe8e2ad8ad215b"
+    }
+  ],
+  "loop_artwork_matches": true,
+  "generation": "Original Python/Pillow motion graphics, encoded with FFmpeg. No generative video model."
+}

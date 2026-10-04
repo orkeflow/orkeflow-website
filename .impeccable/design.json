@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-03T14:40:00.000Z",
+  "title": "Design System: Orkeflow",
+  "extensions": {
+    "colorMeta": {
+      "night": {
+        "role": "neutral",
+        "displayName": "Night Navy",
+        "canonical": "#070c18",
+        "tonalRamp": [
+          "#03060c",
+          "#070c18",
+          "#0b1222",
+          "#101a2d",
+          "#1a2740",
+          "#253247",
+          "#3a4a63",
+          "#52647f"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Raised Band",
+        "canonical": "#101a2d",
+        "tonalRamp": [
+          "#070c18",
+          "#0b1222",
+          "#101a2d",
+          "#16223a",
+          "#1d2c47",
+          "#253247",
+          "#33445f",
+          "#45587a"
+        ]
+      },
+      "flow-cyan": {
+        "role": "primary",
+        "displayName": "Flow Cyan",
+        "canonical": "#4ff0db",
+        "tonalRamp": [
+          "#0a3d37",
+          "#12665c",
+          "#1c9384",
+          "#2ec2ae",
+          "#4ff0db",
+          "#8af6e8",
+          "#bdfaf2",
+          "#e6fdfa"
+        ]
+      },
+      "process-blue": {
+        "role": "secondary",
+        "displayName": "Process Blue",
+        "canonical": "#4f8cff",
+        "tonalRamp": [
+          "#0d2147",
+          "#163a7a",
+          "#2456b3",
+          "#3a72e6",
+          "#4f8cff",
+          "#82aeff",
+          "#b6cfff",
+          "#e3edff"
+        ]
+      },
+      "agent-violet": {
+        "role": "tertiary",
+        "displayName": "Agent Violet",
+        "canonical": "#a078ff",
+        "tonalRamp": [
+          "#22134a",
+          "#3a227d",
+          "#5636b0",
+          "#7b55e0",
+          "#a078ff",
+          "#bea2ff",
+          "#dccbff",
+          "#f2ecff"
+        ]
+      },
+      "digital-white": {
+        "role": "neutral",
+        "displayName": "Digital White",
+        "canonical": "#f1f7ff"
+      },
+      "body-mist": {
+        "role": "neutral",
+        "displayName": "Body Mist",
+        "canonical": "#c4d0e0"
+      },
+      "secondary-gray": {
+        "role": "neutral",
+        "displayName": "Secondary Gray",
+        "canonical": "#91a2b9"
+      },
+      "ledger-rule": {
+        "role": "neutral",
+        "displayName": "Ledger Rule",
+        "canonical": "#253247"
+      },
+      "field-stroke": {
+        "role": "neutral",
+        "displayName": "Field Stroke",
+        "canonical": "#52647f"
+      },
+      "alert-coral": {
+        "role": "error",
+        "displayName": "Alert Coral",
+        "canonical": "#ff8f8f"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home H1 only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Inner page H1 and closing call to action."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings (H2)."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Ledger row names, list items, FAQ questions."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Page introductions in Body Mist."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, max 66ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Condensed column heads, meta, units and status cells; sentence case."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All state transitions: hover, FAQ expand, menu open, connector fill."
+      },
+      {
+        "name": "control-feedback",
+        "value": "160ms",
+        "purpose": "Colour and border changes on controls."
+      },
+      {
+        "name": "faq-expand",
+        "value": "320ms grid-template-rows",
+        "purpose": "Answer panels open and close."
+      },
+      {
+        "name": "connector-fill",
+        "value": "600ms scaleY",
+        "purpose": "Status board connector fills as a step completes."
+      },
+      {
+        "name": "flap-cascade",
+        "value": "26ms per character + 160ms settle",
+        "purpose": "Status cells flip left to right when the example runs; instant under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "routes-4col",
+        "value": "1200px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single clickable cyan: project request and other primary actions.",
+      "html": "<button class=\"ds-btn-primary\">Projenizi anlatın <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h15\"/><path d=\"m13 6 6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 4px; background: #4ff0db; color: #070c18; font: 500 16px/1.2 Barlow, Bahnschrift, system-ui, sans-serif; cursor: pointer; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), transform 120ms; } .ds-btn-primary:hover { background: #8af6e8; } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #4ff0db; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary actions beside a primary button.",
+      "html": "<button class=\"ds-btn-ghost\">Çözümleri inceleyin</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid #52647f; border-radius: 4px; background: transparent; color: #f1f7ff; font: 500 16px/1.2 Barlow, Bahnschrift, system-ui, sans-serif; cursor: pointer; transition: border-color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-ghost:hover { border-color: #4ff0db; } .ds-btn-ghost:focus-visible { outline: 2px solid #4ff0db; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled field with hint; label always above.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">İş e-postası <em>(zorunlu)</em></span><input class=\"ds-input\" type=\"email\"></label>",
+      "css": ".ds-field { display: grid; gap: 8px; font-family: Barlow, Bahnschrift, system-ui, sans-serif; color: #f1f7ff; } .ds-field-label { font-weight: 500; } .ds-field-label em { font-style: normal; font-weight: 400; color: #91a2b9; font-size: 0.9em; } .ds-input { min-height: 48px; padding: 11px 14px; border: 1px solid #52647f; border-radius: 4px; background: #0b1222; color: #f1f7ff; font: 400 16px/1.45 Barlow, system-ui, sans-serif; caret-color: #4ff0db; } .ds-input:hover { border-color: #6d7f9b; } .ds-input:focus-visible { outline: none; border-color: #4ff0db; box-shadow: 0 0 0 1px #4ff0db; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Toggle filters on the scenario and resource lists.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Tümü</button><button class=\"ds-chip\" aria-pressed=\"false\">Müşteri desteği</button></div>",
+      "css": ".ds-chips { display: flex; gap: 8px; flex-wrap: wrap; } .ds-chip { min-height: 44px; padding: 0 16px; border: 1px solid #52647f; border-radius: 999px; background: transparent; color: #c4d0e0; font: 400 15.6px Barlow, system-ui, sans-serif; cursor: pointer; transition: border-color 160ms, background-color 160ms, color 160ms; } .ds-chip:hover { border-color: #4ff0db; color: #f1f7ff; } .ds-chip[aria-pressed=\"true\"] { background: #4ff0db; border-color: #4ff0db; color: #070c18; } .ds-chip:focus-visible { outline: 2px solid #4ff0db; outline-offset: 3px; }"
+    },
+    {
+      "name": "Example Tag",
+      "kind": "chip",
+      "refersTo": "tag-example",
+      "description": "Mandatory marker on every example scenario and simulation.",
+      "html": "<span class=\"ds-tag\">Örnek senaryo</span>",
+      "css": ".ds-tag { display: inline-flex; padding: 3px 10px 4px; border: 1px solid #3a2f66; border-radius: 999px; background: #120f2a; color: #c8b3ff; font: 500 14px 'Barlow Semi Condensed', 'Bahnschrift SemiCondensed', sans-serif; }"
+    },
+    {
+      "name": "Flow Connector",
+      "kind": "custom",
+      "description": "The one connector geometry: input ring, line, processing node, line, outcome ring.",
+      "html": "<span class=\"ds-connector\" aria-hidden=\"true\"><span class=\"ds-ring ds-in\"></span><span class=\"ds-seg ds-seg-in\"></span><span class=\"ds-ring ds-filled ds-process\"></span><span class=\"ds-seg ds-seg-out\"></span><span class=\"ds-ring ds-agent\"></span></span>",
+      "css": ".ds-connector { display: flex; align-items: center; width: 220px; min-height: 32px; } .ds-ring { width: 9px; height: 9px; border: 1.5px solid currentColor; border-radius: 50%; flex: none; } .ds-filled { background: currentColor; } .ds-in { color: #4ff0db; } .ds-process { color: #4f8cff; } .ds-agent { color: #a078ff; } .ds-seg { flex: 1; height: 1px; } .ds-seg-in { background: #4ff0db; } .ds-seg-out { background: #a078ff; }"
+    },
+    {
+      "name": "Status Cell",
+      "kind": "custom",
+      "refersTo": "status-cell",
+      "description": "Ruled status cell on the interactive example board; the character flip is its split-flap device.",
+      "html": "<div class=\"ds-cells\"><span class=\"ds-cell\">Bekliyor</span><span class=\"ds-cell ds-active\">İşleniyor</span><span class=\"ds-cell ds-result\">Takip görevi hazır</span></div>",
+      "css": ".ds-cells { display: grid; gap: 14px; justify-items: start; background: #070c18; padding: 16px; } .ds-cell { min-width: 184px; padding-bottom: 5px; border-bottom: 1px solid #253247; color: #91a2b9; font: 500 17px 'Barlow Semi Condensed', 'Bahnschrift SemiCondensed', sans-serif; white-space: nowrap; } .ds-active { color: #4f8cff; border-bottom-color: #4f8cff; } .ds-result { color: #a078ff; border-bottom-color: #a078ff; }"
+    },
+    {
+      "name": "Continue Link",
+      "kind": "custom",
+      "refersTo": "link-continue",
+      "description": "Text link that continues a path; ink at rest, cyan arrow on hover/focus.",
+      "html": "<a class=\"ds-link\" href=\"#\"><span>Hizmetlerin tamamı</span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h15\"/><path d=\"m13 6 6 6-6 6\"/></svg></a>",
+      "css": ".ds-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #f1f7ff; font: 500 17px Barlow, system-ui, sans-serif; text-decoration: none; } .ds-link svg { transition: transform 200ms cubic-bezier(0.16,1,0.3,1), color 160ms; } .ds-link:hover span, .ds-link:focus-visible span { text-decoration: underline; text-decoration-color: #4ff0db; text-underline-offset: 0.22em; } .ds-link:hover svg, .ds-link:focus-visible svg { color: #4ff0db; transform: translateX(3px); } .ds-link:focus-visible { outline: 2px solid #4ff0db; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Process Ledger",
+    "overview": "Every surface is a ruled ledger of work. A repeated task appears as a row: what a team does by hand today on one side, the connected flow on the other, joined by one connector line that passes through the agent. The page is read the way an operations lead reads a status board: rows, columns, hairline rules, and a few lit connection points that show where the work is moving. Brand neon exists only to show flow and state, never to decorate.\n\nThe ground is flat night navy with a single raised band colour; depth comes from rules and tonal bands, not shadows. Type is one DIN-derived family (Barlow, chosen to sit beside the brand's Bahnschrift lettering in the logo and film) with a semi-condensed cut reserved for column heads, labels and status cells. Motion is spent in one place: the interactive example's status board, whose cells flip character by character like a split-flap board when the visitor runs it.\n\nThe system refuses the category default: glowing orbs, three equal feature cards, client-logo strips, stat bands and gradient washes. Trust is built from visible mechanism (input, classification, agent, human approval, action) and explicit scope.",
+    "keyCharacteristics": [
+      "Ruled ledger rows (1px #253247) instead of cards",
+      "One connector geometry: cyan ring, line, blue node or agent mark, line, violet ring",
+      "Neon encodes stage: cyan input, blue processing, violet agent/outcome",
+      "Flat colour fields only; no gradient washes, no glow",
+      "One family, two widths; sentence case everywhere",
+      "Brand logo and film used as delivered, never redrawn or overlaid"
+    ],
+    "rules": [
+      {
+        "name": "The Stage Colour Rule",
+        "body": "Cyan, blue and violet appear only on connectors, rings, status cells and the primary action. A word is never coloured for emphasis.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat Field Rule",
+        "body": "Colour is applied as flat fields. No gradients anywhere, including the status board: its split-flap character lives in the character flip, not in a painted tile.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink-At-Rest Rule",
+        "body": "Text links rest in Digital White; their arrow and underline turn Flow Cyan only on hover or focus. The filled primary button is the only cyan a visitor sees before interacting.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "No all-caps labels and no eyebrows above headings; the condensed cut does the work caps would.",
+        "section": "typography"
+      },
+      {
+        "name": "The Quiet Headline Rule",
+        "body": "Headlines stay at weight 500; hierarchy comes from size and colour, not bold.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Glow Rule",
+        "body": "Nothing glows: not the logo, not buttons, not rings. The film carries the only light in the system.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do separate content with 1px Ledger Rule (#253247) hairlines and spacing before reaching for a container.",
+      "Do use the connector (cyan ring → line → node → line → violet ring) wherever a flow is described, with the text stating the same information.",
+      "Do label every example flow, scenario and simulation as an example (\"Örnek senaryo\", \"Etkileşimli örnek — gerçek sistemlere veri göndermez\").",
+      "Do use the dark-ground logo SVG unaltered on Night, at 32px+ height, linked to the home page.",
+      "Do keep the hero film in its own 16:9 frame with the control in the rail below it."
+    ],
+    "donts": [
+      "Don't use gradient washes, glows, glassmorphism or drop shadows.",
+      "Don't colour single words in headings or use gradient text.",
+      "Don't add eyebrow labels above headings or set labels in all caps.",
+      "Don't build sections from identical icon cards or show client logos, metrics, prices or durations that do not exist.",
+      "Don't overlay text or buttons on the hero film, or crop it. It autoplays muted and loops.",
+      "Don't number things that are not a real sequence; the five process stages are the only numbered list.",
+      "Don't put labels or pills above headings; example and simulation labels sit beside or below the title, or inside the component they describe.",
+      "Don't colour resting text links or result numbers with neon."
+    ]
+  }
+}

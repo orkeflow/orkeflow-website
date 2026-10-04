@@ -1,0 +1,37 @@
+{
+  "slug": "musteri-destegi",
+  "files": [
+    {
+      "path": "brand\\output\\scenarios\\musteri-destegi-4k-60fps.mp4",
+      "width": 3840,
+      "height": 2160,
+      "fps": 60,
+      "duration": 12,
+      "frames": 720,
+      "bytes": 2449214,
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "audio": false,
+      "faststart": true,
+      "full_decode": true,
+      "sha256": "92f6af418cb612b328fd8bfa79be5936eb90c7e5fb00e2f3beb1b81cb01a5820"
+    },
+    {
+      "path": "public\\media\\scenarios\\musteri-destegi-1080p.mp4",
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "duration": 12,
+      "frames": 720,
+      "bytes": 889036,
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "audio": false,
+      "faststart": true,
+      "full_decode": true,
+      "sha256": "03e4974daeabbf26757a379b1cc227524399712240e4d1b4a2ed2f6bc8a227bb"
+    }
+  ],
+  "loop_artwork_matches": true,
+  "generation": "Original Python/Pillow motion graphics, encoded with FFmpeg. No generative video model."
+}

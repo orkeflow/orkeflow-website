@@ -1,0 +1,37 @@
+{
+  "slug": "e-ticaret",
+  "files": [
+    {
+      "path": "brand\\output\\scenarios\\e-ticaret-4k-60fps.mp4",
+      "width": 3840,
+      "height": 2160,
+      "fps": 60,
+      "duration": 12,
+      "frames": 720,
+      "bytes": 2414887,
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "audio": false,
+      "faststart": true,
+      "full_decode": true,
+      "sha256": "63acaf03e57c56213f380da643e00edd54d07b51f938e0bccbf7094af87cf4ce"
+    },
+    {
+      "path": "public\\media\\scenarios\\e-ticaret-1080p.mp4",
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "duration": 12,
+      "frames": 720,
+      "bytes": 881073,
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "audio": false,
+      "faststart": true,
+      "full_decode": true,
+      "sha256": "ac16035dda2f0b949f541926cb4952ce1e635924560568684d0343f77c44d6df"
+    }
+  ],
+  "loop_artwork_matches": true,
+  "generation": "Original Python/Pillow motion graphics, encoded with FFmpeg. No generative video model."
+}

@@ -1,0 +1,128 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import type { Article, ArticleBlock } from "@/content/types";
+import { topicLabels } from "@/content/articles";
+import { Breadcrumbs } from "./page-head";
+
+function Block({ block }: { block: ArticleBlock }) {
+  switch (block.type) {
+    case "p":
+      return <p>{block.text}</p>;
+    case "h2":
+      return <h2 id={block.id}>{block.text}</h2>;
+    case "ul":
+      return (
+        <ul>
+          {block.items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      );
+    case "ol":
+      return (
+        <ol>
+          {block.items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ol>
+      );
+    case "note":
+      return (
+        <aside className="note" aria-label={block.title}>
+          <p className="font-medium text-ink">{block.title}</p>
+          <p className="mt-2">{block.text}</p>
+        </aside>
+      );
+    case "compare":
+      return (
+        <div className="overflow-x-auto" role="region" aria-label="Karşılaştırma tablosu" tabIndex={0}>
+          <table className="compare min-w-[34rem]">
+            <thead>
+              <tr>
+                <th scope="col">
+                  <span className="sr-only">Ölçüt</span>
+                </th>
+                <th scope="col">{block.columns[0]}</th>
+                <th scope="col">{block.columns[1]}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map(([label, a, b]) => (
+                <tr key={label}>
+                  <th scope="row">{label}</th>
+                  <td>{a}</td>
+                  <td>{b}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+  }
+}
+
+export function ArticleLayout({ article, aside }: { article: Article; aside?: ReactNode }) {
+  const toc = article.body.filter((b): b is Extract<ArticleBlock, { type: "h2" }> => b.type === "h2");
+  return (
+    <article>
+      <header className="page-head">
+        <div className="shell">
+          <Breadcrumbs
+            items={[
+              { name: "Kaynaklar", path: "/kaynaklar" },
+              { name: article.title, path: `/kaynaklar/${article.slug}` },
+            ]}
+          />
+          <div className="mt-6 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-9">
+              <h1 className="t-h1 max-w-[22ch]">{article.title}</h1>
+              <p className="t-lead measure mt-6">{article.summary}</p>
+              <p className="t-label mt-6">
+                <Link href={`/kaynaklar?konu=${article.topic}`} className="text-mute no-underline hover:text-ink">
+                  {topicLabels[article.topic]}
+                </Link>
+                <span aria-hidden="true" className="mx-3 inline-block h-px w-4 align-middle bg-field" />
+                {article.readingMinutes} dakikalık okuma
+              </p>
+              {article.author || article.publishedAt ? (
+                <p className="mt-6 text-[0.95rem] text-mute">
+                  {article.author ? <span>{article.author}</span> : null}
+                  {article.publishedAt ? (
+                    <time dateTime={article.publishedAt} className={article.author ? "ml-3" : ""}>
+                      {new Date(article.publishedAt).toLocaleDateString("tr-TR", { dateStyle: "long" })}
+                    </time>
+                  ) : null}
+                </p>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div className="shell section grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
+        {toc.length > 1 ? (
+          <nav aria-label="Yazının bölümleri" className="lg:col-span-3">
+            <div className="lg:sticky lg:top-[calc(var(--header-h)+32px)]">
+              <p className="t-label">Bu yazıda</p>
+              <ol className="mt-3 border-t border-rule">
+                {toc.map((h) => (
+                  <li key={h.id} className="border-b border-rule">
+                    <a href={`#${h.id}`} className="flex min-h-11 items-center py-2 text-[0.95rem] text-mute no-underline hover:text-ink">
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </nav>
+        ) : null}
+        <div className="prose-flow text-[1.0625rem] lg:col-span-8 lg:col-start-5 [&>*]:max-w-[68ch]">
+          {article.body.map((block, index) => (
+            <Block key={index} block={block} />
+          ))}
+        </div>
+      </div>
+      {aside}
+    </article>
+  );
+}
