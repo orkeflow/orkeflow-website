@@ -15,7 +15,11 @@ export async function GET() {
     .from("agents")
     .select("id, name, title, mascot_key, desk_slot, status")
     .order("desk_slot");
-  if (error) return NextResponse.json({ error: "unavailable" }, { status: 503, headers: noStore });
+  if (error) {
+    // The client only learns "unavailable"; the cause stays in the server log.
+    console.error("[api/panel/agents]", error.message);
+    return NextResponse.json({ error: "unavailable" }, { status: 503, headers: noStore });
+  }
 
   return NextResponse.json({ agents: data }, { headers: noStore });
 }
