@@ -13,11 +13,16 @@ export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return null;
 
-  const { data: profile } = await supabase
+  const { data: profile, error } = await supabase
     .from("profiles")
     .select("email, full_name, role, org_id")
     .eq("id", user.id)
     .maybeSingle();
+  if (error) {
+    // Fail closed, but leave a trace: a broken lookup must not look like "no panel user".
+    console.error("[dal] profile lookup failed", error.message);
+    return null;
+  }
   if (!profile || !isRole(profile.role)) return null;
 
   return { id: user.id, email: profile.email, fullName: profile.full_name, role: profile.role, orgId: profile.org_id };
