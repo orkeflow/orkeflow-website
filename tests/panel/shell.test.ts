@@ -100,6 +100,15 @@ describe("panel layout", () => {
     expect(html).toContain("sayfa içeriği");
   });
 
+  it("starts with a skip link to the main landmark, before the logo and the menu", async () => {
+    const { html } = await shell("team");
+    const firstLink = html.match(/<a\s[^>]*>[^<]*<\/a>/)?.[0] ?? "";
+    expect(firstLink).toContain('href="#icerik"');
+    expect(firstLink).toContain("İçeriğe geç");
+    expect(html.indexOf(firstLink)).toBeLessThan(html.indexOf("<aside"));
+    expect(html.match(/id="icerik"/g)).toHaveLength(1);
+  });
+
   it("wires the sign-out control to the signOut server action", async () => {
     const { tree, html } = await shell("owner");
     const forms = findAll(tree, (el) => el.type === "form");

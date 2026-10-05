@@ -27,16 +27,21 @@ const state = vi.hoisted(() => {
 });
 
 vi.mock("@/lib/auth/dal", () => ({ requireRole: state.requireRole, requireUser: vi.fn() }));
+vi.mock("next/navigation", () => ({
+  redirect: vi.fn((to: string) => { throw new Error(`REDIRECT ${to}`); }),
+  notFound: vi.fn(() => { throw new Error("NOT_FOUND"); }),
+}));
 vi.mock("@/lib/supabase/server", () => ({ createSupabaseServerClient: state.createClient }));
 
 import AgentsPage, { metadata as agentsMetadata } from "@/app/(panel)/panel/agents/page";
 import ClientPage, { metadata as clientMetadata } from "@/app/(panel)/panel/musteri/page";
+import { notFound } from "next/navigation";
 
 describe("/panel/agents page", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     state.deny = null;
-    state.rows = [{ id: "a1", name: "Atlas", title: "Araştırma", status: "online" }];
+    state.rows = [{ id: "a1", name: "Atlas", title: "Araştırma", status: "waiting_approval" }];
   });
 
   it("checks the role itself, first, before the database is touched", async () => {
@@ -61,6 +66,12 @@ describe("/panel/agents page", () => {
     expect(html).toContain("Araştırma");
   });
 
+  it("shows the status in Turkish, never the raw enum value", async () => {
+    const html = renderToStaticMarkup(await AgentsPage());
+    expect(html).toContain("Onay bekliyor");
+    expect(html).not.toContain("waiting_approval");
+  });
+
   it("titles the page for the shared template", () => {
     expect(agentsMetadata).toEqual({ title: "Agents" });
   });
@@ -83,6 +94,14 @@ describe("/panel/musteri page", () => {
   it("stops at the role check for staff and anonymous visitors", async () => {
     state.deny = "NOT_FOUND";
     await expect(ClientPage()).rejects.toThrow("NOT_FOUND");
+    expect(state.createClient).not.toHaveBeenCalled();
+    expect(state.from).not.toHaveBeenCalled();
+  });
+
+  it("answers 404 for a client account without an organisation, before any query", async () => {
+    state.user = { ...state.user, orgId: null };
+    await expect(ClientPage()).rejects.toThrow("NOT_FOUND");
+    expect(notFound).toHaveBeenCalledTimes(1);
     expect(state.createClient).not.toHaveBeenCalled();
     expect(state.from).not.toHaveBeenCalled();
   });
