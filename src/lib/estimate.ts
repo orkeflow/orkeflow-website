@@ -42,7 +42,3 @@ export function calculateEstimate(input: EstimateInput): EstimateResult {
 export function formatHours(hours: number): string {
   return hours.toLocaleString("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: 1 });
 }
-
-export const ESTIMATE_STORAGE_KEY = "orkeflow:tahmin";
-
-export type StoredEstimate = { repeats: number; current: number; next: number; hours: number };

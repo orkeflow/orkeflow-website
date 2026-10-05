@@ -38,8 +38,8 @@ export default function PrivacyPage() {
               alırız:
             </p>
             <ul>
-              <li>Zorunlu: ad soyad, iş e-postası, şirket veya organizasyon adı, ilgilenilen hizmet ve ihtiyaç açıklaması.</li>
-              <li>İsteğe bağlı: kullanılan araçlar, telefon, bütçe veya zamanlama notu.</li>
+              <li>Zorunlu: ad soyad, e-posta ve proje açıklaması.</li>
+              <li>Forma bir hizmet sayfasından geldiyseniz, o hizmetin adı.</li>
               <li>Eklemeyi seçerseniz, zaman kazanımı hesaplayıcısında girdiğiniz üç sayı ve sonuç.</li>
               <li>Teknik olarak: talebin oluşturulma zamanı, formun gönderildiği sayfa ve bir talep numarası.</li>
             </ul>

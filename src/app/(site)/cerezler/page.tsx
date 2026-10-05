@@ -29,11 +29,6 @@ export default function CookiesPage() {
             <p>Site, varsayılan olarak çerez kullanmaz. Tarayıcıda yalnızca şunlar saklanabilir:</p>
             <ul>
               <li>
-                <strong className="font-medium text-ink">Oturum depolaması (sessionStorage):</strong> Zaman kazanımı
-                hesaplayıcısında “Bu tahmini proje formuna ekle” düğmesine bastığınızda, girdiğiniz üç sayı ve sonuç
-                form sayfasına taşınmak için saklanır. Sekmeyi kapattığınızda silinir; formdan da kaldırabilirsiniz.
-              </li>
-              <li>
                 <strong className="font-medium text-ink">Ölçüm tercihi çerezi:</strong> Yalnızca bir ölçüm aracı
                 etkinleştirildiğinde ve bir seçim yaptığınızda, seçiminizi hatırlamak için 180 gün saklanır.
               </li>

@@ -27,7 +27,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/iletisim
       <PageHead
         crumbs={[{ name: "İletişim", path: "/iletisim" }]}
         title="Projenizi anlatın"
-        lead="Hangi işi tekrar tekrar yaptığınızı birkaç cümleyle yazmanız yeterli. Fiyat veya süre konuşmadan önce süreci anlamak isteriz."
+        lead="Ne yapmak istediğinizi birkaç cümleyle yazın; size e-postayla dönelim."
       />
 
       <section aria-label="Proje talep formu" className="section pt-12 lg:pt-16">
@@ -35,11 +35,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/iletisim
           <div className="lg:col-span-7">
             <LeadForm
               initialService={initialService}
-              delivery={{
-                configured: delivery.configured,
-                localFile: delivery.localFile,
-                development: delivery.development,
-              }}
+              delivery={{ configured: delivery.configured }}
             />
           </div>
 

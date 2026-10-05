@@ -344,13 +344,10 @@ Alanlar:
 | Alan | Durum | Kural |
 |---|---|---|
 | Ad soyad | Zorunlu | Boş veya yalnızca boşluk olamaz |
-| İş e-postası | Zorunlu | Geçerli e-posta biçimi; kişisel alan adlarını gerekçesiz engelleme |
-| Şirket / organizasyon | Zorunlu | Kısa serbest metin |
-| İlgilenilen hizmet | Zorunlu | Beş hizmet + “Henüz emin değilim” |
-| Mevcut araçlar | İsteğe bağlı | Serbest metin; gizli anahtar veya parola istenmez |
-| İhtiyaç açıklaması | Zorunlu | Somut süreç açıklaması; uzunluk sınırını kullanıcıya göster |
-| Telefon | İsteğe bağlı | Uluslararası biçimleri destekle |
-| Bütçe / zamanlama | İsteğe bağlı | Zorlayıcı fiyat aralıkları yerine serbest açıklama veya “Belirlenmedi” |
+| E-posta | Zorunlu | Geçerli e-posta biçimi; kişisel alan adlarını gerekçesiz engelleme |
+| Projenizi anlatın | Zorunlu | Somut süreç açıklaması; uzunluk sınırını kullanıcıya göster |
+
+- Form bilinçli olarak sade tutulur. Ziyaretçi bir hizmet sayfasından geldiyse (`?hizmet=`) hizmet bilgisi görünür alan olmadan talebe eklenir.
 
 - Her alanın kalıcı etiketi olmalı; placeholder tek etiket olarak kullanılmamalı.
 - Gerekli veri işleme bilgilendirmesi formun yanında erişilebilir olmalı; onay mekanizması gerçek süreçteki ihtiyaca göre belirlenmeli.

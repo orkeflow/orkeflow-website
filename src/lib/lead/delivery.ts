@@ -3,7 +3,6 @@ import { createHmac } from "node:crypto";
 import { appendFile, mkdir, readFile } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { serviceOptions } from "@/content/services";
-import type { LeadEstimate } from "./schema";
 
 // A validated, normalised project request ready for storage or delivery.
 export type LeadRecord = {
@@ -11,15 +10,10 @@ export type LeadRecord = {
   submissionId: string;
   createdAt: string;
   sourcePage: string | null;
-  service: string;
+  service: string; // empty when the visitor did not come from a service page
   name: string;
   email: string;
-  company: string;
-  tools: string;
   need: string;
-  phone: string;
-  budget: string;
-  estimate: LeadEstimate | null;
 };
 
 export type DeliveryMode = "file" | "webhook" | "resend" | "none";
@@ -48,8 +42,6 @@ export function deliveryStatus() {
   return {
     mode,
     configured: mode !== "none",
-    localFile: mode === "file",
-    development: !isProduction,
   };
 }
 
@@ -71,21 +63,11 @@ function asText(lead: LeadRecord) {
     "",
     `Ad soyad: ${lead.name}`,
     `E-posta: ${lead.email}`,
-    `Şirket: ${lead.company}`,
-    `Telefon: ${lead.phone || "-"}`,
-    `İlgilenilen hizmet: ${serviceLabel(lead.service)}`,
-    `Mevcut araçlar: ${lead.tools || "-"}`,
-    `Bütçe / zamanlama: ${lead.budget || "-"}`,
+    ...(lead.service ? [`Geldiği hizmet sayfası: ${serviceLabel(lead.service)}`] : []),
     "",
-    "İhtiyaç:",
+    "Proje:",
     lead.need,
   ];
-  if (lead.estimate) {
-    lines.push(
-      "",
-      `Ziyaretçinin eklediği tahmin: ayda ${lead.estimate.repeats} tekrar, ${lead.estimate.current} dk → ${lead.estimate.next} dk, yaklaşık ${lead.estimate.hours} saat/ay (varsayıma dayalı).`,
-    );
-  }
   return lines.join("\n");
 }
 
@@ -142,7 +124,7 @@ async function deliverWithResend(lead: LeadRecord): Promise<DeliveryResult> {
       from: process.env.LEAD_EMAIL_FROM,
       to,
       reply_to: lead.email,
-      subject: `Yeni proje talebi ${lead.requestId}: ${lead.company}`,
+      subject: `Yeni proje talebi ${lead.requestId}: ${lead.name}`,
       text: asText(lead),
     }),
     signal: AbortSignal.timeout(8000),
