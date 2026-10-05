@@ -37,9 +37,14 @@ async function as(email: string | null): Promise<Client> {
 }
 
 describe.skipIf(!configured)("row level security", () => {
-  let anon: Client, client: Client, team: Client;
+  let anon: Client, client: Client, team: Client, owner: Client;
   beforeAll(async () => {
-    [anon, client, team] = await Promise.all([as(null), as("client@orkeflow.test"), as("team@orkeflow.test")]);
+    [anon, client, team, owner] = await Promise.all([
+      as(null),
+      as("client@orkeflow.test"),
+      as("team@orkeflow.test"),
+      as("owner@orkeflow.test"),
+    ]);
   });
 
   it.each(INTERNAL)("hides %s from clients", async (table) => {
@@ -105,5 +110,33 @@ describe.skipIf(!configured)("row level security", () => {
     const projects = await team.from("projects").select("org_id");
     expect(agents.data!.length).toBe(8);
     expect(new Set(projects.data!.map((p) => p.org_id)).size).toBe(2);
+  });
+
+  // Owner edits: only role, org and name are writable. Every case restores what it touched.
+  it("lets the owner change another user's role", async () => {
+    const { data: before } = await owner.from("profiles").select("id, role, org_id").eq("email", "team@orkeflow.test").single();
+    try {
+      const { data, error } = await owner.from("profiles").update({ role: "owner" }).eq("id", before!.id).select("role");
+      expect(error).toBeNull();
+      expect(data).toEqual([{ role: "owner" }]);
+    } finally {
+      await owner.from("profiles").update({ role: before!.role, org_id: before!.org_id }).eq("id", before!.id);
+    }
+    const { data: after } = await owner.from("profiles").select("role, org_id").eq("id", before!.id).single();
+    expect(after).toEqual({ role: before!.role, org_id: before!.org_id });
+  });
+
+  it.each([
+    ["email", { email: "hijacked@orkeflow.test" }],
+    ["id", { id: "22222222-2222-4222-8222-222222222222" }],
+    ["created_at", { created_at: "2001-01-01T00:00:00Z" }],
+  ])("refuses an owner change to %s with a permission error", async (_column, patch) => {
+    const { data: before } = await owner.from("profiles").select("id, email, created_at").eq("email", "team@orkeflow.test").single();
+    const { error } = await owner.from("profiles").update(patch).eq("id", before!.id);
+    // Only reachable if the column grant is missing: put the row back before failing the assertion.
+    if (!error) await owner.from("profiles").update({ email: before!.email, created_at: before!.created_at }).eq("id", before!.id);
+    expect(error?.code).toBe("42501");
+    const { data: after } = await owner.from("profiles").select("id, email, created_at").eq("id", before!.id).single();
+    expect(after).toEqual(before);
   });
 });
