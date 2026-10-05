@@ -1,12 +1,27 @@
 // Demo data for development: two client organisations, one user per role, eight agents.
-// Idempotent: safe to run repeatedly. Refuses to run against production.
-//   npm run db:seed
+// Idempotent: safe to run repeatedly. It wipes child tables and resets the demo passwords, so it
+// only runs against the one project named in SEED_ALLOW_PROJECT_REF (the <ref> of
+// https://<ref>.supabase.co) and never when NEXT_PUBLIC_SITE_ENV=production.
+//   SEED_ALLOW_PROJECT_REF=<ref> npm run db:seed
 import { createClient } from "@supabase/supabase-js";
 
-const { NEXT_PUBLIC_SUPABASE_URL: url, SUPABASE_SERVICE_ROLE_KEY: serviceKey, SEED_PASSWORD: password } = process.env;
-if (process.env.NEXT_PUBLIC_SITE_ENV === "production") throw new Error("Seed üretimde çalıştırılmaz.");
-if (!url || !serviceKey) throw new Error("NEXT_PUBLIC_SUPABASE_URL ve SUPABASE_SERVICE_ROLE_KEY gerekli.");
-if (!password || password.length < 12) throw new Error("SEED_PASSWORD en az 12 karakter olmalı.");
+const {
+  NEXT_PUBLIC_SUPABASE_URL: url,
+  SUPABASE_SERVICE_ROLE_KEY: serviceKey,
+  SEED_PASSWORD: password,
+  SEED_ALLOW_PROJECT_REF: allowedRef,
+} = process.env;
+// Every guard runs before the first network call, so a refusal touches nothing.
+const refuse = (message) => { console.error(`Seed çalıştırılmadı: ${message}`); process.exit(1); };
+
+if (process.env.NEXT_PUBLIC_SITE_ENV === "production") refuse("üretimde çalıştırılmaz.");
+if (!url || !serviceKey) refuse("NEXT_PUBLIC_SUPABASE_URL ve SUPABASE_SERVICE_ROLE_KEY gerekli.");
+let projectRef = null;
+try { projectRef = new URL(url).hostname.match(/^([a-z0-9]+)\.supabase\.co$/)?.[1] ?? null; } catch { /* not a URL */ }
+if (!projectRef) refuse("NEXT_PUBLIC_SUPABASE_URL https://<proje-kimliği>.supabase.co biçiminde olmalı.");
+if (!allowedRef) refuse(`seed tabloları silip demo şifrelerini sıfırlar, bu yüzden açık izin gerekir. Hedef proje: "${projectRef}". Bunun bir geliştirme projesi olduğundan eminseniz SEED_ALLOW_PROJECT_REF değişkenini bu kimliğe ayarlayın. Hiçbir şey değiştirilmedi.`);
+if (allowedRef !== projectRef) refuse(`SEED_ALLOW_PROJECT_REF ("${allowedRef}") hedef projeyle ("${projectRef}") eşleşmiyor. Hiçbir şey değiştirilmedi.`);
+if (!password || password.length < 12) refuse("SEED_PASSWORD en az 12 karakter olmalı.");
 
 const db = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
 const must = ({ data, error }, what) => { if (error) throw new Error(`${what}: ${error.message}`); return data; };
@@ -25,6 +40,7 @@ const people = [
   { email: "client2@orkeflow.test", full_name: "Diğer Müşteri", role: "client", org_id: ORG_B },
 ];
 const existing = must(await db.auth.admin.listUsers({ perPage: 1000 }), "listUsers").users;
+let ownerId;
 for (const person of people) {
   let user = existing.find((u) => u.email === person.email);
   if (!user) {
@@ -33,6 +49,7 @@ for (const person of people) {
     must(await db.auth.admin.updateUserById(user.id, { password }), `updateUser ${person.email}`);
   }
   must(await db.from("profiles").upsert({ id: user.id, ...person }), `profile ${person.email}`);
+  if (person.role === "owner") ownerId = user.id;
 }
 
 const agents = [
@@ -74,5 +91,10 @@ const [task] = must(await db.from("agent_tasks").insert([
 must(await db.from("approvals").insert([{ task_id: task.id, note: "İç not: fiyatı kontrol et" }]), "approvals");
 must(await db.from("reports").insert([{ agent_id: agentId(4), title: "Haftalık rapor", body_md: "İç rapor" }]), "reports");
 must(await db.from("memories").insert([{ agent_id: agentId(1), key: "ton", content: "Samimi ama kısa" }]), "memories");
+// The audit log is not wiped wholesale: only the single row this script writes is replaced.
+must(await db.from("activity_log").delete().eq("action", "seed"), "clear activity_log");
+must(await db.from("activity_log").insert([
+  { actor_id: ownerId, agent_id: agentId(0), action: "seed", payload: { source: "scripts/seed.mjs" } },
+]), "activity_log");
 
 console.log("Seed tamam: 2 org, 4 kullanıcı, 8 ajan.");

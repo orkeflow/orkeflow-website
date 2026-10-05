@@ -1,7 +1,10 @@
 // Runs against the linked Supabase project with the anon key, exactly as a browser would.
 // Skipped unless NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY and SEED_PASSWORD are set.
+// Expects the demo data from `npm run db:seed`: every table holds at least one row, which is what
+// keeps the "hidden" assertions below from passing on an empty table.
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { beforeAll, describe, expect, it } from "vitest";
+import type { Database } from "@/lib/supabase/database.types";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -9,9 +12,23 @@ const password = process.env.SEED_PASSWORD;
 const configured = Boolean(url && anonKey && password);
 const ORG_A = "00000000-0000-4000-8000-00000000000a";
 const INTERNAL = ["agents", "agent_tasks", "approvals", "reports", "memories", "activity_log"] as const;
+// Typed against the generated schema, so a mistyped table name here fails typecheck, and at runtime
+// PostgREST answers PGRST205, which the anonymous test below does not accept.
+const ALL_TABLES = [
+  ...INTERNAL,
+  "organizations",
+  "profiles",
+  "projects",
+  "deliverables",
+  "client_approval_requests",
+] as const satisfies readonly (keyof Database["public"]["Tables"])[];
+// Fails typecheck once the generated schema gains a table that ALL_TABLES does not list.
+const everyTableListed: [Exclude<keyof Database["public"]["Tables"], (typeof ALL_TABLES)[number]>] extends [never] ? true : never = true;
+void everyTableListed;
+type Client = SupabaseClient<Database>;
 
-async function as(email: string | null): Promise<SupabaseClient> {
-  const client = createClient(url!, anonKey!, { auth: { persistSession: false } });
+async function as(email: string | null): Promise<Client> {
+  const client = createClient<Database>(url!, anonKey!, { auth: { persistSession: false } });
   if (email) {
     const { error } = await client.auth.signInWithPassword({ email, password: password! });
     if (error) throw new Error(`${email}: ${error.message}`);
@@ -20,7 +37,7 @@ async function as(email: string | null): Promise<SupabaseClient> {
 }
 
 describe.skipIf(!configured)("row level security", () => {
-  let anon: SupabaseClient, client: SupabaseClient, team: SupabaseClient;
+  let anon: Client, client: Client, team: Client;
   beforeAll(async () => {
     [anon, client, team] = await Promise.all([as(null), as("client@orkeflow.test"), as("team@orkeflow.test")]);
   });
@@ -31,8 +48,17 @@ describe.skipIf(!configured)("row level security", () => {
     expect(data).toEqual([]);
   });
 
-  it.each(INTERNAL)("hides %s from anonymous visitors", async (table) => {
-    const { data } = await anon.from(table).select("*");
+  it.each(ALL_TABLES)("shows staff at least one row of %s, so hidden means hidden", async (table) => {
+    const { data, error } = await team.from(table).select("*").limit(1);
+    expect(error).toBeNull();
+    expect(data!.length).toBe(1);
+  });
+
+  it.each(ALL_TABLES)("hides %s from anonymous visitors", async (table) => {
+    const { data, error } = await anon.from(table).select("*");
+    // Either RLS filters every row (no error, empty list) or the role has no privilege (42501).
+    // A broken query, such as a mistyped table (PGRST205), is neither and fails here.
+    expect(error?.code ?? null).toBeOneOf([null, "42501"]);
     expect(data ?? []).toEqual([]);
   });
 
@@ -70,6 +96,8 @@ describe.skipIf(!configured)("row level security", () => {
   it("does not let team change roles", async () => {
     const { data } = await team.from("profiles").update({ role: "owner" }).eq("email", "client@orkeflow.test").select();
     expect(data ?? []).toEqual([]);
+    const { data: after } = await team.from("profiles").select("role").eq("email", "client@orkeflow.test").single();
+    expect(after!.role).toBe("client");
   });
 
   it("gives team the whole workspace", async () => {
