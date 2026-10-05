@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteHeader, SkipLink } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { ConsentBanner } from "@/components/consent-banner";
 import { NotFoundContent } from "@/components/not-found-content";
 
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ export default function NotFound() {
         <NotFoundContent />
       </main>
       <SiteFooter />
+      <ConsentBanner />
     </>
   );
 }
