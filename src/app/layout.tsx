@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow, Barlow_Semi_Condensed } from "next/font/google";
 import "./globals.css";
-import { SiteHeader, SkipLink } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
-import { ConsentBanner } from "@/components/consent-banner";
 import { isIndexable, siteConfig } from "@/lib/site-config";
 
 // Barlow is a DIN-derived grotesk close to the brand's Bahnschrift, licensed
@@ -57,15 +54,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="tr" className={`${barlow.variable} ${barlowCond.variable}`}>
-      <body className="flex min-h-dvh flex-col bg-night text-ink">
-        <SkipLink />
-        <SiteHeader />
-        <main id="icerik" tabIndex={-1} className="flex-1 outline-none">
-          {children}
-        </main>
-        <SiteFooter />
-        <ConsentBanner />
-      </body>
+      <body className="flex min-h-dvh flex-col bg-night text-ink">{children}</body>
     </html>
   );
 }

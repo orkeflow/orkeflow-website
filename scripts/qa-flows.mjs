@@ -79,6 +79,16 @@ await check("menu", async (page) => {
   result("menu: link navigates and closes the menu", !(await dialog.evaluate((d) => d.open)));
 });
 
+await check("404", async (page) => {
+  for (const path of ["/olmayan-sayfa", "/hizmetler/olmayan-hizmet"]) {
+    const response = await page.goto(url(path), { waitUntil: "domcontentloaded" });
+    result(`404: ${path} returns 404`, response.status() === 404, String(response.status()));
+    const headers = await page.locator("header.sticky").count();
+    result(`404: ${path} renders exactly one site header`, headers === 1, String(headers));
+    result(`404: ${path} shows the message`, (await page.getByRole("heading", { name: "Bu sayfa bulunamadı." }).count()) === 1);
+  }
+});
+
 await check("faq", async (page) => {
   await page.goto(url("/yaklasimimiz"), { waitUntil: "networkidle" });
   const q = page.getByRole("button", { name: "Bir proje ne kadar sürer?" });
