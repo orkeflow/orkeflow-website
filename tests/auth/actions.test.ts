@@ -3,9 +3,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const state = vi.hoisted(() => ({
   configured: true,
   signInError: null as null | { message: string },
-  profile: null as null | { role: string },
+  profile: null as null | { role: string; email?: string; full_name?: string; org_id?: string | null },
+  user: { id: "u1" } as null | { id: string },
   signOut: vi.fn(async () => ({ error: null })),
   reset: vi.fn(async () => ({ error: null })),
+  updateUser: vi.fn(async () => ({ error: null as null | { message: string } })),
 }));
 
 // Records what the actions ask Supabase for, so a wrong table, row filter or payload fails a test.
@@ -16,7 +18,10 @@ const spies = vi.hoisted(() => ({
   eq: vi.fn(),
 }));
 
-vi.mock("next/navigation", () => ({ redirect: vi.fn((to: string) => { throw new Error(`REDIRECT ${to}`); }) }));
+vi.mock("next/navigation", () => ({
+  redirect: vi.fn((to: string) => { throw new Error(`REDIRECT ${to}`); }),
+  notFound: vi.fn(() => { throw new Error("NOT_FOUND"); }),
+}));
 vi.mock("@/lib/supabase/env", () => ({ isSupabaseConfigured: () => state.configured }));
 vi.mock("@/lib/supabase/server", () => ({
   createSupabaseServerClient: async () => {
@@ -29,6 +34,8 @@ vi.mock("@/lib/supabase/server", () => ({
         },
         signOut: state.signOut,
         resetPasswordForEmail: state.reset,
+        updateUser: state.updateUser,
+        getUser: async () => ({ data: { user: state.user } }),
       },
       from: (table: string) => {
         spies.from(table);
@@ -45,7 +52,8 @@ vi.mock("@/lib/supabase/server", () => ({
   },
 }));
 
-import { requestPasswordReset, signIn, signOut } from "@/lib/auth/actions";
+import { requestPasswordReset, setPassword, signIn, signOut } from "@/lib/auth/actions";
+import { absoluteUrl } from "@/lib/site-config";
 
 const form = (fields: Record<string, string>) => {
   const fd = new FormData();
@@ -57,6 +65,7 @@ beforeEach(() => {
   state.configured = true;
   state.signInError = null;
   state.profile = { role: "team" };
+  state.user = { id: "u1" };
   state.signOut.mockClear();
   state.reset.mockClear();
   for (const spy of Object.values(spies)) spy.mockClear();
@@ -146,14 +155,65 @@ describe("requestPasswordReset", () => {
     expect(state.reset).not.toHaveBeenCalled();
   });
 
-  it("sends the trimmed email to Supabase", async () => {
+  it("sends the trimmed email to Supabase and points the link at the confirm route", async () => {
     await requestPasswordReset({}, form({ email: " team@orkeflow.test " }));
-    expect(state.reset).toHaveBeenCalledWith("team@orkeflow.test");
+    expect(state.reset).toHaveBeenCalledWith("team@orkeflow.test", {
+      redirectTo: absoluteUrl("/auth/confirm?next=/panel/sifre"),
+    });
   });
 
   it("answers without touching Supabase when the panel is not configured", async () => {
     state.configured = false;
     expect(await requestPasswordReset({}, form({ email: "a@b.test" }))).toEqual({ error: "Panel henüz yapılandırılmadı." });
     expect(spies.createClient).not.toHaveBeenCalled();
+  });
+});
+
+describe("setPassword", () => {
+  beforeEach(() => {
+    state.profile = { email: "u@x.test", full_name: "U", role: "client", org_id: "o1" };
+    state.updateUser.mockReset().mockResolvedValue({ error: null });
+  });
+
+  it("requires at least 12 characters", async () => {
+    expect(await setPassword({}, form({ password: "kisa", confirm: "kisa" }))).toEqual({ error: "Şifre en az 12 karakter olmalı." });
+    expect(state.updateUser).not.toHaveBeenCalled();
+  });
+
+  it("requires both entries to match", async () => {
+    expect(await setPassword({}, form({ password: "uzun-bir-sifre-1", confirm: "uzun-bir-sifre-2" }))).toEqual({ error: "Şifreler eşleşmiyor." });
+    expect(state.updateUser).not.toHaveBeenCalled();
+  });
+
+  it("updates the password and opens the user's panel home", async () => {
+    await expect(setPassword({}, form({ password: "uzun-bir-sifre-1", confirm: "uzun-bir-sifre-1" }))).rejects.toThrow("REDIRECT /panel/musteri");
+    expect(state.updateUser).toHaveBeenCalledWith({ password: "uzun-bir-sifre-1" });
+  });
+
+  it("sends staff to the agents page after saving", async () => {
+    state.profile = { email: "t@x.test", full_name: "T", role: "team", org_id: null };
+    await expect(setPassword({}, form({ password: "uzun-bir-sifre-1", confirm: "uzun-bir-sifre-1" }))).rejects.toThrow("REDIRECT /panel/agents");
+  });
+
+  it("keeps the password exactly as typed", async () => {
+    await expect(setPassword({}, form({ password: "  boşluklu şifre  ", confirm: "  boşluklu şifre  " }))).rejects.toThrow("REDIRECT");
+    expect(state.updateUser).toHaveBeenCalledWith({ password: "  boşluklu şifre  " });
+  });
+
+  it("refuses without a session and never calls updateUser", async () => {
+    state.user = null;
+    expect(await setPassword({}, form({ password: "uzun-bir-sifre-1", confirm: "uzun-bir-sifre-1" }))).toEqual({ error: "Oturum bulunamadı. Bağlantıyı yeniden açın." });
+    expect(state.updateUser).not.toHaveBeenCalled();
+  });
+
+  it("refuses an account that has no panel profile", async () => {
+    state.profile = null;
+    expect(await setPassword({}, form({ password: "uzun-bir-sifre-1", confirm: "uzun-bir-sifre-1" }))).toEqual({ error: "Oturum bulunamadı. Bağlantıyı yeniden açın." });
+    expect(state.updateUser).not.toHaveBeenCalled();
+  });
+
+  it("answers in Turkish and stays on the page when Supabase refuses the password", async () => {
+    state.updateUser.mockResolvedValue({ error: { message: "New password should be different from the old password." } });
+    expect(await setPassword({}, form({ password: "uzun-bir-sifre-1", confirm: "uzun-bir-sifre-1" }))).toEqual({ error: "Şifre kaydedilemedi, tekrar deneyin." });
   });
 });

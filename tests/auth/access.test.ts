@@ -35,12 +35,12 @@ describe("isRole", () => {
 describe("panelNavFor", () => {
   const hrefs = (role: SessionUser["role"]) => panelNavFor(role).map((i) => i.href);
   it("never gives clients the Agents link", () => {
-    expect(hrefs("client")).toEqual(["/panel/musteri"]);
+    expect(hrefs("client")).toEqual(["/panel/musteri", "/panel/sifre"]);
   });
   it("gives team Agents but not team management", () => {
-    expect(hrefs("team")).toEqual(["/panel/agents"]);
+    expect(hrefs("team")).toEqual(["/panel/agents", "/panel/sifre"]);
   });
   it("gives owner Agents and team management", () => {
-    expect(hrefs("owner")).toEqual(["/panel/agents", "/panel/ekip"]);
+    expect(hrefs("owner")).toEqual(["/panel/agents", "/panel/ekip", "/panel/sifre"]);
   });
 });
