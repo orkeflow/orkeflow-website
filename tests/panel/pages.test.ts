@@ -6,6 +6,9 @@ const state = vi.hoisted(() => {
     user: { id: "u1", email: "u@x.test", fullName: "U", role: "team", orgId: null as string | null },
     deny: null as null | string,
     rows: [] as unknown[],
+    // Per-table rows; a table not listed here gets `rows`.
+    rowsByTable: {} as Record<string, unknown[]>,
+    table: "",
     requireRole: null as unknown as ReturnType<typeof vi.fn>,
     createClient: null as unknown as ReturnType<typeof vi.fn>,
     from: null as unknown as ReturnType<typeof vi.fn>,
@@ -17,11 +20,14 @@ const state = vi.hoisted(() => {
     if (s.deny) throw new Error(s.deny);
     return s.user;
   });
-  s.order = vi.fn(async () => ({ data: s.rows, error: null }));
+  s.order = vi.fn(async () => ({ data: s.rowsByTable[s.table] ?? s.rows, error: null }));
   s.eq = vi.fn(() => ({ order: s.order }));
   // agents: select().order(); projects: select().eq().order()
   s.select = vi.fn(() => ({ order: s.order, eq: s.eq }));
-  s.from = vi.fn(() => ({ select: s.select }));
+  s.from = vi.fn((table: string) => {
+    s.table = table;
+    return { select: s.select };
+  });
   s.createClient = vi.fn(async () => ({ from: s.from }));
   return s;
 });
@@ -32,6 +38,7 @@ vi.mock("next/navigation", () => ({
   notFound: vi.fn(() => { throw new Error("NOT_FOUND"); }),
 }));
 vi.mock("@/lib/supabase/server", () => ({ createSupabaseServerClient: state.createClient }));
+vi.mock("@/lib/agents/actions", () => ({ createAgent: vi.fn(), addSkill: vi.fn(), learnSkill: vi.fn() }));
 
 import AgentsPage, { metadata as agentsMetadata } from "@/app/(panel)/panel/agents/page";
 import ClientPage, { metadata as clientMetadata } from "@/app/(panel)/panel/musteri/page";
@@ -42,6 +49,7 @@ describe("/panel/agents page", () => {
     vi.clearAllMocks();
     state.deny = null;
     state.rows = [{ id: "a1", name: "Atlas", title: "Araştırma", mascot_key: "atlas", desk_slot: 0, status: "waiting_approval" }];
+    state.rowsByTable = { agent_skills: [], memories: [] };
   });
 
   it("checks the role itself, first, before the database is touched", async () => {
@@ -64,6 +72,21 @@ describe("/panel/agents page", () => {
     expect(state.order).toHaveBeenCalledWith("desk_slot");
     expect(html).toContain("Atlas");
     expect(html).toContain("Araştırma");
+  });
+
+  it("leaves skills to the Graphify page: no skill or memory query", async () => {
+    const html = renderToStaticMarkup(await AgentsPage());
+    expect(state.from).not.toHaveBeenCalledWith("agent_skills");
+    expect(state.from).not.toHaveBeenCalledWith("memories");
+    expect(html).not.toContain(">Yetenekler<");
+  });
+
+  it("offers to add an agent and to give an existing agent a skill", async () => {
+    const html = renderToStaticMarkup(await AgentsPage());
+    expect(html).toContain("Yeni ajan");
+    expect(html).toContain("Boş masa: 15.");
+    expect(html).toContain("Yetenek ver");
+    expect(html).toContain('<option value="a1">Atlas</option>');
   });
 
   it("shows the status in Turkish, never the raw enum value", async () => {

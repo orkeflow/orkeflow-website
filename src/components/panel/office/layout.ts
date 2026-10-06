@@ -38,8 +38,11 @@ export const CELL = {
   label: { x: 32, y: 47 }, // horizontal centre, top of the name text
 } as const;
 
+/** Largest scale the floor is drawn at: 2.5 × 288 = 720px wide on a desktop. */
+export const MAX_SCALE = 2.5;
+
 /** Scale that fits the world into the given width, capped so a wide screen does not blow it up. */
-export function fitScale(width: number, maxScale = 3.5): number {
+export function fitScale(width: number, maxScale = MAX_SCALE): number {
   if (!(width > 0)) return 1;
   return Math.min(width / WORLD_W, maxScale);
 }

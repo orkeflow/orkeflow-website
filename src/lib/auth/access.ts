@@ -27,15 +27,13 @@ export type NavItem = { href: string; label: string };
 
 // Every signed-in role may set its own password.
 const PASSWORD: NavItem = { href: "/panel/sifre", label: "Şifre" };
+const AGENTS: NavItem = { href: "/panel/agents", label: "Agents" };
+const GRAPHIFY: NavItem = { href: "/panel/graphify", label: "Graphify" };
 
 // Built on the server per role; links a role may not open are never sent to the browser.
 const NAV: Record<Role, NavItem[]> = {
-  owner: [
-    { href: "/panel/agents", label: "Agents" },
-    { href: "/panel/ekip", label: "Ekip" },
-    PASSWORD,
-  ],
-  team: [{ href: "/panel/agents", label: "Agents" }, PASSWORD],
+  owner: [AGENTS, GRAPHIFY, { href: "/panel/ekip", label: "Ekip" }, PASSWORD],
+  team: [AGENTS, GRAPHIFY, PASSWORD],
   client: [{ href: "/panel/musteri", label: "Projelerim" }, PASSWORD],
 };
 

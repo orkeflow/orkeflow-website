@@ -59,3 +59,6 @@ __pycache__/
 
 # packaged brand archives (rebuilt from brand/output)
 /brand/*.zip
+
+# graphify output (rebuilt locally, learned by `npm run agent:learn`)
+/graphify-out/

@@ -230,7 +230,10 @@ npm run db:seed     # demo hesaplar: owner@ / team@ / client@ / client2@orkeflow
 npm test            # birim testleri
 npm run test:rls    # RLS testleri (bağlı projeye karşı)
 npm run qa:flows    # tarayıcı akışları; SEED_PASSWORD varsa rol erişimi de test edilir
+npm run agent:learn # graphify-out/graph.json içeriğini Graf ajanına öğretir
 ```
+
+**Ajan yetenekleri.** Owner ve team `/panel/agents` sayfasından yeni ajan ekler (ilk boş masaya oturur) ve bir ajana yetenek verir. Yeteneğin kaynağı bir GitHub reposu ya da GitHub'daki bir `.md` dosyasıdır; sunucu yalnızca GitHub'dan README'yi (ya da o dosyayı) okur, başlığını ve bölümlerini ajanın hafızasına yazar ve yeteneği "Öğrendi" yapar. "Öğret" düğmesi kaynağı yeniden okur. `learn_via = 'graphify'` olan yetenekler (Graf'ın graphify'ı) panelden öğretilmez, hafızaları yalnızca aşağıdaki yerel çalıştırmayla değişir. Bir ajanın yetenekleri `agent_skills` tablosunda, yetenekten öğrendikleri `memories` içinde `<skill_key>:<konu>` anahtarlarıyla durur ve `/panel/agents` altında "Yetenekler" bölümünde görünür. Graf ajanına graphify ([Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify), Apache-2.0) verilmiştir. Öğretmek için graphify kurulur (`uv tool install graphifyy`, `pipx install graphifyy` ya da `pip install --user graphifyy`; son durumda `graphify` PATH'te olmayabilir, Windows'ta `%APPDATA%\Python\Python3xx\Scripts` altındadır), repo kökünde `graphify extract . --code-only` çalıştırılır (yalnızca yerel AST, API anahtarı gerekmez, içerik dışarı gitmez), ardından `npm run agent:learn` en çok bağlantılı kavramları Graf'ın hafızasına yazar ve yeteneği "Öğrendi" yapar. `graphify-out/` git'e girmez.
 
 `db:seed` demo verisini ve demo şifrelerini yeniden kurar; QA veya el ile deneme bir şifreyi değiştirdiyse bunu çalıştırmak hesapları ilk haline döndürür. `qa:flows` `.env.local` dosyasını kendisi okur; şifreyi yazdırmaz.
 

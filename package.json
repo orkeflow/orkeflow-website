@@ -16,7 +16,8 @@
     "test:rls": "node --env-file=.env.local node_modules/vitest/vitest.mjs run tests/rls",
     "db:push": "supabase db push",
     "db:types": "supabase gen types typescript --linked --schema public > src/lib/supabase/database.types.ts",
-    "db:seed": "node --env-file=.env.local scripts/seed.mjs"
+    "db:seed": "node --env-file=.env.local scripts/seed.mjs",
+    "agent:learn": "node --env-file=.env.local scripts/learn-skill.mjs"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.3.0",

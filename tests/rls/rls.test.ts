@@ -11,7 +11,7 @@ const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const password = process.env.SEED_PASSWORD;
 const configured = Boolean(url && anonKey && password);
 const ORG_A = "00000000-0000-4000-8000-00000000000a";
-const INTERNAL = ["agents", "agent_tasks", "approvals", "reports", "memories", "activity_log"] as const;
+const INTERNAL = ["agents", "agent_tasks", "approvals", "reports", "memories", "activity_log", "agent_skills"] as const;
 // Typed against the generated schema, so a mistyped table name here fails typecheck, and at runtime
 // PostgREST answers PGRST205, which the anonymous test below does not accept.
 const ALL_TABLES = [

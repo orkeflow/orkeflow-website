@@ -56,6 +56,53 @@ export type Database = {
           },
         ]
       }
+      agent_skills: {
+        Row: {
+          agent_id: string
+          created_at: string
+          description: string
+          id: string
+          learn_via: string
+          learned_at: string | null
+          name: string
+          skill_key: string
+          source_url: string | null
+          status: Database["public"]["Enums"]["skill_status"]
+        }
+        Insert: {
+          agent_id: string
+          created_at?: string
+          description?: string
+          id?: string
+          learn_via?: string
+          learned_at?: string | null
+          name: string
+          skill_key: string
+          source_url?: string | null
+          status?: Database["public"]["Enums"]["skill_status"]
+        }
+        Update: {
+          agent_id?: string
+          created_at?: string
+          description?: string
+          id?: string
+          learn_via?: string
+          learned_at?: string | null
+          name?: string
+          skill_key?: string
+          source_url?: string | null
+          status?: Database["public"]["Enums"]["skill_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agent_skills_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "agents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       agent_tasks: {
         Row: {
           agent_id: string
@@ -483,6 +530,7 @@ export type Database = {
       approval_decision: "pending" | "approved" | "rejected"
       client_approval_status: "pending" | "approved" | "changes_requested"
       project_status: "active" | "paused" | "completed"
+      skill_status: "learning" | "learned"
       task_status:
         | "todo"
         | "in_progress"
@@ -627,6 +675,7 @@ export const Constants = {
       approval_decision: ["pending", "approved", "rejected"],
       client_approval_status: ["pending", "approved", "changes_requested"],
       project_status: ["active", "paused", "completed"],
+      skill_status: ["learning", "learned"],
       task_status: [
         "todo",
         "in_progress",

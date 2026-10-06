@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CELL_H, CELL_W, DESK_COUNT, WORLD_H, WORLD_W, deskOrigin, fitScale } from "@/components/panel/office/layout";
+import { CELL_H, CELL_W, DESK_COUNT, MAX_SCALE, WORLD_H, WORLD_W, deskOrigin, fitScale } from "@/components/panel/office/layout";
 import { MASCOT_H, MASCOT_W, mascotPalette, paintMascot } from "@/components/panel/office/mascot-art";
 
 describe("office layout", () => {
@@ -31,7 +31,7 @@ describe("office layout", () => {
 
   it("scales to the container width but never past the cap", () => {
     expect(fitScale(WORLD_W * 2)).toBe(2);
-    expect(fitScale(10_000)).toBe(3.5);
+    expect(fitScale(10_000)).toBe(MAX_SCALE);
     expect(fitScale(0)).toBe(1);
   });
 });

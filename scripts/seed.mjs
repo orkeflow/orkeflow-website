@@ -61,6 +61,7 @@ const agents = [
   ["Ece", "E-ticaret ajanı", "ece", "blocked"],
   ["Rüzgar", "Entegrasyon ajanı", "ruzgar", "offline"],
   ["Nova", "Kalite kontrol ajanı", "nova", "working"],
+  ["Graf", "Bilgi grafiği ajanı", "graf", "working"],
 ].map(([name, title, mascot_key, status], desk_slot) => ({ name, title, mascot_key, status, desk_slot }));
 const agentRows = must(await db.from("agents").upsert(agents, { onConflict: "desk_slot" }).select("id, desk_slot"), "agents");
 const agentId = (slot) => agentRows.find((a) => a.desk_slot === slot).id;
@@ -91,10 +92,22 @@ const [task] = must(await db.from("agent_tasks").insert([
 must(await db.from("approvals").insert([{ task_id: task.id, note: "İç not: fiyatı kontrol et" }]), "approvals");
 must(await db.from("reports").insert([{ agent_id: agentId(4), title: "Haftalık rapor", body_md: "İç rapor" }]), "reports");
 must(await db.from("memories").insert([{ agent_id: agentId(1), key: "ton", content: "Samimi ama kısa" }]), "memories");
+// Graf is given graphify but has not learned it yet: `npm run agent:learn` does that from a real run.
+// It also gets the graphify repo as a skill; the panel learns that one from the README.
+must(await db.from("agent_skills").upsert([{
+  agent_id: agentId(8), skill_key: "graphify", name: "Graphify",
+  description: "Kodu ve dokümanları sorgulanabilir bir bilgi grafiğine çevirir.",
+  source_url: "https://github.com/Graphify-Labs/graphify", status: "learning", learned_at: null, learn_via: "graphify",
+}, {
+  // The repo itself, learned from its README with "Öğret" on the Graphify tab.
+  agent_id: agentId(8), skill_key: "graphify-repo", name: "Graphify reposu",
+  description: "graphify'ın ne olduğu, nasıl kurulup çalıştırıldığı.",
+  source_url: "https://github.com/Graphify-Labs/graphify", status: "learning", learned_at: null, learn_via: "source",
+}], { onConflict: "agent_id,skill_key" }), "agent_skills");
 // The audit log is not wiped wholesale: only the single row this script writes is replaced.
 must(await db.from("activity_log").delete().eq("action", "seed"), "clear activity_log");
 must(await db.from("activity_log").insert([
   { actor_id: ownerId, agent_id: agentId(0), action: "seed", payload: { source: "scripts/seed.mjs" } },
 ]), "activity_log");
 
-console.log("Seed tamam: 2 org, 4 kullanıcı, 8 ajan.");
+console.log("Seed tamam: 2 org, 4 kullanıcı, 9 ajan.");

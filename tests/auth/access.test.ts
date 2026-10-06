@@ -37,10 +37,10 @@ describe("panelNavFor", () => {
   it("never gives clients the Agents link", () => {
     expect(hrefs("client")).toEqual(["/panel/musteri", "/panel/sifre"]);
   });
-  it("gives team Agents but not team management", () => {
-    expect(hrefs("team")).toEqual(["/panel/agents", "/panel/sifre"]);
+  it("gives team Agents and Graphify but not team management", () => {
+    expect(hrefs("team")).toEqual(["/panel/agents", "/panel/graphify", "/panel/sifre"]);
   });
   it("gives owner Agents and team management", () => {
-    expect(hrefs("owner")).toEqual(["/panel/agents", "/panel/ekip", "/panel/sifre"]);
+    expect(hrefs("owner")).toEqual(["/panel/agents", "/panel/graphify", "/panel/ekip", "/panel/sifre"]);
   });
 });

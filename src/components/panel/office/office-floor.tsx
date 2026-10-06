@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AGENT_STATUS_LABEL } from "@/lib/panel/labels";
-import { WORLD_H, WORLD_W } from "./layout";
+import { MAX_SCALE, WORLD_H, WORLD_W } from "./layout";
 import type { OfficeAgent, OfficeScene } from "./scene";
 
 const POLL_MS = 15_000;
@@ -18,6 +18,12 @@ function isAgentList(value: unknown): value is OfficeAgent[] {
 
 export function OfficeFloor({ initialAgents }: { initialAgents: OfficeAgent[] }) {
   const [agents, setAgents] = useState(initialAgents);
+  // A server action (a new agent, say) re-renders the page with a fresh list: take it over at once.
+  const [serverAgents, setServerAgents] = useState(initialAgents);
+  if (serverAgents !== initialAgents) {
+    setServerAgents(initialAgents);
+    setAgents(initialAgents);
+  }
   const hostRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<OfficeScene | null>(null);
   const agentsRef = useRef(agents);
@@ -100,7 +106,7 @@ export function OfficeFloor({ initialAgents }: { initialAgents: OfficeAgent[] })
         ref={hostRef}
         aria-hidden="true"
         className="mt-6 w-full overflow-hidden rounded-lg border border-rule bg-night"
-        style={{ aspectRatio: `${WORLD_W} / ${WORLD_H}`, maxWidth: WORLD_W * 3.5 }}
+        style={{ aspectRatio: `${WORLD_W} / ${WORLD_H}`, maxWidth: WORLD_W * MAX_SCALE }}
       />
       <ul className="mt-6 grid gap-2" aria-label="Agent listesi">
         {agents.map((agent) => (
