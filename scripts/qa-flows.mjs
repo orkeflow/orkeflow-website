@@ -37,6 +37,19 @@ async function check(name, fn) {
 
 const url = (path) => new URL(path, base).toString();
 
+// Role checks sign in with the demo accounts from `npm run db:seed`. The password only
+// comes from the environment (`qa:flows` loads .env.local) and is never printed.
+const seedPassword = process.env.SEED_PASSWORD;
+async function login(page, email) {
+  await page.goto(url("/giris"), { waitUntil: "networkidle" });
+  // The page also carries a "Şifremi unuttum" form with its own "E-posta" field, so scope to the sign-in form.
+  const form = page.locator("form").filter({ has: page.getByRole("button", { name: "Giriş yap" }) });
+  await form.getByLabel("E-posta", { exact: true }).fill(email);
+  await form.getByLabel("Şifre", { exact: true }).fill(seedPassword);
+  await form.getByRole("button", { name: "Giriş yap" }).click();
+  await page.waitForURL("**/panel/**");
+}
+
 await check("video", async (page) => {
   await page.goto(url("/"), { waitUntil: "networkidle" });
   const frame = await page.locator("figure .aspect-video").boundingBox();
@@ -87,6 +100,53 @@ await check("404", async (page) => {
     result(`404: ${path} renders exactly one site header`, headers === 1, String(headers));
     result(`404: ${path} shows the message`, (await page.getByRole("heading", { name: "Bu sayfa bulunamadı." }).count()) === 1);
   }
+});
+
+await check("access", async (page) => {
+  const anon = await page.goto(url("/panel/agents"), { waitUntil: "domcontentloaded" });
+  result("access: anonymous /panel/agents goes to login", page.url().includes("/giris?next=%2Fpanel%2Fagents"), page.url());
+  result("access: login page is served", anon.ok());
+  const api = await page.request.get(url("/api/panel/agents"));
+  result("access: anonymous API call is 404", api.status() === 404, String(api.status()));
+  if (!seedPassword) {
+    result("access: role checks (set SEED_PASSWORD to run)", true, "skipped");
+    return;
+  }
+
+  await login(page, "client@orkeflow.test");
+  result("access: client lands on /panel/musteri", page.url().endsWith("/panel/musteri"), page.url());
+  const html = await page.content();
+  result("access: client HTML has no Agents link", !html.includes("/panel/agents"));
+  result("access: client sees own project", html.includes("Destek otomasyonu"));
+  result("access: client does not see other organisation", !html.includes("B firması"));
+  for (const path of ["/panel/agents", "/panel/ekip"]) {
+    const res = await page.goto(url(path), { waitUntil: "domcontentloaded" });
+    result(`access: client ${path} is 404`, res.status() === 404, String(res.status()));
+  }
+  const clientApi = await page.request.get(url("/api/panel/agents"));
+  result("access: client API call is 404", clientApi.status() === 404, String(clientApi.status()));
+});
+
+await check("access-team", async (page) => {
+  if (!seedPassword) return;
+  await login(page, "team@orkeflow.test");
+  result("access: team lands on /panel/agents", page.url().endsWith("/panel/agents"), page.url());
+  const nav = page.getByRole("navigation", { name: "Panel menüsü" });
+  result("access: team menu has Agents", (await nav.getByRole("link", { name: "Agents" }).count()) === 1);
+  result("access: team menu has no Ekip", (await nav.getByRole("link", { name: "Ekip" }).count()) === 0);
+  const ekip = await page.goto(url("/panel/ekip"), { waitUntil: "domcontentloaded" });
+  result("access: team /panel/ekip is 404", ekip.status() === 404, String(ekip.status()));
+  const api = await page.request.get(url("/api/panel/agents"));
+  result("access: team API returns 8 agents", api.status() === 200 && (await api.json()).agents.length === 8);
+});
+
+await check("access-owner", async (page) => {
+  if (!seedPassword) return;
+  await login(page, "owner@orkeflow.test");
+  const nav = page.getByRole("navigation", { name: "Panel menüsü" });
+  result("access: owner menu has Ekip", (await nav.getByRole("link", { name: "Ekip" }).count()) === 1);
+  const ekip = await page.goto(url("/panel/ekip"), { waitUntil: "networkidle" });
+  result("access: owner /panel/ekip opens", ekip.status() === 200, String(ekip.status()));
 });
 
 await check("faq", async (page) => {

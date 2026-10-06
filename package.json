@@ -10,7 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "sync:brand": "node scripts/sync-brand.mjs",
     "qa:screens": "node scripts/qa-screens.mjs",
-    "qa:flows": "node scripts/qa-flows.mjs",
+    "qa:flows": "node --env-file-if-exists=.env.local scripts/qa-flows.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:rls": "node --env-file=.env.local node_modules/vitest/vitest.mjs run tests/rls",

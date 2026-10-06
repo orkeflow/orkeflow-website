@@ -181,6 +181,56 @@ if (req.headers["x-orkeflow-signature"] !== expected) return res.status(401).end
 
 Olay sözleşmesi `src/lib/analytics.ts` içindedir: `cta_project_click`, `service_view`, `scenario_view`, `video_play`, `workflow_example_complete`, `estimator_complete`, `lead_form_start`, `lead_form_submit_success`, `lead_form_submit_error`. Olaylar yalnızca izin verilen anahtarları (`source`, `service`, `scenario`, `sample`, `error`) taşır; kişisel veri gönderilmez. Ölçüm varsayılan olarak kapalıdır ve üçüncü taraf betik yüklenmez. Bir sağlayıcı seçildiğinde `NEXT_PUBLIC_ANALYTICS_ENABLED=true` ile çerez bandı açılır, olaylar onaydan sonra `window.dataLayer` dizisine yazılır; sağlayıcı betiği bu diziyi okuyacak şekilde eklenmelidir. Reddetme ve sonradan değiştirme `/cerezler` sayfasında çalışır.
 
+## Panel (Supabase)
+
+`/giris` ile girilen, rol bazlı (`owner`, `team`, `client`) iç panel. Pazarlama sitesi panel olmadan da çalışır: Supabase değişkenleri boşken `/giris` "Panel henüz yapılandırılmadı" der.
+
+| Rota | Kim açar |
+|---|---|
+| `/giris` | Herkes (şifre sıfırlama isteği de buradan) |
+| `/panel` | Giriş yapmış herkes; role göre yönlendirir |
+| `/panel/agents`, `/api/panel/agents` | Yalnızca `owner` ve `team`; diğerleri 404 alır |
+| `/panel/musteri` | `client`; yalnızca kendi organizasyonunun projeleri |
+| `/panel/ekip` | Yalnızca `owner` (davet ve rol değişikliği) |
+| `/panel/sifre` | Giriş yapmış herkes |
+| `/auth/confirm` | Davet ve şifre sıfırlama bağlantılarını doğrular |
+
+Giriş yapmamış kullanıcı `/panel*` adreslerinde `/giris?next=` adresine yönlendirilir. Panel sayfaları `noindex`'tir; `robots.txt` `/panel`, `/giris`, `/auth/` ve `/api/` yollarını dışarıda bırakır, sitemap'te yer almaz.
+
+### Kurulum (bir kez)
+
+Docker kurulu olmadığı için yerel Supabase çalıştırılmaz; uzak bir Supabase projesi kullanılır.
+
+1. supabase.com'da bir proje oluşturun.
+2. `.env.local` dosyasına `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` ve `SEED_PASSWORD` (en az 12 karakter) değerlerini girin. `db:seed` yalnızca `SEED_ALLOW_PROJECT_REF`, `NEXT_PUBLIC_SUPABASE_URL` içindeki proje kimliğine (`https://<ref>.supabase.co`) birebir eşitse çalışır; farklıysa hiçbir şeye dokunmadan durur.
+3. Terminalde `npx supabase login` ve `npx supabase link --project-ref <ref>` komutlarını çalıştırın.
+4. Supabase dashboard ayarları:
+   - **Authentication → Sign In / Providers → Email:** "Allow new users to sign up" kapalı olmalı. Hesapları yalnızca `owner` davet eder.
+   - **Authentication → URL Configuration:** Site URL `http://localhost:3000` (üretimde gerçek alan adı). **Redirect URLs** listesine `/auth/confirm` adresini ekleyin: `http://localhost:3000/auth/confirm` ve üretimde `https://<alan-adı>/auth/confirm`.
+   - **Authentication → Email Templates:** bağlantıları `token_hash` biçimine çevirin.
+     - **Invite user:** `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=invite&next=/panel/sifre`
+     - **Reset password:** `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/panel/sifre`
+   - **Secure password change** seçeneğini açmanız önerilir.
+
+E-posta şablonları ücretsiz planda yalnızca özel SMTP ile değiştirilebilir. Özel SMTP (ör. Resend) yapılandırılana kadar Supabase varsayılan şablonları kalır; bu şablonların bağlantısı `/auth/confirm` rotasına gelmez, bu yüzden davet ve şifre sıfırlama e-postalarındaki bağlantılar çalışmaz. Şablonları yukarıdaki `token_hash` bağlantılarıyla değiştirmek bu yüzden zorunludur; özel SMTP olmadan değiştirilemiyorsa önce SMTP'yi bağlayın.
+
+Şifre değiştirme (`/panel/sifre`): normal bir oturumda mevcut şifre istenir. Davet veya şifre sıfırlama bağlantısıyla açılan oturumda, bağlantıdan sonraki 15 dakika içinde mevcut şifre sorulmaz.
+
+### Komutlar
+
+```
+npm run db:push     # migration'ları bağlı projeye uygular
+npm run db:types    # src/lib/supabase/database.types.ts dosyasını yeniden üretir
+npm run db:seed     # demo hesaplar: owner@ / team@ / client@ / client2@orkeflow.test (şifre: SEED_PASSWORD)
+npm test            # birim testleri
+npm run test:rls    # RLS testleri (bağlı projeye karşı)
+npm run qa:flows    # tarayıcı akışları; SEED_PASSWORD varsa rol erişimi de test edilir
+```
+
+`db:seed` demo verisini ve demo şifrelerini yeniden kurar; QA veya el ile deneme bir şifreyi değiştirdiyse bunu çalıştırmak hesapları ilk haline döndürür. `qa:flows` `.env.local` dosyasını kendisi okur; şifreyi yazdırmaz.
+
+Yetki üç katmanda uygulanır: sayfa/handler'larda `src/lib/auth/dal.ts`, veride RLS (`supabase/migrations`), menüde `panelNavFor`. Menüyü gizlemek tek başına koruma değildir; yeni bir korumalı sayfa ya da handler ilk satırında `requireRole` veya `userWithRole` çağırmalıdır.
+
 ## Yapılan kontroller (3 Ekim 2026)
 
 | Kontrol | Sonuç |
