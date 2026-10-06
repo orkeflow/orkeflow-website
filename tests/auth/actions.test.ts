@@ -5,15 +5,18 @@ const state = vi.hoisted(() => ({
   signInError: null as null | { message: string },
   profile: null as null | { role: string; email?: string; full_name?: string; org_id?: string | null },
   user: { id: "u1" } as null | { id: string },
+  claims: null as null | { email?: string; amr?: unknown },
   signOut: vi.fn(async () => ({ error: null })),
   reset: vi.fn(async () => ({ error: null })),
   updateUser: vi.fn(async () => ({ error: null as null | { message: string } })),
+  verifyPassword: vi.fn(async () => ({ error: null as null | { message: string } })),
 }));
 
 // Records what the actions ask Supabase for, so a wrong table, row filter or payload fails a test.
 const spies = vi.hoisted(() => ({
   createClient: vi.fn(),
   signInWithPassword: vi.fn(),
+  stateless: vi.fn(),
   from: vi.fn(),
   eq: vi.fn(),
 }));
@@ -23,6 +26,13 @@ vi.mock("next/navigation", () => ({
   notFound: vi.fn(() => { throw new Error("NOT_FOUND"); }),
 }));
 vi.mock("@/lib/supabase/env", () => ({ isSupabaseConfigured: () => state.configured }));
+// The password check must run on a client that never reads or writes the visitor's cookies.
+vi.mock("@/lib/supabase/stateless", () => ({
+  createSupabaseStatelessClient: () => {
+    spies.stateless();
+    return { auth: { signInWithPassword: state.verifyPassword } };
+  },
+}));
 vi.mock("@/lib/supabase/server", () => ({
   createSupabaseServerClient: async () => {
     spies.createClient();
@@ -36,6 +46,7 @@ vi.mock("@/lib/supabase/server", () => ({
         resetPasswordForEmail: state.reset,
         updateUser: state.updateUser,
         getUser: async () => ({ data: { user: state.user } }),
+        getClaims: async () => ({ data: state.claims ? { claims: state.claims } : null, error: null }),
       },
       from: (table: string) => {
         spies.from(table);
@@ -170,9 +181,16 @@ describe("requestPasswordReset", () => {
 });
 
 describe("setPassword", () => {
+  const NEW = "uzun-bir-sifre-1";
+  const submit = (extra: Record<string, string> = {}) => setPassword({}, form({ password: NEW, confirm: NEW, ...extra }));
+  const nowSec = () => Math.floor(Date.now() / 1000);
+
   beforeEach(() => {
     state.profile = { email: "u@x.test", full_name: "U", role: "client", org_id: "o1" };
+    // By default the session came from a link opened a minute ago.
+    state.claims = { email: "u@x.test", amr: [{ method: "otp", timestamp: nowSec() - 60 }] };
     state.updateUser.mockReset().mockResolvedValue({ error: null });
+    state.verifyPassword.mockReset().mockResolvedValue({ error: null });
   });
 
   it("requires at least 12 characters", async () => {
@@ -185,14 +203,26 @@ describe("setPassword", () => {
     expect(state.updateUser).not.toHaveBeenCalled();
   });
 
+  it("refuses passwords over 72 bytes, counting bytes and not characters", async () => {
+    const tooLong = "ş".repeat(37); // 37 characters, 74 bytes
+    expect(await setPassword({}, form({ password: tooLong, confirm: tooLong }))).toEqual({ error: "Şifre en fazla 72 bayt olabilir." });
+    expect(state.updateUser).not.toHaveBeenCalled();
+  });
+
+  it("accepts exactly 72 bytes", async () => {
+    const edge = "a".repeat(72);
+    await expect(setPassword({}, form({ password: edge, confirm: edge }))).rejects.toThrow("REDIRECT");
+    expect(state.updateUser).toHaveBeenCalledWith({ password: edge });
+  });
+
   it("updates the password and opens the user's panel home", async () => {
-    await expect(setPassword({}, form({ password: "uzun-bir-sifre-1", confirm: "uzun-bir-sifre-1" }))).rejects.toThrow("REDIRECT /panel/musteri");
-    expect(state.updateUser).toHaveBeenCalledWith({ password: "uzun-bir-sifre-1" });
+    await expect(submit()).rejects.toThrow("REDIRECT /panel/musteri");
+    expect(state.updateUser).toHaveBeenCalledWith({ password: NEW });
   });
 
   it("sends staff to the agents page after saving", async () => {
     state.profile = { email: "t@x.test", full_name: "T", role: "team", org_id: null };
-    await expect(setPassword({}, form({ password: "uzun-bir-sifre-1", confirm: "uzun-bir-sifre-1" }))).rejects.toThrow("REDIRECT /panel/agents");
+    await expect(submit()).rejects.toThrow("REDIRECT /panel/agents");
   });
 
   it("keeps the password exactly as typed", async () => {
@@ -202,18 +232,78 @@ describe("setPassword", () => {
 
   it("refuses without a session and never calls updateUser", async () => {
     state.user = null;
-    expect(await setPassword({}, form({ password: "uzun-bir-sifre-1", confirm: "uzun-bir-sifre-1" }))).toEqual({ error: "Oturum bulunamadı. Bağlantıyı yeniden açın." });
+    expect(await submit()).toEqual({ error: "Oturum bulunamadı. Bağlantıyı yeniden açın." });
     expect(state.updateUser).not.toHaveBeenCalled();
   });
 
   it("refuses an account that has no panel profile", async () => {
     state.profile = null;
-    expect(await setPassword({}, form({ password: "uzun-bir-sifre-1", confirm: "uzun-bir-sifre-1" }))).toEqual({ error: "Oturum bulunamadı. Bağlantıyı yeniden açın." });
+    expect(await submit()).toEqual({ error: "Oturum bulunamadı. Bağlantıyı yeniden açın." });
     expect(state.updateUser).not.toHaveBeenCalled();
   });
 
   it("answers in Turkish and stays on the page when Supabase refuses the password", async () => {
     state.updateUser.mockResolvedValue({ error: { message: "New password should be different from the old password." } });
-    expect(await setPassword({}, form({ password: "uzun-bir-sifre-1", confirm: "uzun-bir-sifre-1" }))).toEqual({ error: "Şifre kaydedilemedi, tekrar deneyin." });
+    expect(await submit()).toEqual({ error: "Şifre kaydedilemedi, tekrar deneyin." });
+  });
+
+  describe("current password", () => {
+    it("is not asked for after a fresh invite or recovery link", async () => {
+      await expect(submit()).rejects.toThrow("REDIRECT");
+      expect(spies.stateless).not.toHaveBeenCalled();
+      expect(state.verifyPassword).not.toHaveBeenCalled();
+    });
+
+    it("is asked for when the link session is older than 15 minutes", async () => {
+      state.claims = { email: "u@x.test", amr: [{ method: "otp", timestamp: nowSec() - 16 * 60 }] };
+      expect(await submit()).toEqual({ error: "Mevcut şifre gerekli. Sayfayı yenileyip tekrar deneyin." });
+      expect(state.updateUser).not.toHaveBeenCalled();
+    });
+
+    it("is asked for in a normal password session, however fresh", async () => {
+      state.claims = { email: "u@x.test", amr: [{ method: "password", timestamp: nowSec() }] };
+      expect(await submit()).toEqual({ error: "Mevcut şifre gerekli. Sayfayı yenileyip tekrar deneyin." });
+      expect(state.updateUser).not.toHaveBeenCalled();
+      expect(state.verifyPassword).not.toHaveBeenCalled();
+    });
+
+    it("is asked for when the claims cannot be read", async () => {
+      state.claims = null;
+      expect(await submit({ currentPassword: "eski-sifre-123" })).toEqual({ error: "Mevcut şifre hatalı." });
+      expect(state.updateUser).not.toHaveBeenCalled();
+    });
+
+    it("refuses a wrong current password and never calls updateUser", async () => {
+      state.claims = { email: "u@x.test", amr: [{ method: "password", timestamp: nowSec() }] };
+      state.verifyPassword.mockResolvedValue({ error: { message: "Invalid login credentials" } });
+      expect(await submit({ currentPassword: "yanlis-sifre-12" })).toEqual({ error: "Mevcut şifre hatalı." });
+      expect(state.updateUser).not.toHaveBeenCalled();
+    });
+
+    it("accepts the right current password", async () => {
+      state.claims = { email: "u@x.test", amr: [{ method: "password", timestamp: nowSec() }] };
+      await expect(submit({ currentPassword: "eski-sifre-123" })).rejects.toThrow("REDIRECT /panel/musteri");
+      expect(state.updateUser).toHaveBeenCalledWith({ password: NEW });
+    });
+
+    it("checks it for the signed-in account's own email, taken from the verified claims", async () => {
+      state.claims = { email: "auth@x.test", amr: [{ method: "password", timestamp: nowSec() }] };
+      await expect(submit({ currentPassword: " eski sifre " })).rejects.toThrow("REDIRECT");
+      expect(state.verifyPassword).toHaveBeenCalledWith({ email: "auth@x.test", password: " eski sifre " });
+    });
+
+    it("verifies it on a stateless client, before updateUser", async () => {
+      state.claims = { email: "u@x.test", amr: [{ method: "password", timestamp: nowSec() }] };
+      await expect(submit({ currentPassword: "eski-sifre-123" })).rejects.toThrow("REDIRECT");
+      expect(spies.stateless).toHaveBeenCalledTimes(1);
+      expect(spies.signInWithPassword).not.toHaveBeenCalled(); // not the cookie-bound client
+      expect(state.verifyPassword.mock.invocationCallOrder[0]).toBeLessThan(state.updateUser.mock.invocationCallOrder[0]);
+    });
+
+    it("does not check it when the new password is already invalid", async () => {
+      state.claims = { email: "u@x.test", amr: [{ method: "password", timestamp: nowSec() }] };
+      expect(await setPassword({}, form({ password: "kisa", confirm: "kisa", currentPassword: "eski-sifre-123" }))).toEqual({ error: "Şifre en az 12 karakter olmalı." });
+      expect(state.verifyPassword).not.toHaveBeenCalled();
+    });
   });
 });
