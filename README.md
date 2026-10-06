@@ -202,7 +202,7 @@ Giriş yapmamış kullanıcı `/panel*` adreslerinde `/giris?next=` adresine yö
 Docker kurulu olmadığı için yerel Supabase çalıştırılmaz; uzak bir Supabase projesi kullanılır.
 
 1. supabase.com'da bir proje oluşturun.
-2. `.env.local` dosyasına `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` ve `SEED_PASSWORD` (en az 12 karakter) değerlerini girin. `db:seed` yalnızca `SEED_ALLOW_PROJECT_REF`, `NEXT_PUBLIC_SUPABASE_URL` içindeki proje kimliğine (`https://<ref>.supabase.co`) birebir eşitse çalışır; farklıysa hiçbir şeye dokunmadan durur.
+2. `.env.local` dosyasına şu değerleri girin: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SEED_PASSWORD` (en az 12 karakter) ve `SEED_ALLOW_PROJECT_REF=<proje kimliği>`. `db:seed` yalnızca `SEED_ALLOW_PROJECT_REF`, `NEXT_PUBLIC_SUPABASE_URL` içindeki proje kimliğine (`https://<ref>.supabase.co`) birebir eşitse çalışır; farklıysa hiçbir şeye dokunmadan durur. `NEXT_PUBLIC_SITE_ENV=production` iken de çalışmaz.
 3. Terminalde `npx supabase login` ve `npx supabase link --project-ref <ref>` komutlarını çalıştırın.
 4. Supabase dashboard ayarları:
    - **Authentication → Sign In / Providers → Email:** "Allow new users to sign up" kapalı olmalı. Hesapları yalnızca `owner` davet eder.
@@ -212,7 +212,7 @@ Docker kurulu olmadığı için yerel Supabase çalıştırılmaz; uzak bir Supa
      - **Reset password:** `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/panel/sifre`
    - **Secure password change** seçeneğini açmanız önerilir.
 
-E-posta şablonları ücretsiz planda yalnızca özel SMTP ile değiştirilebilir. Özel SMTP (ör. Resend) yapılandırılana kadar Supabase varsayılan şablonları kalır; bu şablonların bağlantısı `/auth/confirm` rotasına gelmez, bu yüzden davet ve şifre sıfırlama e-postalarındaki bağlantılar çalışmaz. Şablonları yukarıdaki `token_hash` bağlantılarıyla değiştirmek bu yüzden zorunludur; özel SMTP olmadan değiştirilemiyorsa önce SMTP'yi bağlayın.
+E-posta şablonları ücretsiz planda yalnızca özel SMTP ile değiştirilebilir. Özel SMTP (ör. Resend), **Authentication → SMTP Settings** bölümünden yapılandırılır; yapılandırılana kadar Supabase varsayılan şablonları kalır; bu şablonların bağlantısı `/auth/confirm` rotasına gelmez, bu yüzden davet ve şifre sıfırlama e-postalarındaki bağlantılar çalışmaz. Şablonları yukarıdaki `token_hash` bağlantılarıyla değiştirmek bu yüzden zorunludur; özel SMTP olmadan değiştirilemiyorsa önce SMTP'yi bağlayın.
 
 Şifre değiştirme (`/panel/sifre`): normal bir oturumda mevcut şifre istenir. Şifre doğrulandıktan sonra aynı hesap için yeni oturum kurulur; böylece **Secure password change** açıkken 24 saatten eski oturumlarda da şifre değiştirilebilir. Davet veya şifre sıfırlama bağlantısıyla açılan oturumda, bağlantıdan sonraki 15 dakika içinde mevcut şifre sorulmaz.
 

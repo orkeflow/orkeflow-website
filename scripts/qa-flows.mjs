@@ -131,6 +131,12 @@ await check("access-team", async (page) => {
   if (!seedPassword) return;
   await login(page, "team@orkeflow.test");
   result("access: team lands on /panel/agents", page.url().endsWith("/panel/agents"), page.url());
+  // A team-role 404 keeps the URL and the sidebar, so prove the page itself rendered.
+  const agentsPage = await page.goto(url("/panel/agents"), { waitUntil: "domcontentloaded" });
+  result("access: team /panel/agents is 200", agentsPage.status() === 200, String(agentsPage.status()));
+  const visible = (locator) => locator.waitFor({ state: "visible", timeout: 5000 }).then(() => true, () => false);
+  result("access: team sees the Agents heading", await visible(page.getByRole("heading", { level: 1, name: "Agents", exact: true })));
+  result("access: team sees a seeded agent", await visible(page.getByRole("main").getByText("Atlas").first()));
   const nav = page.getByRole("navigation", { name: "Panel menüsü" });
   result("access: team menu has Agents", (await nav.getByRole("link", { name: "Agents" }).count()) === 1);
   result("access: team menu has no Ekip", (await nav.getByRole("link", { name: "Ekip" }).count()) === 0);
