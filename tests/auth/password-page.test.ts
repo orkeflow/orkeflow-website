@@ -53,6 +53,19 @@ describe("/panel/sifre page", () => {
     expect(html).toContain('autoComplete="current-password"');
   });
 
+  it("tells someone without a password how to get one, right where the current password is asked", async () => {
+    s.claims = { amr: [{ method: "password", timestamp: now() }] };
+    const html = renderToStaticMarkup(await PasswordPage());
+    expect(html).toContain("Şifreniz yoksa (ör. davet bağlantınızın süresi dolduysa) çıkış yapıp giriş sayfasındaki &#x27;Şifremi unuttum&#x27; bağlantısını kullanın.");
+    // The hint belongs to the current-password field: it sits before the new-password field.
+    expect(html.indexOf("Şifreniz yoksa")).toBeGreaterThan(html.indexOf('name="currentPassword"'));
+    expect(html.indexOf("Şifreniz yoksa")).toBeLessThan(html.indexOf('name="password"'));
+  });
+
+  it("does not show that hint after a fresh link, where no current password is asked", async () => {
+    expect(renderToStaticMarkup(await PasswordPage())).not.toContain("Şifreniz yoksa");
+  });
+
   it("asks for it when the link is older than 15 minutes", async () => {
     s.claims = { amr: [{ method: "otp", timestamp: now() - 16 * 60 }] };
     expect(renderToStaticMarkup(await PasswordPage())).toContain("Mevcut şifre");

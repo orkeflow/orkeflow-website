@@ -12,7 +12,10 @@ export function PasswordForm({ needsCurrent }: { needsCurrent: boolean }) {
       {needsCurrent && (
         <div className="grid gap-2">
           <label htmlFor="pw0" className="field-label">Mevcut şifre</label>
-          <input id="pw0" name="currentPassword" type="password" autoComplete="current-password" required className="field-input" />
+          <input id="pw0" name="currentPassword" type="password" autoComplete="current-password" required aria-describedby="pw0-hint" className="field-input" />
+          <p id="pw0-hint" className="field-hint">
+            Şifreniz yoksa (ör. davet bağlantınızın süresi dolduysa) çıkış yapıp giriş sayfasındaki &apos;Şifremi unuttum&apos; bağlantısını kullanın.
+          </p>
         </div>
       )}
       <div className="grid gap-2">

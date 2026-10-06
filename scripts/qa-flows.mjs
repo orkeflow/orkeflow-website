@@ -144,6 +144,11 @@ await check("access-team", async (page) => {
   result("access: team /panel/ekip is 404", ekip.status() === 404, String(ekip.status()));
   const api = await page.request.get(url("/api/panel/agents"));
   result("access: team API returns 8 agents", api.status() === 200 && (await api.json()).agents.length === 8);
+  // Sign out through the sidebar form, then prove the session is gone: a protected page must send us to login.
+  await page.getByRole("button", { name: "Çıkış yap" }).click();
+  await page.waitForURL("**/giris");
+  await page.goto(url("/panel/agents"), { waitUntil: "domcontentloaded" });
+  result("access: after sign-out /panel/agents goes to login", page.url().includes("/giris?next=%2Fpanel%2Fagents"), page.url());
 });
 
 await check("access-owner", async (page) => {

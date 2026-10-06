@@ -187,15 +187,16 @@ Olay sözleşmesi `src/lib/analytics.ts` içindedir: `cta_project_click`, `servi
 
 | Rota | Kim açar |
 |---|---|
-| `/giris` | Herkes (şifre sıfırlama isteği de buradan) |
+| `/giris` | Herkes (şifre sıfırlama isteği de buradan). Giriş yapmış kullanıcı kendi panel ana sayfasına yönlendirilir: `owner` ve `team` için `/panel/agents`, `client` için `/panel/musteri` |
 | `/panel` | Giriş yapmış herkes; role göre yönlendirir |
-| `/panel/agents`, `/api/panel/agents` | Yalnızca `owner` ve `team`; diğerleri 404 alır |
-| `/panel/musteri` | `client`; yalnızca kendi organizasyonunun projeleri |
-| `/panel/ekip` | Yalnızca `owner` (davet ve rol değişikliği) |
+| `/panel/agents` | `owner` ve `team`; yanlış rolle girmiş kullanıcı 404 alır |
+| `/api/panel/agents` | `owner` ve `team`; giriş yapmamış olan ve yanlış rolde olan 404 (JSON) alır |
+| `/panel/musteri` | `client`; yalnızca kendi organizasyonunun projeleri. Yanlış rol 404 alır |
+| `/panel/ekip` | Yalnızca `owner`: davet ve rol değişikliği. Yalnızca `team` ve `client` rolleri verilir; `owner` rolü panelden atanamaz ve başka bir `owner`'ın rolü değiştirilemez. Yanlış rol 404 alır |
 | `/panel/sifre` | Giriş yapmış herkes |
-| `/auth/confirm` | Davet ve şifre sıfırlama bağlantılarını doğrular |
+| `/auth/confirm` | Davet ve şifre sıfırlama bağlantılarının açıldığı adres. Sayfa açılınca hiçbir şey doğrulanmaz: "Devam et" düğmesine basılınca bağlantı doğrulanır ve oturum açılır |
 
-Giriş yapmamış kullanıcı `/panel*` adreslerinde `/giris?next=` adresine yönlendirilir. Panel sayfaları `noindex`'tir; `robots.txt` `/panel`, `/giris`, `/auth/` ve `/api/` yollarını dışarıda bırakır, sitemap'te yer almaz.
+Giriş yapmamış kullanıcı `/panel*` sayfalarında `/giris?next=` adresine yönlendirilir (yalnızca API 404 döner). 404'ü yalnızca giriş yapmış ama yetkisiz rolde olan kullanıcı alır; böylece sayfanın varlığı da gizlenir. Panel sayfaları `noindex`'tir; `robots.txt` `/panel`, `/giris`, `/auth/` ve `/api/` yollarını dışarıda bırakır, sitemap'te yer almaz.
 
 ### Kurulum (bir kez)
 
@@ -213,6 +214,10 @@ Docker kurulu olmadığı için yerel Supabase çalıştırılmaz; uzak bir Supa
    - **Secure password change** seçeneğini açmanız önerilir.
 
 E-posta şablonları ücretsiz planda yalnızca özel SMTP ile değiştirilebilir. Özel SMTP (ör. Resend), **Authentication → SMTP Settings** bölümünden yapılandırılır; yapılandırılana kadar Supabase varsayılan şablonları kalır; bu şablonların bağlantısı `/auth/confirm` rotasına gelmez, bu yüzden davet ve şifre sıfırlama e-postalarındaki bağlantılar çalışmaz. Şablonları yukarıdaki `token_hash` bağlantılarıyla değiştirmek bu yüzden zorunludur; özel SMTP olmadan değiştirilemiyorsa önce SMTP'yi bağlayın.
+
+Bağlantı adımı: e-postadaki bağlantı `/auth/confirm?token_hash=…&type=…&next=…` adresine gider (şablon bağlantıları bu yüzden değişmez). Bu adres yalnızca bir "Bağlantıyı onaylayın" sayfası gösterir; bağlantı kişi "Devam et" düğmesine basınca doğrulanır. E-posta güvenlik tarayıcıları ve bağlantı önizlemeleri adresleri önceden açtığı için, doğrulama sayfa açılırken yapılsaydı tek kullanımlık bağlantı kişi tıklamadan harcanırdı. Geçersiz, süresi dolmuş veya zaten kullanılmış bağlantı `/giris?error=link` sayfasına düşer.
+
+Süresi dolan davet: `/panel/ekip` sayfasında aynı e-postayla "Davet gönder" formunu yeniden gönderin. Hesap henüz onaylanmamışsa davet yeniden gönderilir ("Davet yeniden gönderildi."); hiçbir kayıt eklenmez veya silinir, rol ve organizasyon ilk davettekiyle kalır (değiştirmek için kişinin rol formunu kullanın). Hesabı onaylamış veya bir kez giriş yapmış kullanıcı için "Bu e-posta zaten kayıtlı." yanıtı döner; şifresini unutmuşsa giriş sayfasındaki "Şifremi unuttum" kullanılır.
 
 Şifre değiştirme (`/panel/sifre`): normal bir oturumda mevcut şifre istenir. Şifre doğrulandıktan sonra aynı hesap için yeni oturum kurulur; böylece **Secure password change** açıkken 24 saatten eski oturumlarda da şifre değiştirilebilir. Davet veya şifre sıfırlama bağlantısıyla açılan oturumda, bağlantıdan sonraki 15 dakika içinde mevcut şifre sorulmaz.
 
@@ -283,6 +288,12 @@ Bu kalemler kod üretimini durdurmaz, ancak canlı yayın kriterleri için gerç
 | Ölçüm sağlayıcısı ve onay politikası | Kapalı | Sağlayıcı seçilince `NEXT_PUBLIC_ANALYTICS_ENABLED=true` ve betik entegrasyonu |
 | Hosting | Belirlenmedi | Node destekli bir platform (`npm run build` + `npm start`) veya Next.js destekli barındırma |
 | Çok örnekli barındırma | — | Oran sınırlama/idempotency için paylaşılan depo |
+| Supabase özel SMTP | Yok; Supabase'in varsayılan e-posta servisi yalnızca deneme içindir (çok düşük saatlik sınır) | **Authentication → SMTP Settings**'e gerçek bir SMTP sağlayıcısı (ör. Resend) bağlayın; davet ve sıfırlama e-postaları bu olmadan güvenilir gitmez |
+| Supabase e-posta şablonları | Varsayılan şablonlar `/auth/confirm` rotasına gelmez | **Invite user** ve **Reset password** şablonlarını Kurulum bölümündeki `token_hash` bağlantılarıyla değiştirin (özel SMTP gerekir); ardından gerçek bir davet ve bir sıfırlama e-postasını uçtan uca deneyin |
+| Supabase üretim URL'leri | Site URL `http://localhost:3000` | **Authentication → URL Configuration:** Site URL'yi üretim alan adına çevirin ve **Redirect URLs**'e `https://<alan-adı>/auth/confirm` ekleyin. Şablonlar `{{ .SiteURL }}` kullandığından yanlış Site URL, bağlantıları yanlış adrese götürür |
+| Supabase Secure password change | Önerilir, panel buna göre yazıldı | **Authentication → Sign In / Providers → Email** altında açın; açıkken `/panel/sifre` şifreyi doğrulayıp oturumu yeniler |
+| Supabase herkese açık kayıt | Kapalı olmalı | "Allow new users to sign up" kapalı kalmalı; hesaplar yalnızca `owner` davetiyle açılır (yerel `supabase/config.toml` de `enable_signup = false`) |
+| Supabase auth oran sınırları | Varsayılanlar | Sınırlar IP başınadır, giriş ve bağlantı doğrulama istekleri ise sunucudan Supabase'e gider; barındırma sunucusunun IP'si tüm kullanıcılar için ortaktır, yani sınır herkes arasında paylaşılır (yerel `config.toml` varsayılanı: 5 dakikada 30 giriş ve 30 doğrulama). **Authentication → Rate Limits** değerlerini beklenen kullanıma göre ayarlayın ve üretimde izleyin |
 
 ## Yayın kontrol listesi
 
@@ -292,5 +303,6 @@ Bu kalemler kod üretimini durdurmaz, ancak canlı yayın kriterleri için gerç
 4. Gerçek teslimat kanalına bir test talebi gönderildi ve alıcı tarafta görüldü; ardından test kaydı silindi.
 5. Yasal metinler onaylandı; taslak notu kalktı.
 6. `npm run qa:flows -- --base <üretim-url>` çalıştırıldı (form testi gerçek bir talep oluşturur; teslimat kanalında ayrıca işaretleyin).
+7. Supabase kalemleri (yukarıdaki tablo): özel SMTP, iki e-posta şablonu, üretim Site URL ve `/auth/confirm` Redirect URL, Secure password change, kayıt kapalı. Gerçek bir davet e-postasındaki bağlantı tıklanıp "Devam et" ile şifre belirleme sayfasına ulaşıldı.
 
 Geri alma: Site durumsuzdur; önceki derlemeyi veya önceki git sürümünü yeniden yayımlamak yeterlidir. Form kayıtları (dosya adaptörü) proje kökündeki `.data/` altında tutulur ve dağıtımlar arasında korunmalıdır.
