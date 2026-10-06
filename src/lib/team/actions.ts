@@ -9,6 +9,16 @@ import { absoluteUrl } from "@/lib/site-config";
 import { parseInvite, parseRoleChange } from "./validation";
 
 const DENIED: FormState = { error: "Bu işlem için yetkiniz yok." };
+const ALREADY_REGISTERED: FormState = { error: "Bu e-posta zaten kayıtlı." };
+const INVITE_FAILED: FormState = { error: "Davet gönderilemedi." };
+
+// An auth user younger than this was created by the invite call that just returned it.
+// Generous on purpose: Supabase's clock and ours may differ by a few seconds.
+const CREATED_BY_THIS_CALL_MS = 60_000;
+
+// Operators get the reason in the server log; the browser only ever sees the Turkish answers above.
+const fail = (what: string, error?: { code?: string; message?: string } | null, fallback = "no data") =>
+  console.error(`[team] ${what}`, error?.code ?? error?.message ?? fallback);
 
 export async function inviteMember(_prev: FormState, formData: FormData): Promise<FormState> {
   // Checked before anything else: the service-role client below bypasses RLS.
@@ -19,24 +29,67 @@ export async function inviteMember(_prev: FormState, formData: FormData): Promis
   let { orgId } = parsed.value;
 
   const admin = createSupabaseAdminClient();
+
+  // Anyone who already has a profile is registered. Stop here, before an organisation is created
+  // or an invite is sent: inviting a pending (unconfirmed) user re-sends the mail and returns that
+  // very user, so everything after this point must never treat them as newly created.
+  const { data: existing, error: lookupError } = await admin.from("profiles").select("id").eq("email", email).limit(1);
+  if (lookupError) {
+    fail("profile lookup failed", lookupError);
+    return INVITE_FAILED;
+  }
+  if (existing?.length) return ALREADY_REGISTERED;
+
+  let createdOrgId: string | null = null;
   if (newOrgName) {
     const { data, error } = await admin.from("organizations").insert({ name: newOrgName }).select("id").single();
-    if (error || !data) return { error: "Organizasyon oluşturulamadı." };
-    orgId = data.id;
+    if (error || !data) {
+      fail("organization insert failed", error);
+      return { error: "Organizasyon oluşturulamadı." };
+    }
+    orgId = createdOrgId = data.id;
+  } else if (orgId) {
+    // A well-formed id is not an existing organisation; do not invite someone into thin air.
+    const { data, error } = await admin.from("organizations").select("id").eq("id", orgId).maybeSingle();
+    if (error) {
+      fail("organization lookup failed", error);
+      return INVITE_FAILED;
+    }
+    if (!data) return { error: "Müşteri için bir organizasyon seçin." };
   }
+
+  // Only an organisation this call created may be undone by it.
+  const dropCreatedOrg = async () => {
+    if (!createdOrgId) return;
+    const { error } = await admin.from("organizations").delete().eq("id", createdOrgId);
+    if (error) fail("organization rollback failed", error);
+  };
 
   const { data, error } = await admin.auth.admin.inviteUserByEmail(email, { redirectTo: absoluteUrl("/auth/confirm") });
   if (error || !data.user) {
-    return { error: /already been registered/i.test(error?.message ?? "") ? "Bu e-posta zaten kayıtlı." : "Davet gönderilemedi." };
+    fail("invite failed", error);
+    await dropCreatedOrg();
+    return error?.code === "email_exists" ? ALREADY_REGISTERED : INVITE_FAILED;
   }
 
   const { error: profileError } = await admin
     .from("profiles")
     .insert({ id: data.user.id, email, full_name: fullName, role, org_id: orgId });
   if (profileError) {
-    // Never leave an auth account without a profile behind.
-    await admin.auth.admin.deleteUser(data.user.id);
-    return { error: "Davet tamamlanamadı, tekrar deneyin." };
+    fail("profile insert failed", profileError);
+    // A duplicate key means this user already has a profile (a concurrent invite, say): they are
+    // registered and must be left alone. Otherwise delete the auth account only if this call
+    // created it. A pending invitee returned by a re-invite is an older account, and an unreadable
+    // creation time counts as "not ours". Never leave a fresh account without a profile behind,
+    // and never delete someone else's.
+    const alreadyHasProfile = profileError.code === "23505";
+    const createdAt = Date.parse(data.user.created_at);
+    if (!alreadyHasProfile && Date.now() - createdAt < CREATED_BY_THIS_CALL_MS) {
+      const { error: deleteError } = await admin.auth.admin.deleteUser(data.user.id);
+      if (deleteError) fail("auth user rollback failed", deleteError);
+    }
+    await dropCreatedOrg();
+    return alreadyHasProfile ? ALREADY_REGISTERED : { error: "Davet tamamlanamadı, tekrar deneyin." };
   }
 
   revalidatePath("/panel/ekip");
@@ -55,7 +108,10 @@ export async function changeMemberRole(_prev: FormState, formData: FormData): Pr
   // (role, org_id, full_name) are enforced as well. Only role and org_id are written here.
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.from("profiles").update({ role, org_id: orgId }).eq("id", userId).select("id");
-  if (error || !data?.length) return { error: "Rol güncellenemedi." };
+  if (error || !data?.length) {
+    fail("role update failed", error, "no row updated");
+    return { error: "Rol güncellenemedi." };
+  }
 
   revalidatePath("/panel/ekip");
   return { notice: "Rol güncellendi." };

@@ -29,6 +29,10 @@ describe("parseInvite", () => {
   ])("rejects %j", (input, error) => {
     expect(parseInvite(fd(input))).toEqual({ ok: false, error });
   });
+  it("lower-cases an organisation id so it compares like the database's uuid", () => {
+    const r = parseInvite(fd({ email: "a@b.co", fullName: "A", role: "client", orgId: ORG.toUpperCase() }));
+    expect(r).toMatchObject({ ok: true, value: { orgId: ORG } });
+  });
   it("drops the organisation for staff roles", () => {
     expect(parseInvite(fd({ email: "a@b.co", fullName: "A", role: "owner", orgId: ORG }))).toMatchObject({ ok: true, value: { orgId: null } });
   });
@@ -37,6 +41,10 @@ describe("parseInvite", () => {
 describe("parseRoleChange", () => {
   it("accepts a staff role", () => {
     expect(parseRoleChange(fd({ userId: USER, role: "team" }))).toEqual({ ok: true, value: { userId: USER, role: "team", orgId: null } });
+  });
+  it("lower-cases ids so the owner's self-check cannot be bypassed by changing case", () => {
+    expect(parseRoleChange(fd({ userId: USER.toUpperCase(), role: "team" }))).toEqual({ ok: true, value: { userId: USER, role: "team", orgId: null } });
+    expect(parseRoleChange(fd({ userId: USER, role: "client", orgId: ORG.toUpperCase() }))).toMatchObject({ ok: true, value: { orgId: ORG } });
   });
   it("requires an organisation for clients", () => {
     expect(parseRoleChange(fd({ userId: USER, role: "client" }))).toEqual({ ok: false, error: "Müşteri için bir organizasyon seçin." });
