@@ -3,7 +3,7 @@
 Orkeflow yapay zekâ ve otomasyon ajansının çok sayfalı Türkçe web sitesi. `prd.md` içindeki P0 ve P1 kapsamını uygular. Uygulama proje kökündedir; marka kiti (logo, film, önizleme sayfası ve üretim betikleri) değiştirilmeden `brand/` klasöründe durur.
 
 - **Altyapı:** Next.js 16.3.8 (App Router, Turbopack), React 19.2, TypeScript, Tailwind CSS 4
-- **Node:** 20.9 veya üzeri (geliştirme Node 25.8 ile yapıldı)
+- **Node:** 22.12 veya üzeri (geliştirme Node 25.8 ile yapıldı)
 - **Dil:** Türkçe (`<html lang="tr">`)
 
 ## Hızlı başlangıç
@@ -214,7 +214,7 @@ Docker kurulu olmadığı için yerel Supabase çalıştırılmaz; uzak bir Supa
 
 E-posta şablonları ücretsiz planda yalnızca özel SMTP ile değiştirilebilir. Özel SMTP (ör. Resend) yapılandırılana kadar Supabase varsayılan şablonları kalır; bu şablonların bağlantısı `/auth/confirm` rotasına gelmez, bu yüzden davet ve şifre sıfırlama e-postalarındaki bağlantılar çalışmaz. Şablonları yukarıdaki `token_hash` bağlantılarıyla değiştirmek bu yüzden zorunludur; özel SMTP olmadan değiştirilemiyorsa önce SMTP'yi bağlayın.
 
-Şifre değiştirme (`/panel/sifre`): normal bir oturumda mevcut şifre istenir. Davet veya şifre sıfırlama bağlantısıyla açılan oturumda, bağlantıdan sonraki 15 dakika içinde mevcut şifre sorulmaz.
+Şifre değiştirme (`/panel/sifre`): normal bir oturumda mevcut şifre istenir. Şifre doğrulandıktan sonra aynı hesap için yeni oturum kurulur; böylece **Secure password change** açıkken 24 saatten eski oturumlarda da şifre değiştirilebilir. Davet veya şifre sıfırlama bağlantısıyla açılan oturumda, bağlantıdan sonraki 15 dakika içinde mevcut şifre sorulmaz.
 
 ### Komutlar
 

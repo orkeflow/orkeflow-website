@@ -9,7 +9,14 @@ const state = vi.hoisted(() => ({
   signOut: vi.fn(async () => ({ error: null })),
   reset: vi.fn(async () => ({ error: null })),
   updateUser: vi.fn(async () => ({ error: null as null | { message: string } })),
-  verifyPassword: vi.fn(async () => ({ error: null as null | { message: string } })),
+  verifyPassword: vi.fn(async () => ({
+    data: {
+      user: { id: "u1" } as null | { id: string },
+      session: { access_token: "fresh-access", refresh_token: "fresh-refresh" } as null | { access_token: string; refresh_token: string },
+    },
+    error: null as null | { message: string },
+  })),
+  setSession: vi.fn(async () => ({ error: null as null | { message: string } })),
 }));
 
 // Records what the actions ask Supabase for, so a wrong table, row filter or payload fails a test.
@@ -45,6 +52,7 @@ vi.mock("@/lib/supabase/server", () => ({
         signOut: state.signOut,
         resetPasswordForEmail: state.reset,
         updateUser: state.updateUser,
+        setSession: state.setSession,
         getUser: async () => ({ data: { user: state.user } }),
         getClaims: async () => ({ data: state.claims ? { claims: state.claims } : null, error: null }),
       },
@@ -190,7 +198,11 @@ describe("setPassword", () => {
     // By default the session came from a link opened a minute ago.
     state.claims = { email: "u@x.test", amr: [{ method: "otp", timestamp: nowSec() - 60 }] };
     state.updateUser.mockReset().mockResolvedValue({ error: null });
-    state.verifyPassword.mockReset().mockResolvedValue({ error: null });
+    state.verifyPassword.mockReset().mockResolvedValue({
+      data: { user: { id: "u1" }, session: { access_token: "fresh-access", refresh_token: "fresh-refresh" } },
+      error: null,
+    });
+    state.setSession.mockReset().mockResolvedValue({ error: null });
   });
 
   it("requires at least 12 characters", async () => {
@@ -248,6 +260,35 @@ describe("setPassword", () => {
   });
 
   describe("current password", () => {
+    it("changes a password on a fresh same-account session when secure password change rejects the old session", async () => {
+      state.claims = { email: "u@x.test", amr: [{ method: "password", timestamp: nowSec() - 86401 }] };
+      state.updateUser.mockImplementation(async () => ({
+        error: state.setSession.mock.calls.length ? null : { message: "reauthentication_needed" },
+      }));
+      await expect(submit({ currentPassword: "eski-sifre-123" })).rejects.toThrow("REDIRECT /panel/musteri");
+      expect(state.setSession).toHaveBeenCalledWith({ access_token: "fresh-access", refresh_token: "fresh-refresh" });
+      expect(state.verifyPassword.mock.invocationCallOrder[0]).toBeLessThan(state.setSession.mock.invocationCallOrder[0]);
+      expect(state.setSession.mock.invocationCallOrder[0]).toBeLessThan(state.updateUser.mock.invocationCallOrder[0]);
+    });
+
+    it("does not adopt a verified session belonging to another account", async () => {
+      state.claims = { email: "u@x.test", amr: [{ method: "password", timestamp: nowSec() }] };
+      state.verifyPassword.mockResolvedValueOnce({
+        data: { user: { id: "other-user" }, session: { access_token: "other-access", refresh_token: "other-refresh" } },
+        error: null,
+      });
+      expect(await submit({ currentPassword: "eski-sifre-123" })).toEqual({ error: "Mevcut şifre hatalı." });
+      expect(state.setSession).not.toHaveBeenCalled();
+      expect(state.updateUser).not.toHaveBeenCalled();
+    });
+
+    it("does not update the password if adopting the fresh session fails", async () => {
+      state.claims = { email: "u@x.test", amr: [{ method: "password", timestamp: nowSec() }] };
+      state.setSession.mockResolvedValueOnce({ error: { message: "invalid session" } });
+      expect(await submit({ currentPassword: "eski-sifre-123" })).toEqual({ error: "Oturum yenilenemedi. Yeniden giriş yapıp tekrar deneyin." });
+      expect(state.updateUser).not.toHaveBeenCalled();
+    });
+
     it("is not asked for after a fresh invite or recovery link", async () => {
       await expect(submit()).rejects.toThrow("REDIRECT");
       expect(spies.stateless).not.toHaveBeenCalled();
@@ -275,7 +316,7 @@ describe("setPassword", () => {
 
     it("refuses a wrong current password and never calls updateUser", async () => {
       state.claims = { email: "u@x.test", amr: [{ method: "password", timestamp: nowSec() }] };
-      state.verifyPassword.mockResolvedValue({ error: { message: "Invalid login credentials" } });
+      state.verifyPassword.mockResolvedValue({ data: { user: null, session: null }, error: { message: "Invalid login credentials" } });
       expect(await submit({ currentPassword: "yanlis-sifre-12" })).toEqual({ error: "Mevcut şifre hatalı." });
       expect(state.updateUser).not.toHaveBeenCalled();
     });

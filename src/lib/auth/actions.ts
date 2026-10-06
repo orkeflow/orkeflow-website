@@ -78,9 +78,16 @@ export async function setPassword(_prev: FormState, formData: FormData): Promise
     // The email comes from the verified token, which is what the account signs in with.
     const email = typeof claims?.email === "string" ? claims.email : null;
     if (!email) return { error: "Mevcut şifre hatalı." };
-    // Stateless client: this sign-in must never replace the cookies of the session being protected.
-    const { error: wrong } = await createSupabaseStatelessClient().auth.signInWithPassword({ email, password: current });
-    if (wrong) return { error: "Mevcut şifre hatalı." };
+    // Verify without changing cookies first, and adopt only a session for this exact account.
+    const { data: verified, error: wrong } = await createSupabaseStatelessClient().auth.signInWithPassword({ email, password: current });
+    if (wrong || verified.user?.id !== user.id || !verified.session) return { error: "Mevcut şifre hatalı." };
+    // Secure password change requires a recently created session, not just refreshed tokens.
+    // Use the session established by the current password so even an old browser session works.
+    const { error: sessionError } = await supabase.auth.setSession({
+      access_token: verified.session.access_token,
+      refresh_token: verified.session.refresh_token,
+    });
+    if (sessionError) return { error: "Oturum yenilenemedi. Yeniden giriş yapıp tekrar deneyin." };
   }
 
   const { error } = await supabase.auth.updateUser({ password });
