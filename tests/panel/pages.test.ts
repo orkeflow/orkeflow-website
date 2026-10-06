@@ -41,7 +41,7 @@ describe("/panel/agents page", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     state.deny = null;
-    state.rows = [{ id: "a1", name: "Atlas", title: "Araştırma", status: "waiting_approval" }];
+    state.rows = [{ id: "a1", name: "Atlas", title: "Araştırma", mascot_key: "atlas", desk_slot: 0, status: "waiting_approval" }];
   });
 
   it("checks the role itself, first, before the database is touched", async () => {
@@ -60,7 +60,7 @@ describe("/panel/agents page", () => {
   it("lists the agents ordered by desk slot", async () => {
     const html = renderToStaticMarkup(await AgentsPage());
     expect(state.from).toHaveBeenCalledWith("agents");
-    expect(state.select).toHaveBeenCalledWith("id, name, title, status");
+    expect(state.select).toHaveBeenCalledWith("id, name, title, mascot_key, desk_slot, status");
     expect(state.order).toHaveBeenCalledWith("desk_slot");
     expect(html).toContain("Atlas");
     expect(html).toContain("Araştırma");
