@@ -1,0 +1,47 @@
+import { describe, expect, it } from "vitest";
+import { parseInvite, parseRoleChange } from "@/lib/team/validation";
+
+const fd = (o: Record<string, string>) => { const f = new FormData(); for (const [k, v] of Object.entries(o)) f.set(k, v); return f; };
+const ORG = "00000000-0000-4000-8000-00000000000a";
+const USER = "11111111-1111-4111-8111-111111111111";
+
+describe("parseInvite", () => {
+  it("accepts a team member without an organisation", () => {
+    expect(parseInvite(fd({ email: " Ali@Firma.com ", fullName: "Ali", role: "team" }))).toEqual({
+      ok: true, value: { email: "ali@firma.com", fullName: "Ali", role: "team", orgId: null, newOrgName: null },
+    });
+  });
+  it("accepts a client with an existing organisation", () => {
+    const r = parseInvite(fd({ email: "a@b.co", fullName: "A", role: "client", orgId: ORG }));
+    expect(r).toMatchObject({ ok: true, value: { orgId: ORG, newOrgName: null } });
+  });
+  it("accepts a client with a new organisation name", () => {
+    const r = parseInvite(fd({ email: "a@b.co", fullName: "A", role: "client", orgId: "new", newOrgName: "Yeni Ltd" }));
+    expect(r).toMatchObject({ ok: true, value: { orgId: null, newOrgName: "Yeni Ltd" } });
+  });
+  it.each([
+    [{ email: "bad", fullName: "A", role: "team" }, "Geçerli bir e-posta girin."],
+    [{ email: "a@b.co", fullName: "", role: "team" }, "Ad soyad gerekli (en fazla 120 karakter)."],
+    [{ email: "a@b.co", fullName: "A", role: "admin" }, "Geçersiz rol."],
+    [{ email: "a@b.co", fullName: "A", role: "client" }, "Müşteri için bir organizasyon seçin."],
+    [{ email: "a@b.co", fullName: "A", role: "client", orgId: "new", newOrgName: " " }, "Yeni organizasyon adı gerekli."],
+    [{ email: "a@b.co", fullName: "A", role: "client", orgId: "not-a-uuid" }, "Müşteri için bir organizasyon seçin."],
+  ])("rejects %j", (input, error) => {
+    expect(parseInvite(fd(input))).toEqual({ ok: false, error });
+  });
+  it("drops the organisation for staff roles", () => {
+    expect(parseInvite(fd({ email: "a@b.co", fullName: "A", role: "owner", orgId: ORG }))).toMatchObject({ ok: true, value: { orgId: null } });
+  });
+});
+
+describe("parseRoleChange", () => {
+  it("accepts a staff role", () => {
+    expect(parseRoleChange(fd({ userId: USER, role: "team" }))).toEqual({ ok: true, value: { userId: USER, role: "team", orgId: null } });
+  });
+  it("requires an organisation for clients", () => {
+    expect(parseRoleChange(fd({ userId: USER, role: "client" }))).toEqual({ ok: false, error: "Müşteri için bir organizasyon seçin." });
+  });
+  it("rejects a malformed user id", () => {
+    expect(parseRoleChange(fd({ userId: "x", role: "team" }))).toEqual({ ok: false, error: "Geçersiz kullanıcı." });
+  });
+});
