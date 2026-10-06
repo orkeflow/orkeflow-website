@@ -4,8 +4,7 @@ import { SkipLink } from "@/components/site-header";
 import { requireUser } from "@/lib/auth/dal";
 import { panelNavFor } from "@/lib/auth/access";
 import { signOut } from "@/lib/auth/actions";
-
-const ROLE_LABEL = { owner: "Ajans sahibi", team: "Ekip", client: "Müşteri" } as const;
+import { ROLE_LABEL } from "@/lib/panel/labels";
 
 // Builds the shell only. Every page repeats its own role check: layouts do not re-run on navigation.
 export default async function PanelLayout({ children }: LayoutProps<"/panel">) {

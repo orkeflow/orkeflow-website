@@ -35,6 +35,7 @@ describe("/panel/ekip page", () => {
     s.orgs = [{ id: "org1", name: "Acme" }];
     s.people = [
       { id: "o1", email: "owner@x.test", full_name: "Sahip", role: "owner", org_id: null },
+      { id: "o2", email: "other-owner@x.test", full_name: "Diğer Sahip", role: "owner", org_id: null },
       { id: "t1", email: "team@x.test", full_name: "Ekip Üyesi", role: "team", org_id: null },
       { id: "c1", email: "client@x.test", full_name: "", role: "client", org_id: "org1" },
     ];
@@ -63,5 +64,20 @@ describe("/panel/ekip page", () => {
     expect(html).toContain('id="role-c1"');
     expect(html).not.toContain('id="role-o1"');
     expect(html).toContain("Davet gönder");
+  });
+
+  it("gives no role form to any owner row, only a note", async () => {
+    const html = renderToStaticMarkup(await TeamPage());
+    expect(html).toContain("Diğer Sahip");
+    expect(html).not.toContain('id="role-o2"');
+    expect(html).toContain("Ajans sahibi (rolü buradan değiştirilemez)");
+  });
+
+  it("never offers the owner role, in the invite form or in a role form", async () => {
+    const html = renderToStaticMarkup(await TeamPage());
+    expect(html).not.toContain('value="owner"');
+    // Invite form plus the team member and the client: three role selects, each with team and client.
+    expect(html.match(/<option value="team"[^>]*>Ekip<\/option>/g)).toHaveLength(3);
+    expect(html.match(/<option value="client"[^>]*>Müşteri<\/option>/g)).toHaveLength(3);
   });
 });

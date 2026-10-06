@@ -2,7 +2,9 @@
 
 import { useActionState, useState } from "react";
 import type { FormState } from "@/lib/auth/actions";
+import { ROLE_LABEL } from "@/lib/panel/labels";
 import { inviteMember } from "@/lib/team/actions";
+import { ASSIGNABLE_ROLES } from "@/lib/team/validation";
 import { FormMessage } from "@/components/panel/form-message";
 
 type Org = { id: string; name: string };
@@ -24,9 +26,7 @@ export function InviteForm({ orgs }: { orgs: Org[] }) {
       <div className="grid gap-2">
         <label htmlFor="inv-role" className="field-label">Rol</label>
         <select id="inv-role" name="role" value={role} onChange={(e) => setRole(e.target.value)} className="field-input">
-          <option value="team">Ekip</option>
-          <option value="owner">Ajans sahibi</option>
-          <option value="client">Müşteri</option>
+          {ASSIGNABLE_ROLES.map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}
         </select>
       </div>
       {role === "client" && (

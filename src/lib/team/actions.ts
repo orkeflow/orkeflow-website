@@ -11,6 +11,7 @@ import { parseInvite, parseRoleChange } from "./validation";
 const DENIED: FormState = { error: "Bu işlem için yetkiniz yok." };
 const ALREADY_REGISTERED: FormState = { error: "Bu e-posta zaten kayıtlı." };
 const INVITE_FAILED: FormState = { error: "Davet gönderilemedi." };
+const INVITE_RESENT: FormState = { notice: "Davet yeniden gönderildi." };
 
 // An auth user younger than this was created by the invite call that just returned it.
 // Generous on purpose: Supabase's clock and ours may differ by a few seconds.
@@ -20,6 +21,29 @@ const CREATED_BY_THIS_CALL_MS = 60_000;
 const fail = (what: string, error?: { code?: string; message?: string } | null, fallback = "no data") =>
   console.error(`[team] ${what}`, error?.code ?? error?.message ?? fallback);
 
+type AdminClient = ReturnType<typeof createSupabaseAdminClient>;
+
+// A profile already exists for this address. If its owner never opened the invite (the link expired,
+// say), send the invite again; GoTrue re-sends to unconfirmed users and returns the very same account.
+// Nothing is created, changed or deleted here: no organisation, no profile, never deleteUser.
+async function resendPendingInvite(admin: AdminClient, userId: string, email: string): Promise<FormState> {
+  const { data, error } = await admin.auth.admin.getUserById(userId);
+  if (error || !data.user) {
+    fail("auth user lookup failed", error);
+    return INVITE_FAILED;
+  }
+  // Both timestamps must be empty. Anyone who confirmed, or ever signed in, is a registered user
+  // and must not be mailed an invite: it would be a sign-in link for an account that is in use.
+  if (data.user.email_confirmed_at || data.user.last_sign_in_at) return ALREADY_REGISTERED;
+
+  const { error: resendError } = await admin.auth.admin.inviteUserByEmail(email, { redirectTo: absoluteUrl("/auth/confirm") });
+  if (resendError) {
+    fail("invite resend failed", resendError);
+    return INVITE_FAILED;
+  }
+  return INVITE_RESENT;
+}
+
 export async function inviteMember(_prev: FormState, formData: FormData): Promise<FormState> {
   // Checked before anything else: the service-role client below bypasses RLS.
   if (!(await userWithRole(["owner"]))) return DENIED;
@@ -28,17 +52,25 @@ export async function inviteMember(_prev: FormState, formData: FormData): Promis
   const { email, fullName, role, newOrgName } = parsed.value;
   let { orgId } = parsed.value;
 
-  const admin = createSupabaseAdminClient();
+  // Built only now, after the owner check and validation. A deployment without the service-role key
+  // gets the generic answer, and the operator gets the reason in the log, instead of a raw crash.
+  let admin: AdminClient;
+  try {
+    admin = createSupabaseAdminClient();
+  } catch {
+    console.error("[team] admin client unavailable");
+    return INVITE_FAILED;
+  }
 
-  // Anyone who already has a profile is registered. Stop here, before an organisation is created
-  // or an invite is sent: inviting a pending (unconfirmed) user re-sends the mail and returns that
+  // Anyone who already has a profile is not new. Stop here, before an organisation is created or a
+  // profile is inserted: inviting a pending (unconfirmed) user re-sends the mail and returns that
   // very user, so everything after this point must never treat them as newly created.
   const { data: existing, error: lookupError } = await admin.from("profiles").select("id").eq("email", email).limit(1);
   if (lookupError) {
     fail("profile lookup failed", lookupError);
     return INVITE_FAILED;
   }
-  if (existing?.length) return ALREADY_REGISTERED;
+  if (existing?.length) return resendPendingInvite(admin, existing[0].id, email);
 
   let createdOrgId: string | null = null;
   if (newOrgName) {
@@ -107,6 +139,15 @@ export async function changeMemberRole(_prev: FormState, formData: FormData): Pr
   // Runs as the owner, so the profiles_owner_update policy and the column grant
   // (role, org_id, full_name) are enforced as well. Only role and org_id are written here.
   const supabase = await createSupabaseServerClient();
+
+  // Another owner's role is not the panel's to change, whatever a crafted request asks for.
+  const { data: target, error: targetError } = await supabase.from("profiles").select("role").eq("id", userId).maybeSingle();
+  if (targetError) {
+    fail("target role lookup failed", targetError);
+    return { error: "Rol güncellenemedi." };
+  }
+  if (target?.role === "owner") return { error: "Ajans sahibinin rolü panelden değiştirilemez." };
+
   const { data, error } = await supabase.from("profiles").update({ role, org_id: orgId }).eq("id", userId).select("id");
   if (error || !data?.length) {
     fail("role update failed", error, "no row updated");

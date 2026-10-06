@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseInvite, parseRoleChange } from "@/lib/team/validation";
+import { ASSIGNABLE_ROLES, parseInvite, parseRoleChange } from "@/lib/team/validation";
 
 const fd = (o: Record<string, string>) => { const f = new FormData(); for (const [k, v] of Object.entries(o)) f.set(k, v); return f; };
 const ORG = "00000000-0000-4000-8000-00000000000a";
@@ -33,8 +33,15 @@ describe("parseInvite", () => {
     const r = parseInvite(fd({ email: "a@b.co", fullName: "A", role: "client", orgId: ORG.toUpperCase() }));
     expect(r).toMatchObject({ ok: true, value: { orgId: ORG } });
   });
-  it("drops the organisation for staff roles", () => {
-    expect(parseInvite(fd({ email: "a@b.co", fullName: "A", role: "owner", orgId: ORG }))).toMatchObject({ ok: true, value: { orgId: null } });
+  it("drops the organisation for the team role", () => {
+    expect(parseInvite(fd({ email: "a@b.co", fullName: "A", role: "team", orgId: ORG }))).toMatchObject({ ok: true, value: { orgId: null } });
+  });
+  it("never invites an owner: the panel only hands out team and client", () => {
+    expect(parseInvite(fd({ email: "a@b.co", fullName: "A", role: "owner" }))).toEqual({ ok: false, error: "Ajans sahibi rolü panelden atanamaz." });
+    expect(parseInvite(fd({ email: "a@b.co", fullName: "A", role: "owner", orgId: ORG }))).toEqual({ ok: false, error: "Ajans sahibi rolü panelden atanamaz." });
+  });
+  it("offers exactly the roles it accepts", () => {
+    expect([...ASSIGNABLE_ROLES]).toEqual(["team", "client"]);
   });
 });
 
@@ -45,6 +52,12 @@ describe("parseRoleChange", () => {
   it("lower-cases ids so the owner's self-check cannot be bypassed by changing case", () => {
     expect(parseRoleChange(fd({ userId: USER.toUpperCase(), role: "team" }))).toEqual({ ok: true, value: { userId: USER, role: "team", orgId: null } });
     expect(parseRoleChange(fd({ userId: USER, role: "client", orgId: ORG.toUpperCase() }))).toMatchObject({ ok: true, value: { orgId: ORG } });
+  });
+  it("never assigns the owner role", () => {
+    expect(parseRoleChange(fd({ userId: USER, role: "owner" }))).toEqual({ ok: false, error: "Ajans sahibi rolü panelden atanamaz." });
+  });
+  it("still calls an unknown role invalid", () => {
+    expect(parseRoleChange(fd({ userId: USER, role: "admin" }))).toEqual({ ok: false, error: "Geçersiz rol." });
   });
   it("requires an organisation for clients", () => {
     expect(parseRoleChange(fd({ userId: USER, role: "client" }))).toEqual({ ok: false, error: "Müşteri için bir organizasyon seçin." });

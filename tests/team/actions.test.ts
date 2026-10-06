@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const s = vi.hoisted(() => ({
   user: null as null | { id: string; role: string },
   invite: vi.fn(),
+  getUserById: vi.fn(),
   deleteUser: vi.fn<(id: string) => Promise<{ error: { message: string } | null }>>(async () => ({ error: null })),
   profileLookup: vi.fn(),
   profileInsert: vi.fn(),
@@ -10,6 +11,8 @@ const s = vi.hoisted(() => ({
   orgLookup: vi.fn(),
   orgDelete: vi.fn(),
   roleUpdate: vi.fn(),
+  targetRole: vi.fn(),
+  targetLookup: vi.fn(),
   adminCreated: vi.fn(),
   serverCreated: vi.fn(),
   updatePayload: vi.fn(),
@@ -22,7 +25,7 @@ vi.mock("@/lib/supabase/admin", () => ({
   createSupabaseAdminClient: () => {
     s.adminCreated();
     return {
-      auth: { admin: { inviteUserByEmail: s.invite, deleteUser: s.deleteUser } },
+      auth: { admin: { inviteUserByEmail: s.invite, deleteUser: s.deleteUser, getUserById: s.getUserById } },
       from: (table: string) => table === "organizations"
         ? {
           insert: () => ({ select: () => ({ single: s.orgInsert }) }),
@@ -40,7 +43,10 @@ vi.mock("@/lib/supabase/server", () => ({
   createSupabaseServerClient: async () => {
     s.serverCreated();
     return {
-      from: () => ({ update: (values: unknown) => { s.updatePayload(values); return { eq: () => ({ select: s.roleUpdate }) }; } }),
+      from: () => ({
+        select: () => ({ eq: (column: string, value: string) => { s.targetLookup(column, value); return { maybeSingle: s.targetRole }; } }),
+        update: (values: unknown) => { s.updatePayload(values); return { eq: () => ({ select: s.roleUpdate }) }; },
+      }),
     };
   },
 }));
@@ -53,6 +59,9 @@ const OTHER = "11111111-1111-4111-8111-111111111111";
 const ORG = "00000000-0000-4000-8000-00000000000a";
 const NEW_ORG = "00000000-0000-4000-8000-00000000000c";
 const NEW_USER = { id: OTHER, created_at: "" };
+// What GoTrue returns for an invited user who has not opened the link yet, and for one who has.
+const PENDING_USER = { id: OTHER, email: "a@b.co", email_confirmed_at: undefined as string | undefined, last_sign_in_at: undefined as string | undefined };
+const CONFIRMED_USER = { ...PENDING_USER, email_confirmed_at: "2026-10-01T10:00:00Z", last_sign_in_at: "2026-10-02T10:00:00Z" };
 const hoursAgo = (h: number) => new Date(Date.now() - h * 3_600_000).toISOString();
 
 // Failure branches log for operators; keep the test output clean and assert on it where it matters.
@@ -64,13 +73,14 @@ describe("inviteMember", () => {
     // A user created by this very call: created_at is "now" on Supabase's clock.
     NEW_USER.created_at = new Date().toISOString();
     s.invite.mockReset().mockResolvedValue({ data: { user: NEW_USER }, error: null });
+    s.getUserById.mockReset().mockResolvedValue({ data: { user: CONFIRMED_USER }, error: null });
     s.profileLookup.mockReset().mockResolvedValue({ data: [], error: null });
     s.profileInsert.mockReset().mockResolvedValue({ error: null });
     s.orgInsert.mockReset().mockResolvedValue({ data: { id: NEW_ORG }, error: null });
     s.orgLookup.mockReset().mockResolvedValue({ data: { id: ORG }, error: null });
     s.orgDelete.mockReset().mockResolvedValue({ error: null });
     s.deleteUser.mockReset().mockResolvedValue({ error: null });
-    s.adminCreated.mockClear();
+    s.adminCreated.mockReset();
     s.lookupEmail.mockClear();
     errorLog.mockClear();
   });
@@ -123,17 +133,108 @@ describe("inviteMember", () => {
   });
 
   describe("an email that already has a profile", () => {
+    const ask = () => inviteMember({}, fd({ email: "a@b.co", fullName: "A", role: "client", orgId: "new", newOrgName: "Yeni Ltd" }));
     beforeEach(() => s.profileLookup.mockResolvedValue({ data: [{ id: OTHER }], error: null }));
 
-    it("is refused before any organisation, invite or delete", async () => {
-      expect(await inviteMember({}, fd({ email: "a@b.co", fullName: "A", role: "client", orgId: "new", newOrgName: "Yeni Ltd" })))
-        .toEqual({ error: "Bu e-posta zaten kayıtlı." });
-      expect(s.orgInsert).not.toHaveBeenCalled();
-      expect(s.orgLookup).not.toHaveBeenCalled();
-      expect(s.invite).not.toHaveBeenCalled();
-      expect(s.profileInsert).not.toHaveBeenCalled();
-      expect(s.deleteUser).not.toHaveBeenCalled();
+    describe("who has confirmed their account", () => {
+      it("is refused as already registered, before any organisation, invite or delete", async () => {
+        expect(await ask()).toEqual({ error: "Bu e-posta zaten kayıtlı." });
+        expect(s.getUserById).toHaveBeenCalledWith(OTHER);
+        expect(s.orgInsert).not.toHaveBeenCalled();
+        expect(s.orgLookup).not.toHaveBeenCalled();
+        expect(s.invite).not.toHaveBeenCalled();
+        expect(s.profileInsert).not.toHaveBeenCalled();
+        expect(s.deleteUser).not.toHaveBeenCalled();
+      });
+
+      it("is also refused when they signed in without a confirmation timestamp", async () => {
+        s.getUserById.mockResolvedValue({ data: { user: { ...PENDING_USER, last_sign_in_at: "2026-10-02T10:00:00Z" } }, error: null });
+        expect(await ask()).toEqual({ error: "Bu e-posta zaten kayıtlı." });
+        expect(s.invite).not.toHaveBeenCalled();
+      });
+
+      it("is also refused when they confirmed but never signed in", async () => {
+        s.getUserById.mockResolvedValue({ data: { user: { ...PENDING_USER, email_confirmed_at: "2026-10-01T10:00:00Z" } }, error: null });
+        expect(await ask()).toEqual({ error: "Bu e-posta zaten kayıtlı." });
+        expect(s.invite).not.toHaveBeenCalled();
+      });
     });
+
+    describe("who has not opened the invite yet", () => {
+      beforeEach(() => s.getUserById.mockResolvedValue({ data: { user: PENDING_USER }, error: null }));
+
+      it("gets the invite again, and nothing else is created or removed", async () => {
+        expect(await ask()).toEqual({ notice: "Davet yeniden gönderildi." });
+        expect(s.invite).toHaveBeenCalledTimes(1);
+        expect(s.invite).toHaveBeenCalledWith("a@b.co", { redirectTo: "http://localhost:3000/auth/confirm" });
+        // The existing profile, organisation and auth account are left exactly as they are.
+        expect(s.profileInsert).not.toHaveBeenCalled();
+        expect(s.orgInsert).not.toHaveBeenCalled();
+        expect(s.orgLookup).not.toHaveBeenCalled();
+        expect(s.orgDelete).not.toHaveBeenCalled();
+        expect(s.deleteUser).not.toHaveBeenCalled();
+        expect(errorLog).not.toHaveBeenCalled();
+      });
+
+      it("looks the auth user up by the profile id, not by anything from the form", async () => {
+        await ask();
+        expect(s.getUserById).toHaveBeenCalledTimes(1);
+        expect(s.getUserById).toHaveBeenCalledWith(OTHER);
+        expect(s.getUserById.mock.invocationCallOrder[0]).toBeLessThan(s.invite.mock.invocationCallOrder[0]);
+      });
+
+      it("answers generically, with a log, when the invite cannot be re-sent", async () => {
+        s.invite.mockResolvedValue({ data: { user: null }, error: { code: "over_email_send_rate_limit", message: "smtp exploded" } });
+        expect(await ask()).toEqual({ error: "Davet gönderilemedi." });
+        expect(errorLog).toHaveBeenCalledWith("[team] invite resend failed", "over_email_send_rate_limit");
+        expect(s.profileInsert).not.toHaveBeenCalled();
+        expect(s.deleteUser).not.toHaveBeenCalled();
+      });
+
+      it("treats every resend error alike, even one that says the user is registered, and deletes nothing", async () => {
+        s.invite.mockResolvedValue({ data: { user: null }, error: { code: "email_exists", message: "x" } });
+        expect(await ask()).toEqual({ error: "Davet gönderilemedi." });
+        expect(s.deleteUser).not.toHaveBeenCalled();
+        expect(s.profileInsert).not.toHaveBeenCalled();
+      });
+    });
+
+    it("fails closed, with a log, when the auth user cannot be read", async () => {
+      s.getUserById.mockResolvedValue({ data: { user: null }, error: { code: "unexpected_failure", message: "down" } });
+      expect(await ask()).toEqual({ error: "Davet gönderilemedi." });
+      expect(s.invite).not.toHaveBeenCalled();
+      expect(errorLog).toHaveBeenCalledWith("[team] auth user lookup failed", "unexpected_failure");
+    });
+
+    it("fails closed, with a log, when the profile has no auth user at all", async () => {
+      s.getUserById.mockResolvedValue({ data: { user: null }, error: null });
+      expect(await ask()).toEqual({ error: "Davet gönderilemedi." });
+      expect(s.invite).not.toHaveBeenCalled();
+      expect(errorLog).toHaveBeenCalledWith("[team] auth user lookup failed", "no data");
+    });
+  });
+
+  describe("without a service-role key", () => {
+    it("answers generically instead of crashing, and logs why", async () => {
+      s.adminCreated.mockImplementationOnce(() => { throw new Error("SUPABASE_SERVICE_ROLE_KEY tanımlı değil."); });
+      expect(await inviteMember({}, fd({ email: "a@b.co", fullName: "A", role: "team" }))).toEqual({ error: "Davet gönderilemedi." });
+      expect(errorLog).toHaveBeenCalledWith("[team] admin client unavailable");
+      expect(s.invite).not.toHaveBeenCalled();
+      expect(s.profileLookup).not.toHaveBeenCalled();
+    });
+
+    it("still refuses a non-owner first, without even trying to build the client", async () => {
+      s.user = null;
+      s.adminCreated.mockImplementationOnce(() => { throw new Error("SUPABASE_SERVICE_ROLE_KEY tanımlı değil."); });
+      expect(await inviteMember({}, fd({ email: "a@b.co", fullName: "A", role: "team" }))).toEqual({ error: "Bu işlem için yetkiniz yok." });
+      expect(errorLog).not.toHaveBeenCalled();
+    });
+  });
+
+  it("refuses to invite an owner before touching Supabase", async () => {
+    expect(await inviteMember({}, fd({ email: "a@b.co", fullName: "A", role: "owner" }))).toEqual({ error: "Ajans sahibi rolü panelden atanamaz." });
+    expect(s.adminCreated).not.toHaveBeenCalled();
+    expect(s.invite).not.toHaveBeenCalled();
   });
 
   it("fails closed, with a log, when the profile lookup errors", async () => {
@@ -249,9 +350,11 @@ describe("changeMemberRole", () => {
   beforeEach(() => {
     s.user = OWNER;
     s.roleUpdate.mockReset().mockResolvedValue({ data: [{ id: OTHER }], error: null });
+    s.targetRole.mockReset().mockResolvedValue({ data: { role: "team" }, error: null });
+    s.targetLookup.mockClear();
     s.updatePayload.mockClear();
     s.serverCreated.mockClear();
-    s.adminCreated.mockClear();
+    s.adminCreated.mockReset();
     errorLog.mockClear();
   });
 
@@ -272,6 +375,39 @@ describe("changeMemberRole", () => {
     s.user = { id: shouting.toLowerCase(), role: "owner" };
     expect(await changeMemberRole({}, fd({ userId: shouting, role: "team" }))).toEqual({ error: "Kendi rolünüzü değiştiremezsiniz." });
     expect(s.serverCreated).not.toHaveBeenCalled();
+  });
+
+  it("never assigns the owner role", async () => {
+    expect(await changeMemberRole({}, fd({ userId: OTHER, role: "owner" }))).toEqual({ error: "Ajans sahibi rolü panelden atanamaz." });
+    expect(s.updatePayload).not.toHaveBeenCalled();
+    expect(s.serverCreated).not.toHaveBeenCalled();
+  });
+
+  describe("when the target is an owner", () => {
+    beforeEach(() => s.targetRole.mockResolvedValue({ data: { role: "owner" }, error: null }));
+
+    it("refuses and leaves the profile alone", async () => {
+      expect(await changeMemberRole({}, fd({ userId: OTHER, role: "team" }))).toEqual({ error: "Ajans sahibinin rolü panelden değiştirilemez." });
+      expect(s.updatePayload).not.toHaveBeenCalled();
+    });
+
+    it("reads the target role as the signed-in owner, never through the service role", async () => {
+      await changeMemberRole({}, fd({ userId: OTHER, role: "client", orgId: ORG }));
+      expect(s.targetLookup).toHaveBeenCalledWith("id", OTHER);
+      expect(s.adminCreated).not.toHaveBeenCalled();
+    });
+  });
+
+  it("fails closed, with a log, when the target role cannot be read", async () => {
+    s.targetRole.mockResolvedValue({ data: null, error: { code: "PGRST000", message: "down" } });
+    expect(await changeMemberRole({}, fd({ userId: OTHER, role: "team" }))).toEqual({ error: "Rol güncellenemedi." });
+    expect(s.updatePayload).not.toHaveBeenCalled();
+    expect(errorLog).toHaveBeenCalledWith("[team] target role lookup failed", "PGRST000");
+  });
+
+  it("checks the target before it writes", async () => {
+    await changeMemberRole({}, fd({ userId: OTHER, role: "team" }));
+    expect(s.targetRole.mock.invocationCallOrder[0]).toBeLessThan(s.updatePayload.mock.invocationCallOrder[0]);
   });
 
   it("updates another member", async () => {

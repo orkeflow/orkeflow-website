@@ -1,4 +1,5 @@
 import { requireRole } from "@/lib/auth/dal";
+import { ROLE_LABEL } from "@/lib/panel/labels";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { InviteForm } from "./invite-form";
 import { RoleForm } from "./role-form";
@@ -26,6 +27,9 @@ export default async function TeamPage() {
               </p>
               {p.id === owner.id ? (
                 <p className="text-mute">Siz (rolünüz buradan değiştirilemez)</p>
+              ) : p.role === "owner" ? (
+                // The panel never changes an owner's role; the server action refuses it as well.
+                <p className="text-mute">{ROLE_LABEL.owner} (rolü buradan değiştirilemez)</p>
               ) : (
                 <RoleForm userId={p.id} role={p.role} orgId={p.org_id} orgs={orgs ?? []} />
               )}
