@@ -6,6 +6,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { absoluteUrl } from "@/lib/site-config";
 import { createSupabaseStatelessClient } from "@/lib/supabase/stateless";
 import { getCurrentUser } from "./dal";
+import { parseConfirmLink } from "./confirm-link";
 import { needsCurrentPassword } from "./password";
 import { panelHomeFor, safeNext } from "./redirects";
 
@@ -39,6 +40,27 @@ export async function signOut(): Promise<void> {
     await supabase.auth.signOut();
   }
   redirect("/giris");
+}
+
+/**
+ * The POST half of /auth/confirm. The email link only GETs a page that shows a "Devam et" button, so
+ * a mail scanner that pre-fetches the link cannot spend the single-use token; the person's click does.
+ * Cookies set while verifying ride on this action's redirect, the same way signIn's do.
+ */
+export async function confirmLink(formData: FormData): Promise<void> {
+  if (!isSupabaseConfigured()) redirect("/giris");
+  const link = parseConfirmLink({
+    token_hash: formData.get("token_hash"),
+    type: formData.get("type"),
+    next: formData.get("next"),
+  });
+  if (!link) redirect("/giris?error=link");
+
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.auth.verifyOtp({ type: link.type, token_hash: link.tokenHash });
+  if (error) redirect("/giris?error=link");
+
+  redirect(link.next);
 }
 
 export async function requestPasswordReset(_prev: FormState, formData: FormData): Promise<FormState> {
