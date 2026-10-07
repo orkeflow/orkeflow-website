@@ -16,6 +16,9 @@ export function GraphExplorer({ view }: { view: GraphView }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [hidden, setHidden] = useState<ReadonlySet<number>>(() => new Set());
+  // The network is built once per uploaded graph; these refs hand it the latest view and legend state.
+  const viewRef = useRef(view);
+  const hiddenRef = useRef(hidden);
 
   const byId = useMemo(() => new Map(view.nodes.map((n) => [n.id, n])), [view]);
   const matches = useMemo(() => searchNodes(view.nodes, query), [view, query]);
@@ -25,7 +28,14 @@ export function GraphExplorer({ view }: { view: GraphView }) {
   const allShown = hidden.size === 0;
   const someHidden = hidden.size > 0 && hidden.size < view.communities.length;
 
+  useEffect(() => {
+    viewRef.current = view;
+    hiddenRef.current = hidden;
+  });
+
   // vis-network lives only in the browser and is loaded on demand, like the office floor's Pixi scene.
+  // Keyed on builtAt, not object identity: a revalidated page (say, after "Yeniden öğret") passes an
+  // equal graph, and rebuilding it would rerun the layout and lose the user's zoom.
   useEffect(() => {
     const host = hostRef.current;
     if (!host) return;
@@ -33,14 +43,15 @@ export function GraphExplorer({ view }: { view: GraphView }) {
     (async () => {
       const { createGraphNetwork } = await import("./graph-network");
       if (cancelled) return;
-      networkRef.current = createGraphNetwork(host, view, setSelected);
+      // Communities hidden before the network existed start hidden too.
+      networkRef.current = createGraphNetwork(host, viewRef.current, setSelected, hiddenRef.current);
     })().catch((error) => console.error("[graph-explorer]", error));
     return () => {
       cancelled = true;
       networkRef.current?.destroy();
       networkRef.current = null;
     };
-  }, [view]);
+  }, [view.builtAt]);
 
   useEffect(() => {
     networkRef.current?.setHiddenCommunities(hidden);

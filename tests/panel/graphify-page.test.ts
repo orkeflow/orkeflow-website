@@ -6,7 +6,7 @@ const s = vi.hoisted(() => {
     deny: null as null | string,
     rows: {} as Record<string, unknown[]>,
     filters: [] as unknown[][],
-    download: { data: null, error: null } as { data: null | { text: () => Promise<string> }; error: null | { message: string } },
+    download: { data: null, error: null } as Error | { data: null | { text: () => Promise<string> }; error: null | { message: string } },
     downloads: [] as string[][],
     requireRole: null as unknown as ReturnType<typeof vi.fn>,
     createClient: null as unknown as ReturnType<typeof vi.fn>,
@@ -20,6 +20,7 @@ const s = vi.hoisted(() => {
       from: (bucket: string) => ({
         download: async (path: string) => {
           state.downloads.push([bucket, path]);
+          if (state.download instanceof Error) throw state.download; // storage-js rethrows non-storage errors
           return state.download;
         },
       }),
@@ -123,6 +124,7 @@ describe("/panel/graphify page", () => {
     ["the object is missing", () => ({ data: null, error: { message: "Object not found" } })],
     ["the object is not JSON", () => ({ data: { text: async () => "<html>" }, error: null })],
     ["the object is not a graph view", () => ({ data: { text: async () => '{"nodes":[]}' }, error: null })],
+    ["the download itself throws", () => new TypeError("body stream aborted")],
   ])("shows how to build the graph when %s", async (_, download) => {
     s.download = download();
     const html = renderToStaticMarkup(await GraphifyPage());

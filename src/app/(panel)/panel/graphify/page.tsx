@@ -14,9 +14,10 @@ const REPO_SKILL = "graphify-repo";
 
 /** The uploaded graph, or null when there is none yet or it cannot be read. */
 async function loadGraph(supabase: Awaited<ReturnType<typeof createSupabaseServerClient>>): Promise<GraphView | null> {
-  const { data, error } = await supabase.storage.from(GRAPH_BUCKET).download(GRAPH_OBJECT);
-  if (error || !data) return null;
   try {
+    // storage-js returns storage errors but rethrows others (a dropped body stream, say).
+    const { data, error } = await supabase.storage.from(GRAPH_BUCKET).download(GRAPH_OBJECT);
+    if (error || !data) return null;
     return parseGraphView(JSON.parse(await data.text()));
   } catch {
     return null;

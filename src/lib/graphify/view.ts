@@ -127,7 +127,8 @@ export interface VisEdge {
   arrows: { to: { enabled: true; scaleFactor: number } };
 }
 
-export function toVisNodes(view: GraphView): VisNode[] {
+/** Nodes of communities in `hidden` start hidden, so a rebuilt network still matches the legend. */
+export function toVisNodes(view: GraphView, hidden: ReadonlySet<number> = new Set()): VisNode[] {
   const degrees = view.nodes.map((n) => n.degree);
   const max = Math.max(0, ...degrees);
   const threshold = labelThreshold(degrees);
@@ -142,6 +143,7 @@ export function toVisNodes(view: GraphView): VisNode[] {
       x: 30 * Math.sqrt(i) * Math.cos(i * 2.4),
       y: 30 * Math.sqrt(i) * Math.sin(i * 2.4),
       community: n.community,
+      hidden: hidden.has(n.community),
       color: { background: color, border: color, highlight: { background: "#ffffff", border: color } },
       font: { size: n.degree >= threshold ? 12 : 0, color: "#ffffff" },
     };

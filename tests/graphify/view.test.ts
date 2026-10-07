@@ -73,6 +73,12 @@ describe("graphify styling", () => {
     expect(b.y).toBeCloseTo(30 * Math.sin(2.4));
   });
 
+  it("starts hidden communities hidden, so a rebuilt network matches the legend", () => {
+    const nodes = toVisNodes(view, new Set([1, 11]));
+    expect(nodes.map((n) => [n.id, n.hidden])).toEqual([["a", false], ["b", true], ["c", true]]);
+    expect(toVisNodes(view).every((n) => n.hidden === false)).toBe(true);
+  });
+
   it("draws extracted edges solid and the rest dashed", () => {
     const [extracted, inferred] = toVisEdges(view);
     expect(extracted).toMatchObject({ id: 0, from: "a", to: "b", title: "imports [EXTRACTED]", dashes: false, width: 2, color: { opacity: 0.7 } });

@@ -9,8 +9,13 @@ export interface GraphNetwork {
   destroy(): void;
 }
 
-export function createGraphNetwork(host: HTMLElement, view: GraphView, onSelect: (id: string | null) => void): GraphNetwork {
-  const nodes = new DataSet<VisNode>(toVisNodes(view));
+export function createGraphNetwork(
+  host: HTMLElement,
+  view: GraphView,
+  onSelect: (id: string | null) => void,
+  hidden: ReadonlySet<number> = new Set(),
+): GraphNetwork {
+  const nodes = new DataSet<VisNode>(toVisNodes(view, hidden));
   const edges = new DataSet<VisEdge>(toVisEdges(view));
   const network = new Network(host, { nodes, edges }, {
     physics: {
