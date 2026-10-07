@@ -19,6 +19,8 @@ Alt projeler (her biri kendi spec → plan → uygulama döngüsü):
 3. Builder (Modal fonksiyon taslağı, Composio toolkit listesi, onayla sandbox deploy + dry-run test)
 4. Composio OAuth köprüsü
 
+Uygulama sırası (2026-10-07 güncellemesi): bu dokümanın planındaki Task 1–6 (DB, pipeline modu, panel) → toplantı planlama (`2026-10-07-meeting-booking-design.md`) → bu planın Task 7–12'si (Python motoru) → Analyst → Builder → Composio OAuth.
+
 ## Mimari ve veri akışı
 
 ```
