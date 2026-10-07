@@ -25,3 +25,28 @@ export const ROLE_LABEL: Record<Role, string> = {
   team: "Ekip",
   client: "Müşteri",
 };
+
+export type PipelineStatus = Database["public"]["Enums"]["pipeline_status"];
+export type StepStatus = Database["public"]["Enums"]["step_status"];
+export type PipelineAgent = Database["public"]["Enums"]["pipeline_agent"];
+
+export const PIPELINE_STATUS_LABEL: Record<PipelineStatus, string> = {
+  queued: "Sırada",
+  running: "Çalışıyor",
+  succeeded: "Tamamlandı",
+  failed: "Başarısız",
+};
+
+export const STEP_STATUS_LABEL: Record<StepStatus, string> = {
+  running: "Çalışıyor",
+  succeeded: "Tamam",
+  failed: "Hata",
+  skipped: "Atlandı",
+};
+
+export const PIPELINE_AGENT_LABEL: Record<PipelineAgent, string> = {
+  intake: "Giriş ve doğrulama",
+  scout: "Keşif ve tarama",
+  analyst: "Süreç analisti",
+  builder: "Prototip üretici",
+};
