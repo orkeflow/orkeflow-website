@@ -1,5 +1,6 @@
 // Teaches an agent what a graphify run found: reads graphify-out/graph.json, stores the most
-// connected concepts (graphify's "god nodes") as the agent's memories and marks the skill learned.
+// connected concepts (graphify's "god nodes") as the agent's memories, uploads the whole graph for
+// /panel/graphify and marks the skill learned.
 //   graphify .                      # builds graphify-out/ for this repo (see README)
 //   npm run agent:learn             # defaults: --agent graf --skill graphify --dir graphify-out
 // The skill is then marked learn_via=graphify, so the panel's "Öğret" never overwrites these memories.
@@ -9,6 +10,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { createClient } from "@supabase/supabase-js";
 import { summarizeGraph } from "./lib/graph-summary.mjs";
+import { toGraphView } from "./lib/graph-view.mjs";
 
 const { values: args } = parseArgs({
   options: {
@@ -64,4 +66,11 @@ must(await db.from("activity_log").insert([
   { agent_id: agent.id, action: "skill_learned", payload: { skill: args.skill, concepts: summary.concepts.length } },
 ]), "activity_log");
 
-console.log(`${agent.name} "${args.skill}" yeteneğini öğrendi: ${summary.overview}`);
+// The whole graph, for /panel/graphify (bucket and path: GRAPH_BUCKET / GRAPH_OBJECT in src/lib/graphify/view.ts).
+const view = toGraphView(graph);
+must(await db.storage.from("graphify").upload("site/graph.json", JSON.stringify(view), {
+  upsert: true,
+  contentType: "application/json",
+}), "graph upload");
+
+console.log(`${agent.name} "${args.skill}" yeteneğini öğrendi: ${summary.overview} Grafik yüklendi (${view.nodes.length} düğüm).`);

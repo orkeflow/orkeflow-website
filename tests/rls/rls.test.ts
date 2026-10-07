@@ -67,6 +67,24 @@ describe.skipIf(!configured)("row level security", () => {
     expect(data ?? []).toEqual([]);
   });
 
+  // `npm run db:seed` uploads rls/probe.json, so "hidden" below is not an empty bucket.
+  it("lets staff read the graphify bucket", async () => {
+    const { data, error } = await team.storage.from("graphify").download("rls/probe.json");
+    expect(error).toBeNull();
+    expect(JSON.parse(await data!.text())).toEqual({ probe: true });
+  });
+
+  it.each([["clients", () => client], ["anonymous visitors", () => anon]])("hides the graphify bucket from %s", async (_, who) => {
+    const { data, error } = await who().storage.from("graphify").download("rls/probe.json");
+    expect(data).toBeNull();
+    expect(error).not.toBeNull();
+  });
+
+  it("refuses graphify uploads from staff sessions", async () => {
+    const { error } = await owner.storage.from("graphify").upload("site/graph.json", "{}", { upsert: true, contentType: "application/json" });
+    expect(error).not.toBeNull();
+  });
+
   it("refuses agent writes from clients", async () => {
     const { error } = await client.from("agents").insert({ name: "X", mascot_key: "x", desk_slot: 15 });
     expect(error).not.toBeNull();

@@ -104,6 +104,11 @@ must(await db.from("agent_skills").upsert([{
   description: "graphify'ın ne olduğu, nasıl kurulup çalıştırıldığı.",
   source_url: "https://github.com/Graphify-Labs/graphify", status: "learning", learned_at: null, learn_via: "source",
 }], { onConflict: "agent_id,skill_key" }), "agent_skills");
+// A probe object for tests/rls: the real graph comes from `npm run agent:learn`.
+must(await db.storage.from("graphify").upload("rls/probe.json", JSON.stringify({ probe: true }), {
+  upsert: true,
+  contentType: "application/json",
+}), "graphify probe");
 // The audit log is not wiped wholesale: only the single row this script writes is replaced.
 must(await db.from("activity_log").delete().eq("action", "seed"), "clear activity_log");
 must(await db.from("activity_log").insert([
