@@ -2475,4 +2475,765 @@ Ask the user to run `! modal setup` if Modal is not authenticated, and to provid
 
 Report what happened at each step with evidence (panel screenshot or step rows). If a step was skipped, say so.
 
-**Check-in with the user:** sub-project 1 is finished. Ask whether to start brainstorming sub-project 2 (Analyst).
+After Task 12, continue with Tasks 13–16 (added 2026-10-07 for the customer meeting). Do not stop for the sub-project check-in yet.
+
+---
+
+### Task 13: Terminal simulation
+
+**Files:**
+- Create: `engine/orkeflow_engine/simulate.py`
+- Test: `engine/tests/test_simulate.py`
+
+**Interfaces:**
+- Consumes: `run` (Task 11), `Intake` (Task 8), `Scout` and `ApifyCrawler` (Task 9).
+- Produces:
+  - `python -m orkeflow_engine.simulate --name … [--email …] [--site …] --need … [--live]`. The exit code is 0 when the run succeeds.
+  - `simulate(name, email, site, need, crawler, out=print) -> str`.
+  - `MemoryStore` and `SampleCrawler`.
+
+`MemoryStore` is a new in-package store that holds state. The call-recording `FakeStore` in `tests/fakes.py` stays as it is, because the two have different jobs.
+
+- [ ] **Step 1: Write the failing tests** (`engine/tests/test_simulate.py`)
+
+```python
+from orkeflow_engine.simulate import SampleCrawler, main, simulate
+
+NEED = "Teklif maillerini elle giriyorum"
+
+
+def lines():
+    out = []
+    return out, out.append
+
+
+def test_runs_intake_then_scout_over_a_site():
+    out, write = lines()
+    assert simulate("Test Kullanıcı", "test@orkeflow.test", "example.com", NEED, SampleCrawler(), write) == "succeeded"
+    text = "\n".join(out)
+    assert text.startswith("Simülasyon (Supabase/Modal yok)")
+    assert text.index("intake") < text.index("scout")
+    assert "taranan sayfa: 2" in text
+
+
+def test_skips_the_crawl_without_a_site():
+    out, write = lines()
+    simulate("Test Kullanıcı", "test@orkeflow.test", "", NEED, SampleCrawler(), write)
+    assert any(line.split()[:2] == ["scout", "skipped"] for line in map(str.strip, out))
+
+
+def test_a_too_short_description_fails_at_intake():
+    out, write = lines()
+    assert simulate("Test Kullanıcı", "test@orkeflow.test", "example.com", "kısa", SampleCrawler(), write) == "failed"
+    assert "intake_failed" in "\n".join(out)
+
+
+def test_never_prints_the_email(capsys):
+    assert main(["--name", "Test Kullanıcı", "--email", "gizli@orkeflow.test", "--site", "example.com", "--need", NEED]) == 0
+    assert "gizli@orkeflow.test" not in capsys.readouterr().out
+
+
+def test_live_mode_needs_an_apify_token(monkeypatch, capsys):
+    monkeypatch.delenv("APIFY_TOKEN", raising=False)
+    assert main(["--name", "T", "--site", "example.com", "--need", NEED, "--live"]) == 2
+```
+
+- [ ] **Step 2: Run to see it fail**
+
+Run: `cd engine && .venv/Scripts/python -m pytest tests/test_simulate.py -v`
+Expected: FAIL, `ModuleNotFoundError: orkeflow_engine.simulate`.
+
+- [ ] **Step 3: Implement** (`engine/orkeflow_engine/simulate.py`)
+
+```python
+"""Runs the real agents over one made-up lead, in memory, and prints each step. No Supabase, no Modal.
+
+    python -m orkeflow_engine.simulate --name "Test Kullanıcı" --site example.com --need "Teklif maillerini elle giriyorum"
+    python -m orkeflow_engine.simulate ... --live    # Scout crawls through Apify (APIFY_TOKEN, costs credits)
+"""
+
+import argparse
+import os
+import sys
+import time
+import uuid
+
+from orkeflow_engine.agents.intake import Intake
+from orkeflow_engine.agents.scout import Scout
+from orkeflow_engine.models import Lead, Page
+from orkeflow_engine.pipeline import run
+
+
+class MemoryStore:
+    """The store interface of db.SupabaseStore, kept in a dict for one simulated run."""
+
+    def __init__(self, lead: Lead):
+        self.lead, self.steps, self.pages, self.status, self.error = lead, {}, [], "queued", None
+
+    def load_lead(self, run_id):
+        return self.lead
+
+    def mark_running(self, run_id):
+        self.status = "running"
+
+    def succeeded_agents(self, run_id):
+        return {agent for agent, step in self.steps.items() if step["status"] == "succeeded"}
+
+    def start_step(self, run_id, agent):
+        self.steps[agent] = {"status": "running", "started": time.monotonic(), "error": None}
+
+    def finish_step(self, run_id, agent, result):
+        step = self.steps[agent]
+        step.update(status=result.status, error=result.error, seconds=time.monotonic() - step["started"])
+
+    def save_pages(self, run_id, pages):
+        self.pages = list(pages)
+
+    def finish_run(self, run_id, status, error=None):
+        self.status, self.error = status, error
+
+
+class SampleCrawler:
+    """Offline stand-in for Apify: two fixed pages for whatever site is given."""
+
+    def crawl(self, url, max_pages):
+        pages = [
+            Page(url, "Ana sayfa", "# Ana sayfa\nTeklif formu ve iletişim bilgileri."),
+            Page(url.rstrip("/") + "/iletisim", "İletişim", "# İletişim\nTeklif için e-posta gönderin."),
+        ]
+        return pages[:max_pages]
+
+
+def _site(value: str) -> str:
+    value = value.strip()
+    if not value:
+        return ""
+    return value if "://" in value else f"https://{value}/"
+
+
+def simulate(name, email, site, need, crawler, out=print) -> str:
+    store = MemoryStore(Lead(str(uuid.uuid4()), name, email, _site(site), need))
+    out("Simülasyon (Supabase/Modal yok): gerçek Intake ve Scout ajanları bellekte çalışıyor.")
+    status = run(str(uuid.uuid4()), store, [Intake(), Scout(crawler)])
+    for agent, step in store.steps.items():
+        error = f"  hata: {step['error']}" if step["error"] else ""
+        out(f"  {agent:<8} {step['status']:<10} {step['seconds']:.2f} sn{error}")
+    if store.pages:
+        out(f"  taranan sayfa: {len(store.pages)}")
+    out(f"Sonuç: {status}" + (f" ({store.error})" if store.error else ""))
+    return status
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="Orkeflow ajanlarını bellekte, örnek bir taleple çalıştırır.")
+    parser.add_argument("--name", required=True)
+    parser.add_argument("--email", default="test@orkeflow.test")
+    parser.add_argument("--site", default="")
+    parser.add_argument("--need", required=True)
+    parser.add_argument("--live", action="store_true", help="Scout gerçek Apify taraması yapar")
+    args = parser.parse_args(argv)
+    crawler = SampleCrawler()
+    if args.live:
+        token = os.environ.get("APIFY_TOKEN")
+        if not token:
+            print("--live için APIFY_TOKEN gerekli.", file=sys.stderr)
+            return 2
+        from orkeflow_engine.apify_crawler import ApifyCrawler
+
+        crawler = ApifyCrawler(token)
+    return 0 if simulate(args.name, args.email, args.site, args.need, crawler) == "succeeded" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+- [ ] **Step 4: Run tests, then the simulation itself**
+
+Run: `cd engine && .venv/Scripts/python -m pytest -v && .venv/Scripts/python -m orkeflow_engine.simulate --name "Test Kullanıcı" --site example.com --need "Teklif maillerini elle giriyorum"`
+Expected: all tests pass. The simulation prints the header, `intake succeeded`, `scout succeeded`, `taranan sayfa: 2` and `Sonuç: succeeded`. Paste this output to the user verbatim.
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add engine/orkeflow_engine/simulate.py engine/tests/test_simulate.py
+git commit -m "feat(engine): simulate a lead run in the terminal without Supabase or Modal
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+```
+
+---
+
+### Task 14: End-to-end smoke script
+
+**Files:**
+- Create: `scripts/pipeline-smoke.mjs`
+- Modify: `package.json` (scripts)
+
+**Interfaces:**
+- Consumes: `/api/lead` in pipeline mode (Task 3) and the tables (Task 1).
+- Produces: `npm run smoke:pipeline -- [--url <base>] [--site <site>] [--prod] [--keep]`, with exit code 0 only when the run succeeds.
+
+This is an operational script, verified by running it in Task 12 Step 6 style rather than by unit tests (same as `scripts/qa-flows.mjs`).
+
+- [ ] **Step 1: Write the script**
+
+```js
+// End-to-end check of the lead pipeline: sends one real project request, then follows its run in
+// Supabase until the agents finish. Proves form → signed start → Modal `start` → run_pipeline → Supabase.
+//   npm run smoke:pipeline                                       (local: npm run dev + modal serve)
+//   npm run smoke:pipeline -- --url https://<alan-adı> --prod    (live; .env must point at the live Supabase)
+// The test lead is deleted at the end unless --keep is given. Exit code 0 only when the run succeeded.
+import { randomUUID } from "node:crypto";
+import { createClient } from "@supabase/supabase-js";
+
+const argv = process.argv.slice(2);
+const flag = (name) => argv.includes(`--${name}`);
+const option = (name, fallback) => {
+  const index = argv.indexOf(`--${name}`);
+  return index >= 0 && argv[index + 1] && !argv[index + 1].startsWith("--") ? argv[index + 1] : fallback;
+};
+const refuse = (message) => { console.error(`Smoke testi çalıştırılmadı: ${message}`); process.exit(1); };
+
+const base = option("url", "http://localhost:3000").replace(/\/$/, "");
+const { NEXT_PUBLIC_SUPABASE_URL: url, SUPABASE_SERVICE_ROLE_KEY: serviceKey } = process.env;
+if (!url || !serviceKey) refuse("NEXT_PUBLIC_SUPABASE_URL ve SUPABASE_SERVICE_ROLE_KEY gerekli.");
+const local = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(base);
+if (!local && !flag("prod")) refuse(`${base} adresine gerçek bir talep gönderir. Eminseniz --prod ekleyin.`);
+
+const db = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const submissionId = randomUUID();
+
+const response = await fetch(`${base}/api/lead`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    name: "Smoke Test",
+    email: "smoke@orkeflow.test",
+    site: option("site", "example.com"),
+    need: "Teklif maillerini elle giriyorum (otomatik smoke testi).",
+    submissionId,
+    startedAt: Date.now() - 5000,
+    website: "",
+    source: "/smoke",
+  }),
+});
+const body = await response.json().catch(() => ({}));
+console.log(`form: HTTP ${response.status} ${body.ok ? `talep ${body.requestId}` : (body.code ?? "")}`);
+if (!body.ok) process.exit(1);
+
+const { data: lead } = await db.from("leads").select("id").eq("submission_id", submissionId).maybeSingle();
+if (!lead) refuse("talep Supabase'de yok. Sunucuda LEAD_DELIVERY=pipeline ayarlı mı, aynı Supabase projesine mi bakıyoruz?");
+
+let status = "queued";
+const printed = new Map();
+const deadline = Date.now() + 10 * 60_000;
+while (Date.now() < deadline) {
+  const { data: run } = await db
+    .from("pipeline_runs")
+    .select("id, status, error")
+    .eq("lead_id", lead.id)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (run) {
+    const { data: steps } = await db.from("pipeline_steps").select("agent, status, error").eq("run_id", run.id).order("started_at");
+    for (const step of steps ?? []) {
+      const line = `${step.agent} ${step.status}${step.error ? ` (${step.error})` : ""}`;
+      if (printed.get(step.agent) !== line) { console.log(`  adım: ${line}`); printed.set(step.agent, line); }
+    }
+    if (run.status !== status || !printed.has("run")) {
+      console.log(`çalışma: ${run.status}${run.error ? ` (${run.error})` : ""}`);
+      printed.set("run", run.status);
+      status = run.status;
+    }
+    if (status === "succeeded" || status === "failed") break;
+  }
+  await sleep(5000);
+}
+
+if (status === "queued") console.error("Motor çalışmayı hiç almadı: PIPELINE_START_URL ve modal serve/deploy'u kontrol edin.");
+if (status === "running") console.error("10 dakikada bitmedi.");
+if (!flag("keep")) await db.from("leads").delete().eq("id", lead.id);
+process.exit(status === "succeeded" ? 0 : 1);
+```
+
+- [ ] **Step 2: Add the npm script** (in `package.json` `scripts`, after `qa:flows`)
+
+```json
+    "smoke:pipeline": "node --env-file-if-exists=.env.local scripts/pipeline-smoke.mjs",
+```
+
+- [ ] **Step 3: Check the refusals without touching anything**
+
+Run: `node scripts/pipeline-smoke.mjs --url https://example.org`
+Expected: exit 1. The message is either "NEXT_PUBLIC_SUPABASE_URL ve SUPABASE_SERVICE_ROLE_KEY gerekli" or "--prod ekleyin". No request is sent.
+
+- [ ] **Step 4: Run it locally (with the user, after Task 12 Step 6 setup)**
+
+Run: `npm run smoke:pipeline` while `npm run dev` and `modal serve -m orkeflow_engine.app` are running.
+Expected: `form: HTTP 201`, then `adım: intake succeeded`, `adım: scout succeeded` and `çalışma: succeeded`, with exit code 0. Paste the output to the user.
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add scripts/pipeline-smoke.mjs package.json
+git commit -m "feat(pipeline): smoke script follows a real request through the engine
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+```
+
+`package.json` might carry uncommitted user changes. Apply the Task 1 Step 6 rule.
+
+---
+
+### Task 15: Overview dashboard (`/panel/ozet`)
+
+**Files:**
+- Create: `src/lib/pipeline/metrics.ts`, `src/app/(panel)/panel/ozet/page.tsx`
+- Modify: `src/lib/auth/access.ts`, `tests/auth/access.test.ts`, `.env.example`, `src/app/components.css` (only if the bar chart needs a class)
+- Test: `tests/pipeline/metrics.test.ts`, `tests/panel/overview-page.test.ts`
+
+**Interfaces:**
+- Consumes: `PipelineStatus` and `PIPELINE_STATUS_LABEL` (Task 4).
+- Produces:
+  - `summarize(leads: LeadWithRuns[], now: Date, manualMinutes: number, timeZone?: string): Overview`
+  - `manualMinutes(): number`
+  - `formatMinutes(total: number): string`
+
+- [ ] **Step 0:** Load the `dataviz` skill before writing the chart and stat cards.
+
+- [ ] **Step 1: Write the failing metric tests** (`tests/pipeline/metrics.test.ts`)
+
+```ts
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { formatMinutes, manualMinutes, summarize, type LeadWithRuns } from "@/lib/pipeline/metrics";
+
+// 2026-10-07 10:00 Istanbul (UTC+3).
+const NOW = new Date("2026-10-07T07:00:00Z");
+const lead = (id: string, created_at: string, runs: LeadWithRuns["pipeline_runs"] = []): LeadWithRuns =>
+  ({ id, name: `Talep ${id}`, created_at, pipeline_runs: runs });
+const done = (started: string, seconds: number) => ({
+  status: "succeeded" as const, created_at: started, started_at: started,
+  finished_at: new Date(Date.parse(started) + seconds * 1000).toISOString(),
+});
+
+afterEach(() => vi.unstubAllEnvs());
+
+describe("summarize", () => {
+  it("counts today by the Istanbul calendar day, not UTC", () => {
+    const leads = [
+      lead("a", "2026-10-06T21:30:00Z"), // 00:30 on the 7th in Istanbul: today
+      lead("b", "2026-10-06T20:30:00Z"), // 23:30 on the 6th in Istanbul: yesterday
+    ];
+    const o = summarize(leads, NOW, 25);
+    expect(o.today).toBe(1);
+    expect(o.week).toBe(2);
+    expect(o.days.map((d) => d.count)).toEqual([0, 0, 0, 0, 0, 1, 1]);
+    expect(o.days.at(-1)!.date).toBe("2026-10-07");
+  });
+
+  it("counts saved time only for leads whose analysis finished", () => {
+    const leads = [
+      lead("a", "2026-10-07T06:00:00Z", [done("2026-10-07T06:00:05Z", 60)]),
+      lead("b", "2026-10-07T06:10:00Z", [{ status: "failed", created_at: "2026-10-07T06:10:01Z", started_at: "2026-10-07T06:10:01Z", finished_at: "2026-10-07T06:10:30Z" }]),
+      lead("c", "2026-10-07T06:20:00Z", [{ status: "running", created_at: "2026-10-07T06:20:01Z", started_at: "2026-10-07T06:20:01Z", finished_at: null }]),
+    ];
+    const o = summarize(leads, NOW, 25);
+    expect(o.completed).toBe(1);
+    expect(o.savedMinutes).toBe(25);
+  });
+
+  it("takes the median of measured agent time", () => {
+    const leads = ["a", "b", "c"].map((id, i) =>
+      lead(id, "2026-10-07T06:00:00Z", [done("2026-10-07T06:00:00Z", [30, 90, 600][i])]));
+    expect(summarize(leads, NOW, 25).medianAgentSeconds).toBe(90);
+  });
+
+  it("lists the five newest leads with their latest run status", () => {
+    const leads = Array.from({ length: 7 }, (_, i) =>
+      lead(String(i), `2026-10-07T0${i}:00:00Z`, i === 6 ? [
+        { status: "failed", created_at: "2026-10-07T06:00:01Z", started_at: null, finished_at: null },
+        { status: "succeeded", created_at: "2026-10-07T06:30:00Z", started_at: null, finished_at: null },
+      ] : []));
+    const o = summarize(leads, NOW, 25);
+    expect(o.recent.map((r) => r.id)).toEqual(["6", "5", "4", "3", "2"]);
+    expect(o.recent[0].status).toBe("succeeded");
+    expect(o.recent[1].status).toBeNull();
+  });
+
+  it("is all zeros without leads", () => {
+    const o = summarize([], NOW, 25);
+    expect([o.today, o.week, o.completed, o.savedMinutes, o.medianAgentSeconds]).toEqual([0, 0, 0, 0, null]);
+    expect(o.days).toHaveLength(7);
+  });
+});
+
+describe("manualMinutes", () => {
+  it("defaults to 25 and ignores nonsense", () => {
+    expect(manualMinutes()).toBe(25);
+    vi.stubEnv("LEAD_MANUAL_MINUTES", "40");
+    expect(manualMinutes()).toBe(40);
+    vi.stubEnv("LEAD_MANUAL_MINUTES", "-3");
+    expect(manualMinutes()).toBe(25);
+    vi.stubEnv("LEAD_MANUAL_MINUTES", "abc");
+    expect(manualMinutes()).toBe(25);
+  });
+});
+
+describe("formatMinutes", () => {
+  it("writes hours and minutes in Turkish", () => {
+    expect(formatMinutes(0)).toBe("0 dk");
+    expect(formatMinutes(25)).toBe("25 dk");
+    expect(formatMinutes(150)).toBe("2 sa 30 dk");
+    expect(formatMinutes(120)).toBe("2 sa");
+  });
+});
+```
+
+Run: `npx vitest run tests/pipeline/metrics.test.ts`
+Expected: FAIL, the module cannot be resolved.
+
+- [ ] **Step 2: Implement** (`src/lib/pipeline/metrics.ts`)
+
+```ts
+import type { PipelineStatus } from "@/lib/panel/labels";
+
+export type RunRow = { status: PipelineStatus; created_at: string; started_at: string | null; finished_at: string | null };
+export type LeadWithRuns = { id: string; name: string; created_at: string; pipeline_runs: RunRow[] };
+export type Overview = {
+  today: number;
+  week: number;
+  days: { date: string; count: number }[]; // oldest first, last entry is today
+  completed: number;
+  medianAgentSeconds: number | null;
+  savedMinutes: number;
+  manualMinutes: number;
+  recent: { id: string; name: string; created_at: string; status: PipelineStatus | null }[];
+};
+
+const DAY_MS = 86_400_000;
+const DEFAULT_MANUAL_MINUTES = 25;
+
+/** Minutes of manual work one lead is assumed to cost without the agents (LEAD_MANUAL_MINUTES, server only). */
+export function manualMinutes(): number {
+  const value = Number(process.env.LEAD_MANUAL_MINUTES);
+  return Number.isInteger(value) && value > 0 && value <= 600 ? value : DEFAULT_MANUAL_MINUTES;
+}
+
+export function formatMinutes(total: number): string {
+  const hours = Math.floor(total / 60);
+  const minutes = total % 60;
+  if (hours === 0) return `${minutes} dk`;
+  return minutes === 0 ? `${hours} sa` : `${hours} sa ${minutes} dk`;
+}
+
+const dayKey = (value: string | Date, timeZone: string) =>
+  new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(value));
+
+const latestRun = (runs: RunRow[]) =>
+  runs.reduce<RunRow | null>((best, run) => (!best || run.created_at > best.created_at ? run : best), null);
+
+function median(values: number[]): number | null {
+  if (values.length === 0) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[middle] : Math.round((sorted[middle - 1] + sorted[middle]) / 2);
+}
+
+/** The overview numbers for the last seven calendar days in `timeZone`. Only measured or stated values: the
+ *  saved time is completed analyses × the stated manual minutes, and the page says so next to the number. */
+export function summarize(leads: LeadWithRuns[], now: Date, minutesPerLead: number, timeZone = "Europe/Istanbul"): Overview {
+  const days = Array.from({ length: 7 }, (_, i) => ({ date: dayKey(new Date(now.getTime() - (6 - i) * DAY_MS), timeZone), count: 0 }));
+  const index = new Map(days.map((d, i) => [d.date, i]));
+  for (const lead of leads) {
+    const i = index.get(dayKey(lead.created_at, timeZone));
+    if (i !== undefined) days[i].count += 1;
+  }
+  const succeeded = leads.flatMap((l) => l.pipeline_runs.filter((r) => r.status === "succeeded"));
+  const completed = leads.filter((l) => l.pipeline_runs.some((r) => r.status === "succeeded")).length;
+  const durations = succeeded
+    .filter((r) => r.started_at && r.finished_at)
+    .map((r) => Math.round((Date.parse(r.finished_at!) - Date.parse(r.started_at!)) / 1000));
+  const recent = [...leads]
+    .sort((a, b) => (a.created_at < b.created_at ? 1 : -1))
+    .slice(0, 5)
+    .map((l) => ({ id: l.id, name: l.name, created_at: l.created_at, status: latestRun(l.pipeline_runs)?.status ?? null }));
+
+  return {
+    today: days[6].count,
+    week: days.reduce((sum, d) => sum + d.count, 0),
+    days,
+    completed,
+    medianAgentSeconds: median(durations),
+    savedMinutes: completed * minutesPerLead,
+    manualMinutes: minutesPerLead,
+    recent,
+  };
+}
+```
+
+Run: `npx vitest run tests/pipeline/metrics.test.ts`
+Expected: PASS.
+
+- [ ] **Step 3: Write the failing page test** (`tests/panel/overview-page.test.ts`). Use the same mock setup as `tests/panel/lead-pages.test.ts` (Task 6). The builder must also accept `gte`.
+
+```ts
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+
+const s = vi.hoisted(() => ({
+  rows: {} as Record<string, unknown[]>,
+  filters: [] as unknown[][],
+  requireRole: vi.fn(async () => ({ id: "u1", role: "team" })),
+}));
+vi.mock("@/lib/auth/dal", () => ({ requireRole: s.requireRole }));
+vi.mock("@/lib/supabase/server", () => ({
+  createSupabaseServerClient: async () => ({
+    from: (table: string) => {
+      const builder: Record<string, unknown> = {
+        select: () => builder,
+        order: () => builder,
+        gte: (...args: unknown[]) => { s.filters.push([table, "gte", ...args]); return builder; },
+        then: (resolve: (v: unknown) => void) => resolve({ data: s.rows[table] ?? [], error: null }),
+      };
+      return builder;
+    },
+  }),
+}));
+
+import OverviewPage from "@/app/(panel)/panel/ozet/page";
+
+beforeEach(() => {
+  s.rows = {};
+  s.filters = [];
+  vi.stubEnv("LEAD_MANUAL_MINUTES", "30");
+  vi.useFakeTimers({ now: new Date("2026-10-07T07:00:00Z"), toFake: ["Date"] });
+});
+
+describe("Özet", () => {
+  it("is staff only and reads the last seven days", async () => {
+    await OverviewPage();
+    expect(s.requireRole).toHaveBeenCalledWith(["owner", "team"], "/panel/ozet");
+    expect(s.filters[0][0]).toBe("leads");
+    expect(s.filters[0][2]).toBe("created_at");
+  });
+
+  it("shows today's leads, completed analyses and the saved time with its assumption", async () => {
+    s.rows.leads = [
+      { id: "3582f9b4-6b82-442f-82b9-cb11425e9458", name: "Ayşe Yılmaz", created_at: "2026-10-07T06:00:00Z",
+        pipeline_runs: [{ status: "succeeded", created_at: "2026-10-07T06:00:01Z", started_at: "2026-10-07T06:00:01Z", finished_at: "2026-10-07T06:01:31Z" }] },
+      { id: "4482f9b4-6b82-442f-82b9-cb11425e9458", name: "Mehmet Kaya", created_at: "2026-10-07T06:30:00Z", pipeline_runs: [] },
+    ];
+    const html = renderToStaticMarkup(await OverviewPage());
+    expect(html).toContain("Bugün gelen talep");
+    expect(html).toMatch(/Bugün gelen talep[\s\S]*?>2</);
+    expect(html).toContain("30 dk");
+    expect(html).toContain("Varsayım: talep başına 30 dk elle inceleme");
+    expect(html).toContain("1 dk 30 sn");
+    expect(html).toContain('href="/panel/talepler/3582f9b4-6b82-442f-82b9-cb11425e9458"');
+  });
+
+  it("says so when there are no leads", async () => {
+    const html = renderToStaticMarkup(await OverviewPage());
+    expect(html).toContain("Henüz talep yok");
+  });
+});
+```
+
+Run: `npx vitest run tests/panel/overview-page.test.ts`. Expected: FAIL.
+
+- [ ] **Step 4: Implement the page** (`src/app/(panel)/panel/ozet/page.tsx`)
+
+```tsx
+import Link from "next/link";
+import { requireRole } from "@/lib/auth/dal";
+import { INTERNAL_ROLES } from "@/lib/auth/access";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { PIPELINE_STATUS_LABEL } from "@/lib/panel/labels";
+import { formatMinutes, manualMinutes, summarize } from "@/lib/pipeline/metrics";
+
+export const metadata = { title: "Özet" };
+
+const TIME_ZONE = "Europe/Istanbul";
+const dayLabel = new Intl.DateTimeFormat("tr-TR", { weekday: "short", day: "numeric", timeZone: "UTC" });
+const dateTime = new Intl.DateTimeFormat("tr-TR", { dateStyle: "medium", timeStyle: "short", timeZone: TIME_ZONE });
+const duration = (seconds: number) => `${Math.floor(seconds / 60)} dk ${seconds % 60} sn`;
+
+// The numbers shown to a prospect in a meeting: what came in, what the agents finished, and the time
+// that would otherwise go into reading each request by hand, with that assumption written underneath.
+export default async function OverviewPage() {
+  await requireRole(INTERNAL_ROLES, "/panel/ozet");
+  const now = new Date();
+  const since = new Date(now.getTime() - 8 * 86_400_000).toISOString(); // one spare day for the time zone edge
+  const supabase = await createSupabaseServerClient();
+  const { data: leads } = await supabase
+    .from("leads")
+    .select("id, name, created_at, pipeline_runs(status, created_at, started_at, finished_at)")
+    .gte("created_at", since)
+    .order("created_at", { ascending: false });
+  const o = summarize(leads ?? [], now, manualMinutes(), TIME_ZONE);
+  const peak = Math.max(1, ...o.days.map((d) => d.count));
+
+  const cards = [
+    { label: "Bugün gelen talep", value: String(o.today), note: `Son 7 gün: ${o.week}` },
+    { label: "Tamamlanan analiz", value: String(o.completed), note: "Ajan çalışması başarıyla biten talepler, son 7 gün" },
+    { label: "Ajan süresi (medyan)", value: o.medianAgentSeconds === null ? "—" : duration(o.medianAgentSeconds), note: "Ölçülen: formdan analizin bitişine" },
+    { label: "Tahmini kazanılan süre", value: formatMinutes(o.savedMinutes), note: `Varsayım: talep başına ${o.manualMinutes} dk elle inceleme` },
+  ];
+
+  return (
+    <div className="grid gap-12">
+      <section aria-labelledby="ozet-baslik">
+        <h1 id="ozet-baslik" className="t-h2">Özet</h1>
+        <p className="mt-2 text-mute">Son 7 gün, İstanbul saatiyle. Rakamlar sitedeki proje formundan gelen gerçek taleplerdir.</p>
+        <dl className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {cards.map((card) => (
+            <div key={card.label} className="grid gap-1 border-t border-rule pt-4">
+              <dt className="text-mute">{card.label}</dt>
+              <dd className="t-h2 text-ink">{card.value}</dd>
+              <dd className="text-sm text-mute">{card.note}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section aria-labelledby="gunluk-baslik">
+        <h2 id="gunluk-baslik" className="t-h3">Günlük talepler</h2>
+        <ol className="mt-4 grid gap-2">
+          {o.days.map((day) => (
+            <li key={day.date} className="grid grid-cols-[5rem_1fr_2rem] items-center gap-3">
+              <span className="text-mute">{dayLabel.format(new Date(`${day.date}T12:00:00Z`))}</span>
+              <span className="h-3 rounded-sm bg-cyan" style={{ width: `${(day.count / peak) * 100}%`, minWidth: day.count ? "0.25rem" : 0 }} aria-hidden="true" />
+              <span className="text-right text-ink">{day.count}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="son-talepler-baslik">
+        <h2 id="son-talepler-baslik" className="t-h3">Son talepler</h2>
+        {o.recent.length > 0 ? (
+          <ul className="mt-4 grid gap-3">
+            {o.recent.map((lead) => (
+              <li key={lead.id}>
+                <Link href={`/panel/talepler/${lead.id}`} className="text-ink underline decoration-rule underline-offset-4 hover:text-cyan">{lead.name}</Link>
+                <span className="text-mute">
+                  {" · "}{dateTime.format(new Date(lead.created_at))}{" · "}{lead.status ? PIPELINE_STATUS_LABEL[lead.status] : "Çalışma yok"}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-4 text-mute">Henüz talep yok.</p>
+        )}
+      </section>
+    </div>
+  );
+}
+```
+
+Adjust the colours and classes after the `dataviz` skill and `src/app/components.css` review. The values, labels and the assumption line stay as they are.
+
+- [ ] **Step 5: Nav and env**
+
+In `access.ts` add `const OVERVIEW: NavItem = { href: "/panel/ozet", label: "Özet" };` and put it first for owner and team. Change `access.test.ts` so both expected lists start with `"/panel/ozet"`. In `.env.example`, append under the pipeline block:
+
+```
+# Panel /panel/ozet: talep başına elle inceleme süresi varsayımı (dakika). "Tahmini kazanılan süre"
+# = tamamlanan analiz × bu değer; sayfada varsayım olarak yazılır. Varsayılan 25.
+LEAD_MANUAL_MINUTES=25
+```
+
+- [ ] **Step 6: Run everything**
+
+Run: `npm test && npm run typecheck && npm run lint`
+Expected: PASS.
+
+- [ ] **Step 7: Commit**
+
+```bash
+git add src/lib/pipeline/metrics.ts "src/app/(panel)/panel/ozet/page.tsx" tests/pipeline/metrics.test.ts tests/panel/overview-page.test.ts src/lib/auth/access.ts tests/auth/access.test.ts .env.example
+git commit -m "feat(panel): overview of today's leads, finished analyses and estimated time saved
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+```
+
+---
+
+### Task 16: Go-live guide
+
+**Files:**
+- Modify: `README.md` (new section "Canlıya alma: talep pipeline'ı", placed right before "Yayın kontrol listesi")
+
+- [ ] **Step 1: Write the section**
+
+````markdown
+## Canlıya alma: talep pipeline'ı
+
+Sıra önemli: önce veritabanı, sonra motor (Modal), sonra site (Vercel). Her komut proje kökünden çalıştırılır, aksi yazmıyorsa.
+
+**1. Supabase**
+```bash
+npx supabase login
+npx supabase link --project-ref <üretim-ref>
+npm run db:push          # pipeline tabloları ve create_lead_run; üretimde db:seed ÇALIŞTIRMAYIN
+```
+
+**2. Modal (motor)**
+```bash
+cd engine
+python -m venv .venv && .venv/Scripts/python -m pip install -e ".[dev]"
+.venv/Scripts/python -m pytest                  # yeşil olmalı
+.venv/Scripts/modal setup                       # tarayıcıda Modal hesabına giriş
+.venv/Scripts/modal secret create orkeflow-engine SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SERVICE_ROLE_KEY=<...> APIFY_TOKEN=<...> PIPELINE_WEBHOOK_SECRET=<openssl rand -hex 32>
+.venv/Scripts/modal deploy -m orkeflow_engine.app   # çıktıdaki "start" URL'sini not edin
+cd ..
+```
+
+**3. Vercel (site ve panel)**
+```bash
+npm i -g vercel
+vercel login
+vercel link
+vercel env add NEXT_PUBLIC_SUPABASE_URL production
+vercel env add NEXT_PUBLIC_SUPABASE_ANON_KEY production
+vercel env add SUPABASE_SERVICE_ROLE_KEY production
+vercel env add LEAD_DELIVERY production          # değer: pipeline
+vercel env add PIPELINE_START_URL production     # Modal "start" URL'si
+vercel env add PIPELINE_WEBHOOK_SECRET production   # Modal secret'taki ile birebir aynı
+vercel env add LEAD_MANUAL_MINUTES production    # örn. 25
+vercel env add NEXT_PUBLIC_SITE_URL production   # https://<alan-adı>
+vercel env add NEXT_PUBLIC_SITE_ENV production   # değer: production
+vercel deploy --prod
+```
+
+**4. Supabase Auth:** Authentication → URL Configuration'da Site URL'yi `https://<alan-adı>` yapın, Redirect URLs'e `https://<alan-adı>/auth/confirm` ekleyin (bkz. Yayından önce tamamlanacaklar).
+
+**5. Doğrulama:** `.env.local` üretim Supabase'ine bakarken:
+```bash
+npm run smoke:pipeline -- --url https://<alan-adı> --prod   # 0 ile bitmeli: intake ve scout succeeded
+```
+Ardından `/panel/ozet` ve `/panel/talepler` sayfalarını açın.
+
+**6. Geri alma**
+- Site: `vercel rollback`
+- Yalnızca motoru durdurmak: `engine/.venv/Scripts/modal app stop orkeflow-engine`. Form talepleri yine kaydedilir ve panelde "Sırada" bekler. Motor dönünce "Yeniden başlat".
+- Pipeline'ı tamamen kapatmak: Vercel'de `LEAD_DELIVERY`'yi `resend` ya da `webhook` yapıp `vercel deploy --prod`.
+
+**Henüz yapılmayanlar:** Composio mail bağlantısı, toplantı planlama (Google Takvim + Meet, spec hazır), Analyst ve Builder ajanları. Bunlar canlıda yok. Toplantıda çalışıyor gibi gösterilmemeli.
+````
+
+- [ ] **Step 2: Commit**
+
+```bash
+git add README.md
+git commit -m "docs: go-live steps for the lead pipeline on Supabase, Modal and Vercel
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+```
+
+`README.md` has uncommitted user changes. Apply the Task 1 Step 6 rule.
+
+**Check-in with the user:** Tasks 1–16 are finished. Report the test counts, the simulation output and the smoke result. Then ask whether to write the meeting booking plan next.
