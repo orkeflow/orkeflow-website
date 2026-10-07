@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { INTERNAL_ROLES } from "@/lib/auth/access";
 import type { FormState } from "@/lib/auth/actions";
 import { userWithRole } from "@/lib/auth/dal";
-import { isUuid } from "@/lib/agents/validation";
+import { isUuid } from "./ids";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { startRun } from "./start";
 
