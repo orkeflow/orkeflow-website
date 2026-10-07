@@ -329,6 +329,80 @@ export type Database = {
           },
         ]
       }
+      lead_pages: {
+        Row: {
+          created_at: string
+          id: string
+          markdown: string
+          run_id: string
+          title: string
+          url: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          markdown?: string
+          run_id: string
+          title?: string
+          url: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          markdown?: string
+          run_id?: string
+          title?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_pages_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "pipeline_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      leads: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          name: string
+          need: string
+          request_id: string
+          service: string
+          site: string
+          source_page: string | null
+          submission_id: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          name: string
+          need: string
+          request_id: string
+          service?: string
+          site?: string
+          source_page?: string | null
+          submission_id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string
+          need?: string
+          request_id?: string
+          service?: string
+          site?: string
+          source_page?: string | null
+          submission_id?: string
+        }
+        Relationships: []
+      }
       memories: {
         Row: {
           agent_id: string
@@ -388,6 +462,85 @@ export type Database = {
           name?: string
         }
         Relationships: []
+      }
+      pipeline_runs: {
+        Row: {
+          created_at: string
+          error: string | null
+          finished_at: string | null
+          id: string
+          lead_id: string
+          started_at: string | null
+          status: Database["public"]["Enums"]["pipeline_status"]
+        }
+        Insert: {
+          created_at?: string
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          lead_id: string
+          started_at?: string | null
+          status?: Database["public"]["Enums"]["pipeline_status"]
+        }
+        Update: {
+          created_at?: string
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          lead_id?: string
+          started_at?: string | null
+          status?: Database["public"]["Enums"]["pipeline_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pipeline_runs_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pipeline_steps: {
+        Row: {
+          agent: Database["public"]["Enums"]["pipeline_agent"]
+          error: string | null
+          finished_at: string | null
+          id: string
+          output: Json
+          run_id: string
+          started_at: string
+          status: Database["public"]["Enums"]["step_status"]
+        }
+        Insert: {
+          agent: Database["public"]["Enums"]["pipeline_agent"]
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          output?: Json
+          run_id: string
+          started_at?: string
+          status: Database["public"]["Enums"]["step_status"]
+        }
+        Update: {
+          agent?: Database["public"]["Enums"]["pipeline_agent"]
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          output?: Json
+          run_id?: string
+          started_at?: string
+          status?: Database["public"]["Enums"]["step_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pipeline_steps_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "pipeline_runs"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
@@ -518,6 +671,19 @@ export type Database = {
         Args: never
         Returns: Database["public"]["Enums"]["user_role"]
       }
+      create_lead_run: {
+        Args: {
+          p_email: string
+          p_name: string
+          p_need: string
+          p_request_id: string
+          p_service: string
+          p_site: string
+          p_source_page?: string
+          p_submission_id: string
+        }
+        Returns: string
+      }
       is_internal: { Args: never; Returns: boolean }
     }
     Enums: {
@@ -529,8 +695,11 @@ export type Database = {
         | "offline"
       approval_decision: "pending" | "approved" | "rejected"
       client_approval_status: "pending" | "approved" | "changes_requested"
+      pipeline_agent: "intake" | "scout" | "analyst" | "builder"
+      pipeline_status: "queued" | "running" | "succeeded" | "failed"
       project_status: "active" | "paused" | "completed"
       skill_status: "learning" | "learned"
+      step_status: "running" | "succeeded" | "failed" | "skipped"
       task_status:
         | "todo"
         | "in_progress"
@@ -674,8 +843,11 @@ export const Constants = {
       ],
       approval_decision: ["pending", "approved", "rejected"],
       client_approval_status: ["pending", "approved", "changes_requested"],
+      pipeline_agent: ["intake", "scout", "analyst", "builder"],
+      pipeline_status: ["queued", "running", "succeeded", "failed"],
       project_status: ["active", "paused", "completed"],
       skill_status: ["learning", "learned"],
+      step_status: ["running", "succeeded", "failed", "skipped"],
       task_status: [
         "todo",
         "in_progress",

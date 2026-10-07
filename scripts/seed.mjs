@@ -115,4 +115,23 @@ must(await db.from("activity_log").insert([
   { actor_id: ownerId, agent_id: agentId(0), action: "seed", payload: { source: "scripts/seed.mjs" } },
 ]), "activity_log");
 
-console.log("Seed tamam: 2 org, 4 kullanıcı, 9 ajan.");
+// One demo lead with a finished run, so the Talepler pages and the RLS tests have pipeline rows.
+// Deleting the lead cascades to its runs, steps and pages, so reruns do not duplicate them.
+must(await db.from("leads").delete().eq("submission_id", "seed-lead"), "clear seed lead");
+const [seedLead] = must(await db.from("leads").insert([{
+  request_id: "OF-SEED-0001", submission_id: "seed-lead", name: "Demo Müşteri", email: "demo-lead@orkeflow.test",
+  site: "https://example.com/", need: "Teklif toplama ve takip e-postaları elle yürüyor; bunları otomatikleştirmek istiyoruz.",
+}]).select("id"), "leads");
+const seedNow = new Date().toISOString();
+const [seedRun] = must(await db.from("pipeline_runs").insert([{
+  lead_id: seedLead.id, status: "succeeded", started_at: seedNow, finished_at: seedNow,
+}]).select("id"), "pipeline_runs");
+must(await db.from("pipeline_steps").insert([
+  { run_id: seedRun.id, agent: "intake", status: "succeeded", output: { has_site: true }, finished_at: seedNow },
+  { run_id: seedRun.id, agent: "scout", status: "succeeded", output: { source: "site", pages: 1 }, finished_at: seedNow },
+]), "pipeline_steps");
+must(await db.from("lead_pages").insert([
+  { run_id: seedRun.id, url: "https://example.com/", title: "Example Domain", markdown: "# Example Domain" },
+]), "lead_pages");
+
+console.log("Seed tamam: 2 org, 4 kullanıcı, 9 ajan, 1 demo talep.");

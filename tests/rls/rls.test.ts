@@ -11,7 +11,7 @@ const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const password = process.env.SEED_PASSWORD;
 const configured = Boolean(url && anonKey && password);
 const ORG_A = "00000000-0000-4000-8000-00000000000a";
-const INTERNAL = ["agents", "agent_tasks", "approvals", "reports", "memories", "activity_log", "agent_skills"] as const;
+const INTERNAL = ["agents", "agent_tasks", "approvals", "reports", "memories", "activity_log", "agent_skills", "leads", "pipeline_runs", "pipeline_steps", "lead_pages"] as const;
 // Typed against the generated schema, so a mistyped table name here fails typecheck, and at runtime
 // PostgREST answers PGRST205, which the anonymous test below does not accept.
 const ALL_TABLES = [
@@ -76,6 +76,16 @@ describe.skipIf(!configured)("row level security", () => {
 
   it.each([["clients", () => client], ["anonymous visitors", () => anon]])("hides the graphify bucket from %s", async (_, who) => {
     const { data, error } = await who().storage.from("graphify").download("rls/probe.json");
+    expect(data).toBeNull();
+    expect(error).not.toBeNull();
+  });
+
+  // Only the site's service role may create leads; a browser session must not, staff included.
+  it.each([["anonymous visitors", () => anon], ["staff", () => team]])("does not let %s call create_lead_run", async (_, who) => {
+    const { data, error } = await who().rpc("create_lead_run", {
+      p_request_id: "OF-RLS", p_submission_id: "rls-probe", p_name: "x", p_email: "x@orkeflow.test",
+      p_site: "", p_need: "RLS probe, must never be stored.", p_service: "",
+    });
     expect(data).toBeNull();
     expect(error).not.toBeNull();
   });
