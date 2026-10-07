@@ -8,6 +8,7 @@ const OTHER = { id: -1, name: "Diğer" };
 /**
  * @param {unknown} graph parsed graph.json ({ nodes, links } or { nodes, edges })
  * @param {{ builtAt?: string }} [options]
+ * @returns {import("../../src/lib/graphify/view").GraphView}
  */
 export function toGraphView(graph, { builtAt = new Date().toISOString() } = {}) {
   const rawNodes = Array.isArray(graph?.nodes) ? graph.nodes : [];
