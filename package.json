@@ -11,6 +11,7 @@
     "sync:brand": "node scripts/sync-brand.mjs",
     "qa:screens": "node scripts/qa-screens.mjs",
     "qa:flows": "node --env-file-if-exists=.env.local scripts/qa-flows.mjs",
+    "smoke:pipeline": "node --env-file-if-exists=.env.local scripts/pipeline-smoke.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:rls": "node --env-file=.env.local node_modules/vitest/vitest.mjs run tests/rls",
