@@ -7,7 +7,7 @@ name = "orkeflow-engine"
 version = "0.1.0"
 description = "Orkeflow lead pipeline agents, run on Modal"
 requires-python = ">=3.12"
-dependencies = ["modal>=1.0", "fastapi[standard]>=0.115", "supabase>=2.10", "apify-client>=2.0"]
+dependencies = ["modal>=1.0", "fastapi[standard]>=0.115", "supabase>=2.10", "apify-client>=3.2,<4"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
