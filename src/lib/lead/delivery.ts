@@ -16,6 +16,7 @@ export type LeadRecord = {
   service: string; // empty when the visitor did not come from a service page
   name: string;
   email: string;
+  site: string; // empty when not given
   need: string;
 };
 
@@ -68,6 +69,7 @@ function asText(lead: LeadRecord) {
     "",
     `Ad soyad: ${lead.name}`,
     `E-posta: ${lead.email}`,
+    ...(lead.site ? [`Web sitesi: ${lead.site}`] : []),
     ...(lead.service ? [`Geldiği hizmet sayfası: ${serviceLabel(lead.service)}`] : []),
     "",
     "Proje:",

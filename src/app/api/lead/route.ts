@@ -1,5 +1,5 @@
 import { serviceOptions } from "@/content/services";
-import { LIMITS, validateLead, type LeadInput } from "@/lib/lead/schema";
+import { LIMITS, normalizeSite, validateLead, type LeadInput } from "@/lib/lead/schema";
 import { deliverLead, findStoredSubmission, resolveDeliveryMode, type LeadRecord } from "@/lib/lead/delivery";
 import { clientKey, completedRequestId, createRequestId, rateLimit, rememberSubmission } from "@/lib/lead/guard";
 
@@ -28,6 +28,7 @@ async function handle(payload: Record<string, unknown>): Promise<ApiResult> {
   const input: LeadInput = {
     name: str(payload.name, LIMITS.name),
     email: str(payload.email, LIMITS.email),
+    site: str(payload.site, LIMITS.site),
     need: str(payload.need, LIMITS.need),
   };
   // Optional context from ?hizmet=; unknown values are dropped rather than rejected.
@@ -58,6 +59,7 @@ async function handle(payload: Record<string, unknown>): Promise<ApiResult> {
     service,
     name: input.name.trim(),
     email: input.email.trim(),
+    site: normalizeSite(input.site) ?? "",
     need: input.need.trim(),
   };
 

@@ -18,11 +18,12 @@ type ServerFailure = { code: string; message: string };
 
 export type DeliveryNotice = { configured: boolean };
 
-const EMPTY: LeadInput = { name: "", email: "", need: "" };
+const EMPTY: LeadInput = { name: "", email: "", site: "", need: "" };
 
 const LABELS: Record<LeadField, string> = {
   name: "Ad soyad",
   email: "E-posta",
+  site: "Web siteniz",
   need: "Projenizi anlatın",
 };
 
@@ -312,6 +313,29 @@ export function LeadForm({
       </div>
 
       <Field
+        id={id("site")}
+        field="site"
+        error={errors.site}
+        hint="Varsa şirketinizin ya da projenizin adresi, örneğin ornek.com"
+        aside={<span className="t-label">İsteğe bağlı</span>}
+      >
+        <input
+          id={id("site")}
+          name="site"
+          type="url"
+          autoComplete="url"
+          inputMode="url"
+          className="field-input"
+          value={values.site}
+          maxLength={LIMITS.site}
+          aria-invalid={errors.site ? true : undefined}
+          aria-describedby={describedBy("site", true)}
+          onChange={(e) => update("site", e.target.value)}
+          onBlur={() => blur("site")}
+        />
+      </Field>
+
+      <Field
         id={id("need")}
         field="need"
         error={errors.need}
@@ -366,7 +390,7 @@ export function LeadForm({
           )}
         </button>
         <p className="text-[0.95rem] text-mute" role="status" aria-live="polite">
-          {submitting ? "Talebiniz gönderiliyor, lütfen bekleyin." : "Tüm alanlar zorunludur."}
+          {submitting ? "Talebiniz gönderiliyor, lütfen bekleyin." : "Web sitesi dışındaki tüm alanlar zorunludur."}
         </p>
       </div>
     </form>
