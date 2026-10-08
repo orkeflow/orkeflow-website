@@ -25,7 +25,7 @@ const NO_STORE = {
   Pragma: "no-cache",
 };
 
-const request = () => new NextRequest(new URL("/panel/agents", "http://localhost:3000"), {
+const request = () => new NextRequest(new URL("/panel/talepler", "http://localhost:3000"), {
   headers: { cookie: "sb-old=stale" },
 });
 

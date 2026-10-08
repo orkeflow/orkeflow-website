@@ -115,7 +115,7 @@ describe("dal", () => {
 
   it("sends anonymous visitors to the login page with next", async () => {
     state.authUser = null;
-    await expect(requireRole(INTERNAL_ROLES, "/panel/agents")).rejects.toThrow("REDIRECT /giris?next=%2Fpanel%2Fagents");
+    await expect(requireRole(INTERNAL_ROLES, "/panel/talepler")).rejects.toThrow("REDIRECT /giris?next=%2Fpanel%2Ftalepler");
   });
 
   it("answers 404 when a client opens an internal page", async () => {

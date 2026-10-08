@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { panelHomeFor, safeNext } from "@/lib/auth/redirects";
 
 describe("safeNext", () => {
-  it.each(["/panel", "/panel/agents", "/panel/sifre", "/panel/ekip"])("keeps %s", (p) => {
+  it.each(["/panel", "/panel/talepler", "/panel/sifre", "/panel/ekip"])("keeps %s", (p) => {
     expect(safeNext(p)).toBe(p);
   });
   it.each([
@@ -18,8 +18,8 @@ describe("safeNext", () => {
 
 describe("panelHomeFor", () => {
   it("routes by role", () => {
-    expect(panelHomeFor("owner")).toBe("/panel/agents");
-    expect(panelHomeFor("team")).toBe("/panel/agents");
+    expect(panelHomeFor("owner")).toBe("/panel/talepler");
+    expect(panelHomeFor("team")).toBe("/panel/talepler");
     expect(panelHomeFor("client")).toBe("/panel/musteri");
   });
 });

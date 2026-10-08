@@ -8,5 +8,5 @@ export function safeNext(next: unknown, fallback = "/panel"): string {
 }
 
 export function panelHomeFor(role: Role): string {
-  return role === "client" ? "/panel/musteri" : "/panel/agents";
+  return role === "client" ? "/panel/musteri" : "/panel/talepler";
 }

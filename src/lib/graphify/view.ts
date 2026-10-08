@@ -1,4 +1,4 @@
-// The graph `npm run agent:learn` uploads (scripts/lib/graph-view.mjs builds it) and the pure
+// The graph `npm run graph:upload` uploads (scripts/lib/graph-view.mjs builds it) and the pure
 // pieces of drawing it the way graphify's own graph.html does. No DOM here; see
 // src/components/panel/graphify/ for the browser side.
 

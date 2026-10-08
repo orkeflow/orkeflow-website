@@ -107,7 +107,7 @@ describe("signIn", () => {
   });
 
   it("redirects to a safe next path", async () => {
-    await expect(signIn({}, form({ email: "a@b.test", password: "x", next: "/panel/agents" }))).rejects.toThrow("REDIRECT /panel/agents");
+    await expect(signIn({}, form({ email: "a@b.test", password: "x", next: "/panel/talepler" }))).rejects.toThrow("REDIRECT /panel/talepler");
   });
 
   it("ignores an off-site next path", async () => {
@@ -232,9 +232,9 @@ describe("setPassword", () => {
     expect(state.updateUser).toHaveBeenCalledWith({ password: NEW });
   });
 
-  it("sends staff to the agents page after saving", async () => {
+  it("sends staff to the leads page after saving", async () => {
     state.profile = { email: "t@x.test", full_name: "T", role: "team", org_id: null };
-    await expect(submit()).rejects.toThrow("REDIRECT /panel/agents");
+    await expect(submit()).rejects.toThrow("REDIRECT /panel/talepler");
   });
 
   it("keeps the password exactly as typed", async () => {

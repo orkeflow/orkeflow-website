@@ -11,7 +11,7 @@ const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const password = process.env.SEED_PASSWORD;
 const configured = Boolean(url && anonKey && password);
 const ORG_A = "00000000-0000-4000-8000-00000000000a";
-const INTERNAL = ["agents", "agent_tasks", "approvals", "reports", "memories", "activity_log", "agent_skills", "leads", "pipeline_runs", "pipeline_steps", "lead_pages"] as const;
+const INTERNAL = ["leads", "pipeline_runs", "pipeline_steps", "lead_pages"] as const;
 // Typed against the generated schema, so a mistyped table name here fails typecheck, and at runtime
 // PostgREST answers PGRST205, which the anonymous test below does not accept.
 const ALL_TABLES = [
@@ -95,8 +95,10 @@ describe.skipIf(!configured)("row level security", () => {
     expect(error).not.toBeNull();
   });
 
-  it("refuses agent writes from clients", async () => {
-    const { error } = await client.from("agents").insert({ name: "X", mascot_key: "x", desk_slot: 15 });
+  it("refuses lead writes from clients", async () => {
+    const { error } = await client.from("leads").insert({
+      request_id: "OF-RLS-0001", submission_id: "rls-client", name: "X", email: "x@orkeflow.test", need: "RLS denemesi",
+    });
     expect(error).not.toBeNull();
   });
 
@@ -134,9 +136,9 @@ describe.skipIf(!configured)("row level security", () => {
   });
 
   it("gives team the whole workspace", async () => {
-    const agents = await team.from("agents").select("id");
+    const leads = await team.from("leads").select("id");
     const projects = await team.from("projects").select("org_id");
-    expect(agents.data!.length).toBe(8);
+    expect(leads.data!.length).toBeGreaterThanOrEqual(1);
     expect(new Set(projects.data!.map((p) => p.org_id)).size).toBe(2);
   });
 

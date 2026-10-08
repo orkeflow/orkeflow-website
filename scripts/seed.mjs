@@ -1,5 +1,5 @@
-// Demo data for development: two client organisations, one user per role, eight agents.
-// Idempotent: safe to run repeatedly. It wipes child tables and resets the demo passwords, so it
+// Demo data for development: two client organisations, one user per role, their projects and one
+// demo lead. Idempotent: safe to run repeatedly. It wipes child tables and resets the demo passwords, so it
 // only runs against the one project named in SEED_ALLOW_PROJECT_REF (the <ref> of
 // https://<ref>.supabase.co) and never when NEXT_PUBLIC_SITE_ENV=production.
 //   SEED_ALLOW_PROJECT_REF=<ref> npm run db:seed
@@ -40,7 +40,6 @@ const people = [
   { email: "client2@orkeflow.test", full_name: "Diğer Müşteri", role: "client", org_id: ORG_B },
 ];
 const existing = must(await db.auth.admin.listUsers({ perPage: 1000 }), "listUsers").users;
-let ownerId;
 for (const person of people) {
   let user = existing.find((u) => u.email === person.email);
   if (!user) {
@@ -49,25 +48,10 @@ for (const person of people) {
     must(await db.auth.admin.updateUserById(user.id, { password }), `updateUser ${person.email}`);
   }
   must(await db.from("profiles").upsert({ id: user.id, ...person }), `profile ${person.email}`);
-  if (person.role === "owner") ownerId = user.id;
 }
 
-const agents = [
-  ["Atlas", "Operasyon koordinatörü", "atlas", "working"],
-  ["Lina", "Müşteri destek ajanı", "lina", "idle"],
-  ["Kuzey", "Satış ve CRM ajanı", "kuzey", "waiting_approval"],
-  ["Mira", "İçerik ajanı", "mira", "working"],
-  ["Deniz", "Raporlama ajanı", "deniz", "idle"],
-  ["Ece", "E-ticaret ajanı", "ece", "blocked"],
-  ["Rüzgar", "Entegrasyon ajanı", "ruzgar", "offline"],
-  ["Nova", "Kalite kontrol ajanı", "nova", "working"],
-  ["Graf", "Bilgi grafiği ajanı", "graf", "working"],
-].map(([name, title, mascot_key, status], desk_slot) => ({ name, title, mascot_key, status, desk_slot }));
-const agentRows = must(await db.from("agents").upsert(agents, { onConflict: "desk_slot" }).select("id, desk_slot"), "agents");
-const agentId = (slot) => agentRows.find((a) => a.desk_slot === slot).id;
-
 // Child rows are replaced wholesale so reruns do not duplicate them.
-for (const table of ["memories", "reports", "agent_tasks", "deliverables", "client_approval_requests", "projects"]) {
+for (const table of ["deliverables", "client_approval_requests", "projects"]) {
   must(await db.from(table).delete().not("id", "is", null), `clear ${table}`);
 }
 const projects = must(await db.from("projects").insert([
@@ -86,34 +70,11 @@ must(await db.from("client_approval_requests").insert([
   { project_id: projectOf(ORG_B), title: "B firması onay talebi", body: "" },
 ]), "client_approval_requests");
 
-const [task] = must(await db.from("agent_tasks").insert([
-  { agent_id: agentId(2), project_id: projectOf(ORG_A), title: "Teklif e-postası taslağı", status: "waiting_approval" },
-]).select("id"), "agent_tasks");
-must(await db.from("approvals").insert([{ task_id: task.id, note: "İç not: fiyatı kontrol et" }]), "approvals");
-must(await db.from("reports").insert([{ agent_id: agentId(4), title: "Haftalık rapor", body_md: "İç rapor" }]), "reports");
-must(await db.from("memories").insert([{ agent_id: agentId(1), key: "ton", content: "Samimi ama kısa" }]), "memories");
-// Graf is given graphify but has not learned it yet: `npm run agent:learn` does that from a real run.
-// It also gets the graphify repo as a skill; the panel learns that one from the README.
-must(await db.from("agent_skills").upsert([{
-  agent_id: agentId(8), skill_key: "graphify", name: "Graphify",
-  description: "Kodu ve dokümanları sorgulanabilir bir bilgi grafiğine çevirir.",
-  source_url: "https://github.com/Graphify-Labs/graphify", status: "learning", learned_at: null, learn_via: "graphify",
-}, {
-  // The repo itself, learned from its README with "Öğret" on the Graphify tab.
-  agent_id: agentId(8), skill_key: "graphify-repo", name: "Graphify reposu",
-  description: "graphify'ın ne olduğu, nasıl kurulup çalıştırıldığı.",
-  source_url: "https://github.com/Graphify-Labs/graphify", status: "learning", learned_at: null, learn_via: "source",
-}], { onConflict: "agent_id,skill_key" }), "agent_skills");
-// A probe object for tests/rls: the real graph comes from `npm run agent:learn`.
+// A probe object for tests/rls: the real graph comes from `npm run graph:upload`.
 must(await db.storage.from("graphify").upload("rls/probe.json", JSON.stringify({ probe: true }), {
   upsert: true,
   contentType: "application/json",
 }), "graphify probe");
-// The audit log is not wiped wholesale: only the single row this script writes is replaced.
-must(await db.from("activity_log").delete().eq("action", "seed"), "clear activity_log");
-must(await db.from("activity_log").insert([
-  { actor_id: ownerId, agent_id: agentId(0), action: "seed", payload: { source: "scripts/seed.mjs" } },
-]), "activity_log");
 
 // One demo lead with a finished run, so the Talepler pages and the RLS tests have pipeline rows.
 // Deleting the lead cascades to its runs, steps and pages, so reruns do not duplicate them.
@@ -134,4 +95,4 @@ must(await db.from("lead_pages").insert([
   { run_id: seedRun.id, url: "https://example.com/", title: "Example Domain", markdown: "# Example Domain" },
 ]), "lead_pages");
 
-console.log("Seed tamam: 2 org, 4 kullanıcı, 9 ajan, 1 demo talep.");
+console.log(`Seed tamam: 2 org, 4 kullanıcı, 1 demo talep.`);

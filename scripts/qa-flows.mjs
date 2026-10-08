@@ -103,11 +103,9 @@ await check("404", async (page) => {
 });
 
 await check("access", async (page) => {
-  const anon = await page.goto(url("/panel/agents"), { waitUntil: "domcontentloaded" });
-  result("access: anonymous /panel/agents goes to login", page.url().includes("/giris?next=%2Fpanel%2Fagents"), page.url());
+  const anon = await page.goto(url("/panel/talepler"), { waitUntil: "domcontentloaded" });
+  result("access: anonymous /panel/talepler goes to login", page.url().includes("/giris?next=%2Fpanel%2Ftalepler"), page.url());
   result("access: login page is served", anon.ok());
-  const api = await page.request.get(url("/api/panel/agents"));
-  result("access: anonymous API call is 404", api.status() === 404, String(api.status()));
   if (!seedPassword) {
     result("access: role checks (set SEED_PASSWORD to run)", true, "skipped");
     return;
@@ -116,39 +114,34 @@ await check("access", async (page) => {
   await login(page, "client@orkeflow.test");
   result("access: client lands on /panel/musteri", page.url().endsWith("/panel/musteri"), page.url());
   const html = await page.content();
-  result("access: client HTML has no Agents link", !html.includes("/panel/agents"));
+  result("access: client HTML has no Talepler link", !html.includes("/panel/talepler"));
   result("access: client sees own project", html.includes("Destek otomasyonu"));
   result("access: client does not see other organisation", !html.includes("B firması"));
-  for (const path of ["/panel/agents", "/panel/ekip"]) {
+  for (const path of ["/panel/talepler", "/panel/graphify", "/panel/ekip"]) {
     const res = await page.goto(url(path), { waitUntil: "domcontentloaded" });
     result(`access: client ${path} is 404`, res.status() === 404, String(res.status()));
   }
-  const clientApi = await page.request.get(url("/api/panel/agents"));
-  result("access: client API call is 404", clientApi.status() === 404, String(clientApi.status()));
 });
 
 await check("access-team", async (page) => {
   if (!seedPassword) return;
   await login(page, "team@orkeflow.test");
-  result("access: team lands on /panel/agents", page.url().endsWith("/panel/agents"), page.url());
+  result("access: team lands on /panel/talepler", page.url().endsWith("/panel/talepler"), page.url());
   // A team-role 404 keeps the URL and the sidebar, so prove the page itself rendered.
-  const agentsPage = await page.goto(url("/panel/agents"), { waitUntil: "domcontentloaded" });
-  result("access: team /panel/agents is 200", agentsPage.status() === 200, String(agentsPage.status()));
+  const leadsPage = await page.goto(url("/panel/talepler"), { waitUntil: "domcontentloaded" });
+  result("access: team /panel/talepler is 200", leadsPage.status() === 200, String(leadsPage.status()));
   const visible = (locator) => locator.waitFor({ state: "visible", timeout: 5000 }).then(() => true, () => false);
-  result("access: team sees the Agents heading", await visible(page.getByRole("heading", { level: 1, name: "Agents", exact: true })));
-  result("access: team sees a seeded agent", await visible(page.getByRole("main").getByText("Atlas").first()));
+  result("access: team sees the Talepler heading", await visible(page.getByRole("heading", { level: 1, name: "Talepler", exact: true })));
   const nav = page.getByRole("navigation", { name: "Panel menüsü" });
-  result("access: team menu has Agents", (await nav.getByRole("link", { name: "Agents" }).count()) === 1);
+  result("access: team menu has Talepler", (await nav.getByRole("link", { name: "Talepler" }).count()) === 1);
   result("access: team menu has no Ekip", (await nav.getByRole("link", { name: "Ekip" }).count()) === 0);
   const ekip = await page.goto(url("/panel/ekip"), { waitUntil: "domcontentloaded" });
   result("access: team /panel/ekip is 404", ekip.status() === 404, String(ekip.status()));
-  const api = await page.request.get(url("/api/panel/agents"));
-  result("access: team API returns 8 agents", api.status() === 200 && (await api.json()).agents.length === 8);
   // Sign out through the sidebar form, then prove the session is gone: a protected page must send us to login.
   await page.getByRole("button", { name: "Çıkış yap" }).click();
   await page.waitForURL("**/giris");
-  await page.goto(url("/panel/agents"), { waitUntil: "domcontentloaded" });
-  result("access: after sign-out /panel/agents goes to login", page.url().includes("/giris?next=%2Fpanel%2Fagents"), page.url());
+  await page.goto(url("/panel/talepler"), { waitUntil: "domcontentloaded" });
+  result("access: after sign-out /panel/talepler goes to login", page.url().includes("/giris?next=%2Fpanel%2Ftalepler"), page.url());
 });
 
 await check("access-owner", async (page) => {
@@ -222,12 +215,8 @@ await check("estimator", async (page) => {
   await current.fill("10");
   await next.fill("2,5");
   result("estimator: decimal comma 45 × 7,5 / 60 = 5,6", (await value()) === "5,6");
-  await page.getByRole("button", { name: "Bu tahmini proje formuna ekle" }).click();
-  await page.getByRole("link", { name: "Proje formuna git" }).click();
-  await page.waitForURL("**/iletisim");
-  await page.getByText("Eklenen tahmin:").waitFor({ timeout: 5000 });
-  result("estimator: estimate travels to the form by choice", true);
-  result("estimator: nothing personal in the URL", !page.url().includes("?"));
+  result("estimator: assumptions explained beside the result", await page.getByText("Bu hesap, girdiğiniz varsayımlara dayalıdır").isVisible());
+  result("estimator: calculations keep the page URL unchanged", page.url() === url("/yaklasimimiz"));
 });
 
 await check("filters", async (page) => {
@@ -256,34 +245,37 @@ await check("filters", async (page) => {
 });
 
 await check("form", async (page) => {
+  await page.setExtraHTTPHeaders({ "x-forwarded-for": `qa-form-${crypto.randomUUID()}` });
   await page.goto(url("/hizmetler/raporlama"), { waitUntil: "networkidle" });
   await page.getByRole("link", { name: "Bu hizmet için projenizi anlatın" }).click();
   await page.waitForURL("**/iletisim?hizmet=raporlama");
-  const select = page.getByLabel("İlgilendiğiniz hizmet");
-  result("form: service preselected from the service page", (await select.inputValue()) === "raporlama");
-  await select.selectOption("entegrasyonlar");
-  result("form: preselected service can be changed", (await select.inputValue()) === "entegrasyonlar");
+  result("form: service context stays in the URL", new URL(page.url()).searchParams.get("hizmet") === "raporlama");
+  result("form: three required fields without a service selector", (await page.locator("form [aria-required='true']").count()) === 3 && (await page.getByLabel("İlgilendiğiniz hizmet").count()) === 0);
 
-  await page.getByRole("button", { name: "Talebi gönder" }).click();
+  await page.getByRole("button", { name: "Gönder", exact: true }).click();
   const summary = page.locator(".error-summary[role='alert']");
   await summary.waitFor();
   const summaryFocused = await summary.evaluate((el) => el === document.activeElement);
   result("form: error summary shown and focused", summaryFocused);
   const invalid = await page.locator("[aria-invalid='true']").count();
-  result("form: invalid fields marked", invalid >= 4, `${invalid}`);
+  result("form: all three invalid fields marked", invalid === 3, `${invalid}`);
   const describedBy = await page.getByLabel("Ad soyad").getAttribute("aria-describedby");
   result("form: error linked to its field", Boolean(describedBy?.includes("error")));
 
   await page.getByLabel("Ad soyad").fill("Deneme Kişisi");
-  await page.getByLabel("İş e-postası").fill("deneme@ornek.com.tr");
-  await page.getByLabel("Şirket / organizasyon").fill("Test Organizasyonu");
-  await page.getByLabel("İhtiyacınız").fill("Bu bir QA test talebidir; web formundan gelen kayıtları CRM'e elle aktarıyoruz.");
-  await page.getByLabel("Telefon").fill("+90 (555) 000 00 00");
+  await page.getByLabel("E-posta", { exact: true }).fill("deneme@ornek.com.tr");
+  await page.getByLabel("Projenizi anlatın").fill("Bu bir QA test talebidir; web formundan gelen kayıtları CRM'e elle aktarıyoruz.");
   await page.waitForTimeout(2100);
 
   let posts = 0;
-  page.on("request", (r) => r.url().includes("/api/lead") && posts++);
-  const submit = page.getByRole("button", { name: /Talebi gönder|Tekrar gönder/ });
+  let serviceContext;
+  page.on("request", (r) => {
+    if (r.url().includes("/api/lead") && r.method() === "POST") {
+      posts++;
+      serviceContext = r.postDataJSON().service;
+    }
+  });
+  const submit = page.getByRole("button", { name: /^(Gönder|Tekrar gönder)$/ });
   await submit.click();
   await submit.click({ timeout: 500 }).catch(() => undefined);
 
@@ -300,27 +292,26 @@ await check("form", async (page) => {
     result("form: success only after the server accepts, with request id", /^ORK-\d{8}-[A-Z0-9]{6}$/.test(reference), reference);
     result("form: double click sent a single request", posts === 1, `${posts} requests`);
   }
+  result("form: service context sent with the request", serviceContext === "raporlama");
 });
 
 await check("api", async (page) => {
+  const requestKey = `qa-api-${crypto.randomUUID()}`;
   const post = (body, headers = {}) =>
-    page.request.post(url("/api/lead"), { data: body, headers: { "content-type": "application/json", ...headers } });
+    page.request.post(url("/api/lead"), { data: body, headers: { "content-type": "application/json", "x-forwarded-for": requestKey, ...headers } });
   const valid = {
     name: "Api Test",
     email: "api@ornek.com",
-    company: "Api Org",
+    site: "ornek.com",
     service: "raporlama",
-    tools: "",
     need: "Sunucu doğrulamasını deneyen yeterince uzun bir açıklama.",
-    phone: "",
-    budget: "",
     website: "",
     startedAt: Date.now() - 5000,
     submissionId: "11111111-2222-4333-8444-" + String(Date.now()).slice(-12).padStart(12, "0"),
   };
-  const bad = await post({ ...valid, email: "yanlis", need: "kısa", submissionId: crypto.randomUUID() });
+  const bad = await post({ ...valid, email: "yanlis", site: "adres değil", need: "kısa", submissionId: crypto.randomUUID() });
   const badBody = await bad.json();
-  result("api: server rejects invalid fields with 422", bad.status() === 422 && badBody.errors.email && badBody.errors.need);
+  result("api: server rejects invalid fields with 422", bad.status() === 422 && badBody.errors.email && badBody.errors.site && badBody.errors.need);
   const spam = await post({ ...valid, website: "http://spam.example", submissionId: crypto.randomUUID() });
   result("api: honeypot rejected", spam.status() === 400);
   const fast = await post({ ...valid, startedAt: Date.now(), submissionId: crypto.randomUUID() });
@@ -328,15 +319,17 @@ await check("api", async (page) => {
   const big = await post({ ...valid, need: "x".repeat(20000), submissionId: crypto.randomUUID() });
   result("api: oversized body rejected", big.status() === 413);
   if (expectDelivery !== "none") {
-    const first = await post(valid, { "x-forwarded-for": "10.9.9.9" });
-    const again = await post(valid, { "x-forwarded-for": "10.9.9.9" });
+    const retryHeaders = { "x-forwarded-for": `qa-retry-${crypto.randomUUID()}` };
+    const first = await post(valid, retryHeaders);
+    const again = await post(valid, retryHeaders);
     const a = await first.json();
     const b = await again.json();
-    result("api: retry with the same key returns the same request id", a.requestId === b.requestId && b.duplicate === true);
+    result("api: retry with the same key returns the same request id", first.status() === 201 && again.status() === 200 && typeof a.requestId === "string" && a.requestId === b.requestId && b.duplicate === true);
   }
   const statuses = [];
+  const rateHeaders = { "x-forwarded-for": `qa-rate-${crypto.randomUUID()}` };
   for (let i = 0; i < 7; i++) {
-    const r = await post({ ...valid, email: "x", submissionId: crypto.randomUUID() }, { "x-forwarded-for": "10.7.7.7" });
+    const r = await post({ ...valid, email: "x", submissionId: crypto.randomUUID() }, rateHeaders);
     statuses.push(r.status());
   }
   result("api: rate limit answers 429", statuses.includes(429), statuses.join(","));

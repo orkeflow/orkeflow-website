@@ -1,5 +1,5 @@
 // The browser half of the graph view: vis-network with graphify graph.html's options, plus its
-// hyperedge shading. Loaded on demand by graph-explorer.tsx, like office/scene.ts.
+// hyperedge shading. Loaded on demand by graph-explorer.tsx.
 import { DataSet, Network } from "vis-network/standalone";
 import { convexHull, expandHull, toVisEdges, toVisNodes, type GraphView, type Point, type VisEdge, type VisNode } from "@/lib/graphify/view";
 

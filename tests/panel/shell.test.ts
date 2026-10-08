@@ -14,7 +14,7 @@ vi.mock("@/lib/auth/dal", () => ({
 }));
 vi.mock("@/lib/auth/actions", () => ({ signOut: vi.fn(async () => undefined) }));
 vi.mock("next/navigation", () => ({
-  usePathname: () => "/panel/agents",
+  usePathname: () => "/panel/talepler",
   redirect: vi.fn((to: string) => { throw new Error(`REDIRECT ${to}`); }),
   notFound: vi.fn(() => { throw new Error("NOT_FOUND"); }),
 }));
@@ -54,25 +54,25 @@ describe("panel layout", () => {
     expect(requireRole).not.toHaveBeenCalled();
   });
 
-  it("never sends the Agents or Ekip link, or their paths, to a client", async () => {
+  it("never sends the Talepler or Ekip link, or their paths, to a client", async () => {
     const { html } = await shell("client", { orgId: "o1" });
     expect(html).toContain('href="/panel/musteri"');
     expect(html).toContain("Projelerim");
-    expect(html).not.toContain("/panel/agents");
+    expect(html).not.toContain("/panel/talepler");
     expect(html).not.toContain("/panel/ekip");
-    expect(html).not.toContain("Agents");
+    expect(html).not.toContain("Talepler");
   });
 
-  it("gives team Agents but not Ekip", async () => {
+  it("gives team Talepler but not Ekip", async () => {
     const { html } = await shell("team");
-    expect(html).toContain('href="/panel/agents"');
+    expect(html).toContain('href="/panel/talepler"');
     expect(html).not.toContain("/panel/ekip");
     expect(html).not.toContain("/panel/musteri");
   });
 
-  it("gives the owner Agents and Ekip", async () => {
+  it("gives the owner Talepler and Ekip", async () => {
     const { html } = await shell("owner");
-    expect(html).toContain('href="/panel/agents"');
+    expect(html).toContain('href="/panel/talepler"');
     expect(html).toContain('href="/panel/ekip"');
   });
 
@@ -133,13 +133,13 @@ describe("PanelNav", () => {
     const html = renderToStaticMarkup(
       createElement(PanelNav, {
         items: [
-          { href: "/panel/agents", label: "Agents" },
+          { href: "/panel/talepler", label: "Talepler" },
           { href: "/panel/ekip", label: "Ekip" },
         ],
       }),
     );
     expect(html.match(/aria-current="page"/g)).toHaveLength(1);
-    expect(html).toMatch(/aria-current="page"[^>]*>Agents</);
+    expect(html).toMatch(/aria-current="page"[^>]*>Talepler</);
   });
 });
 
@@ -147,8 +147,8 @@ describe("/panel", () => {
   beforeEach(() => vi.clearAllMocks());
 
   it.each([
-    ["owner", "/panel/agents"],
-    ["team", "/panel/agents"],
+    ["owner", "/panel/talepler"],
+    ["team", "/panel/talepler"],
     ["client", "/panel/musteri"],
   ])("sends %s to %s", async (role, home) => {
     state.user = { ...state.user, role };

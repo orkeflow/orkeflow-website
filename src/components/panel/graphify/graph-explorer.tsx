@@ -33,7 +33,7 @@ export function GraphExplorer({ view }: { view: GraphView }) {
     hiddenRef.current = hidden;
   });
 
-  // vis-network lives only in the browser and is loaded on demand, like the office floor's Pixi scene.
+  // vis-network lives only in the browser and is loaded on demand.
   // Keyed on builtAt, not object identity: a revalidated page (say, after "Yeniden öğret") passes an
   // equal graph, and rebuilding it would rerun the layout and lose the user's zoom.
   useEffect(() => {

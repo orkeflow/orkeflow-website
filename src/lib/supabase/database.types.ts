@@ -14,238 +14,6 @@ export type Database = {
   }
   public: {
     Tables: {
-      activity_log: {
-        Row: {
-          action: string
-          actor_id: string | null
-          agent_id: string | null
-          created_at: string
-          id: number
-          payload: Json
-        }
-        Insert: {
-          action: string
-          actor_id?: string | null
-          agent_id?: string | null
-          created_at?: string
-          id?: never
-          payload?: Json
-        }
-        Update: {
-          action?: string
-          actor_id?: string | null
-          agent_id?: string | null
-          created_at?: string
-          id?: never
-          payload?: Json
-        }
-        Relationships: [
-          {
-            foreignKeyName: "activity_log_actor_id_fkey"
-            columns: ["actor_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "activity_log_agent_id_fkey"
-            columns: ["agent_id"]
-            isOneToOne: false
-            referencedRelation: "agents"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      agent_skills: {
-        Row: {
-          agent_id: string
-          created_at: string
-          description: string
-          id: string
-          learn_via: string
-          learned_at: string | null
-          name: string
-          skill_key: string
-          source_url: string | null
-          status: Database["public"]["Enums"]["skill_status"]
-        }
-        Insert: {
-          agent_id: string
-          created_at?: string
-          description?: string
-          id?: string
-          learn_via?: string
-          learned_at?: string | null
-          name: string
-          skill_key: string
-          source_url?: string | null
-          status?: Database["public"]["Enums"]["skill_status"]
-        }
-        Update: {
-          agent_id?: string
-          created_at?: string
-          description?: string
-          id?: string
-          learn_via?: string
-          learned_at?: string | null
-          name?: string
-          skill_key?: string
-          source_url?: string | null
-          status?: Database["public"]["Enums"]["skill_status"]
-        }
-        Relationships: [
-          {
-            foreignKeyName: "agent_skills_agent_id_fkey"
-            columns: ["agent_id"]
-            isOneToOne: false
-            referencedRelation: "agents"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      agent_tasks: {
-        Row: {
-          agent_id: string
-          created_at: string
-          created_by: string | null
-          detail: string
-          due_at: string | null
-          id: string
-          project_id: string | null
-          status: Database["public"]["Enums"]["task_status"]
-          title: string
-        }
-        Insert: {
-          agent_id: string
-          created_at?: string
-          created_by?: string | null
-          detail?: string
-          due_at?: string | null
-          id?: string
-          project_id?: string | null
-          status?: Database["public"]["Enums"]["task_status"]
-          title: string
-        }
-        Update: {
-          agent_id?: string
-          created_at?: string
-          created_by?: string | null
-          detail?: string
-          due_at?: string | null
-          id?: string
-          project_id?: string | null
-          status?: Database["public"]["Enums"]["task_status"]
-          title?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "agent_tasks_agent_id_fkey"
-            columns: ["agent_id"]
-            isOneToOne: false
-            referencedRelation: "agents"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "agent_tasks_created_by_fkey"
-            columns: ["created_by"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "agent_tasks_project_id_fkey"
-            columns: ["project_id"]
-            isOneToOne: false
-            referencedRelation: "projects"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      agents: {
-        Row: {
-          created_at: string
-          desk_slot: number
-          id: string
-          mascot_key: string
-          name: string
-          status: Database["public"]["Enums"]["agent_status"]
-          title: string
-        }
-        Insert: {
-          created_at?: string
-          desk_slot: number
-          id?: string
-          mascot_key: string
-          name: string
-          status?: Database["public"]["Enums"]["agent_status"]
-          title?: string
-        }
-        Update: {
-          created_at?: string
-          desk_slot?: number
-          id?: string
-          mascot_key?: string
-          name?: string
-          status?: Database["public"]["Enums"]["agent_status"]
-          title?: string
-        }
-        Relationships: []
-      }
-      approvals: {
-        Row: {
-          created_at: string
-          decided_at: string | null
-          decided_by: string | null
-          decision: Database["public"]["Enums"]["approval_decision"]
-          id: string
-          note: string
-          requested_by: string | null
-          task_id: string
-        }
-        Insert: {
-          created_at?: string
-          decided_at?: string | null
-          decided_by?: string | null
-          decision?: Database["public"]["Enums"]["approval_decision"]
-          id?: string
-          note?: string
-          requested_by?: string | null
-          task_id: string
-        }
-        Update: {
-          created_at?: string
-          decided_at?: string | null
-          decided_by?: string | null
-          decision?: Database["public"]["Enums"]["approval_decision"]
-          id?: string
-          note?: string
-          requested_by?: string | null
-          task_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "approvals_decided_by_fkey"
-            columns: ["decided_by"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "approvals_requested_by_fkey"
-            columns: ["requested_by"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "approvals_task_id_fkey"
-            columns: ["task_id"]
-            isOneToOne: false
-            referencedRelation: "agent_tasks"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       client_approval_requests: {
         Row: {
           body: string
@@ -402,48 +170,6 @@ export type Database = {
           submission_id?: string
         }
         Relationships: []
-      }
-      memories: {
-        Row: {
-          agent_id: string
-          content: string
-          id: string
-          key: string
-          updated_at: string
-          updated_by: string | null
-        }
-        Insert: {
-          agent_id: string
-          content?: string
-          id?: string
-          key: string
-          updated_at?: string
-          updated_by?: string | null
-        }
-        Update: {
-          agent_id?: string
-          content?: string
-          id?: string
-          key?: string
-          updated_at?: string
-          updated_by?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "memories_agent_id_fkey"
-            columns: ["agent_id"]
-            isOneToOne: false
-            referencedRelation: "agents"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "memories_updated_by_fkey"
-            columns: ["updated_by"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
       }
       organizations: {
         Row: {
@@ -609,58 +335,6 @@ export type Database = {
           },
         ]
       }
-      reports: {
-        Row: {
-          agent_id: string
-          body_md: string
-          created_at: string
-          created_by: string | null
-          id: string
-          task_id: string | null
-          title: string
-        }
-        Insert: {
-          agent_id: string
-          body_md?: string
-          created_at?: string
-          created_by?: string | null
-          id?: string
-          task_id?: string | null
-          title: string
-        }
-        Update: {
-          agent_id?: string
-          body_md?: string
-          created_at?: string
-          created_by?: string | null
-          id?: string
-          task_id?: string | null
-          title?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "reports_agent_id_fkey"
-            columns: ["agent_id"]
-            isOneToOne: false
-            referencedRelation: "agents"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "reports_created_by_fkey"
-            columns: ["created_by"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "reports_task_id_fkey"
-            columns: ["task_id"]
-            isOneToOne: false
-            referencedRelation: "agent_tasks"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
     }
     Views: {
       [_ in never]: never
@@ -687,25 +361,11 @@ export type Database = {
       is_internal: { Args: never; Returns: boolean }
     }
     Enums: {
-      agent_status:
-        | "idle"
-        | "working"
-        | "waiting_approval"
-        | "blocked"
-        | "offline"
-      approval_decision: "pending" | "approved" | "rejected"
       client_approval_status: "pending" | "approved" | "changes_requested"
       pipeline_agent: "intake" | "scout" | "analyst" | "builder"
       pipeline_status: "queued" | "running" | "succeeded" | "failed"
       project_status: "active" | "paused" | "completed"
-      skill_status: "learning" | "learned"
       step_status: "running" | "succeeded" | "failed" | "skipped"
-      task_status:
-        | "todo"
-        | "in_progress"
-        | "waiting_approval"
-        | "done"
-        | "cancelled"
       user_role: "owner" | "team" | "client"
     }
     CompositeTypes: {
@@ -834,27 +494,11 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      agent_status: [
-        "idle",
-        "working",
-        "waiting_approval",
-        "blocked",
-        "offline",
-      ],
-      approval_decision: ["pending", "approved", "rejected"],
       client_approval_status: ["pending", "approved", "changes_requested"],
       pipeline_agent: ["intake", "scout", "analyst", "builder"],
       pipeline_status: ["queued", "running", "succeeded", "failed"],
       project_status: ["active", "paused", "completed"],
-      skill_status: ["learning", "learned"],
       step_status: ["running", "succeeded", "failed", "skipped"],
-      task_status: [
-        "todo",
-        "in_progress",
-        "waiting_approval",
-        "done",
-        "cancelled",
-      ],
       user_role: ["owner", "team", "client"],
     },
   },

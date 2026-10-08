@@ -187,16 +187,16 @@ Olay sözleşmesi `src/lib/analytics.ts` içindedir: `cta_project_click`, `servi
 
 | Rota | Kim açar |
 |---|---|
-| `/giris` | Herkes (şifre sıfırlama isteği de buradan). Giriş yapmış kullanıcı kendi panel ana sayfasına yönlendirilir: `owner` ve `team` için `/panel/agents`, `client` için `/panel/musteri` |
+| `/giris` | Herkes (şifre sıfırlama isteği de buradan). Giriş yapmış kullanıcı kendi panel ana sayfasına yönlendirilir: `owner` ve `team` için `/panel/talepler`, `client` için `/panel/musteri` |
 | `/panel` | Giriş yapmış herkes; role göre yönlendirir |
-| `/panel/agents` | `owner` ve `team`; yanlış rolle girmiş kullanıcı 404 alır |
-| `/api/panel/agents` | `owner` ve `team`; giriş yapmamış olan ve yanlış rolde olan 404 (JSON) alır |
+| `/panel/talepler` | `owner` ve `team`; siteden gelen talepler ve pipeline çalışmaları. Yanlış rol 404 alır |
+| `/panel/graphify` | `owner` ve `team`; bu sitenin graphify grafiği. Yanlış rol 404 alır |
 | `/panel/musteri` | `client`; yalnızca kendi organizasyonunun projeleri. Yanlış rol 404 alır |
 | `/panel/ekip` | Yalnızca `owner`: davet ve rol değişikliği. Yalnızca `team` ve `client` rolleri verilir; `owner` rolü panelden atanamaz ve başka bir `owner`'ın rolü değiştirilemez. Yanlış rol 404 alır |
 | `/panel/sifre` | Giriş yapmış herkes |
 | `/auth/confirm` | Davet ve şifre sıfırlama bağlantılarının açıldığı adres. Sayfa açılınca hiçbir şey doğrulanmaz: "Devam et" düğmesine basılınca bağlantı doğrulanır ve oturum açılır |
 
-Giriş yapmamış kullanıcı `/panel*` sayfalarında `/giris?next=` adresine yönlendirilir (yalnızca API 404 döner). 404'ü yalnızca giriş yapmış ama yetkisiz rolde olan kullanıcı alır; böylece sayfanın varlığı da gizlenir. Panel sayfaları `noindex`'tir; `robots.txt` `/panel`, `/giris`, `/auth/` ve `/api/` yollarını dışarıda bırakır, sitemap'te yer almaz.
+Giriş yapmamış kullanıcı `/panel*` sayfalarında `/giris?next=` adresine yönlendirilir. 404'ü yalnızca giriş yapmış ama yetkisiz rolde olan kullanıcı alır; böylece sayfanın varlığı da gizlenir. Panel sayfaları `noindex`'tir; `robots.txt` `/panel`, `/giris`, `/auth/` ve `/api/` yollarını dışarıda bırakır, sitemap'te yer almaz.
 
 ### Kurulum (bir kez)
 
@@ -230,10 +230,10 @@ npm run db:seed     # demo hesaplar: owner@ / team@ / client@ / client2@orkeflow
 npm test            # birim testleri
 npm run test:rls    # RLS testleri (bağlı projeye karşı)
 npm run qa:flows    # tarayıcı akışları; SEED_PASSWORD varsa rol erişimi de test edilir
-npm run agent:learn # graphify-out/graph.json içeriğini Graf ajanına öğretir
+npm run graph:upload # graphify-out/graph.json grafiğini /panel/graphify için yükler
 ```
 
-**Ajan yetenekleri.** Owner ve team `/panel/agents` sayfasından yeni ajan ekler (ilk boş masaya oturur) ve bir ajana yetenek verir. Yeteneğin kaynağı bir GitHub reposu ya da GitHub'daki bir `.md` dosyasıdır; sunucu yalnızca GitHub'dan README'yi (ya da o dosyayı) okur, başlığını ve bölümlerini ajanın hafızasına yazar ve yeteneği "Öğrendi" yapar. "Öğret" düğmesi kaynağı yeniden okur. `learn_via = 'graphify'` olan yetenekler (Graf'ın graphify'ı) panelden öğretilmez, hafızaları yalnızca aşağıdaki yerel çalıştırmayla değişir. Bir ajanın yetenekleri `agent_skills` tablosunda, yetenekten öğrendikleri `memories` içinde `<skill_key>:<konu>` anahtarlarıyla durur ve `/panel/agents` altında "Yetenekler" bölümünde görünür. Graf ajanına graphify ([Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify), Apache-2.0) verilmiştir. Öğretmek için graphify kurulur (`uv tool install graphifyy`, `pipx install graphifyy` ya da `pip install --user graphifyy`; son durumda `graphify` PATH'te olmayabilir, Windows'ta `%APPDATA%\Python\Python3xx\Scripts` altındadır), repo kökünde `graphify extract . --code-only` çalıştırılır (yalnızca yerel AST, API anahtarı gerekmez, içerik dışarı gitmez), ardından `npm run agent:learn` en çok bağlantılı kavramları Graf'ın hafızasına yazar ve yeteneği "Öğrendi" yapar. `graphify-out/` git'e girmez.
+**Graphify.** `/panel/graphify`, bu sitenin kodundan [graphify](https://github.com/Graphify-Labs/graphify) (Apache-2.0) ile çıkarılan grafiği gösterir. Grafiği yenilemek için graphify kurulur (`uv tool install graphifyy`, `pipx install graphifyy` ya da `pip install --user graphifyy`; son durumda `graphify` PATH'te olmayabilir, Windows'ta `%APPDATA%\Python\Python3xx\Scripts` altındadır), repo kökünde `graphify extract . --code-only` çalıştırılır (yalnızca yerel AST, API anahtarı gerekmez, içerik dışarı gitmez), ardından `npm run graph:upload` grafiği özel `graphify` bucket'ına yükler. `graphify-out/` git'e girmez.
 
 `db:seed` demo verisini ve demo şifrelerini yeniden kurar; QA veya el ile deneme bir şifreyi değiştirdiyse bunu çalıştırmak hesapları ilk haline döndürür. `qa:flows` `.env.local` dosyasını kendisi okur; şifreyi yazdırmaz.
 

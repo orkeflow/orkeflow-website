@@ -34,13 +34,13 @@ describe("isRole", () => {
 
 describe("panelNavFor", () => {
   const hrefs = (role: SessionUser["role"]) => panelNavFor(role).map((i) => i.href);
-  it("never gives clients the Agents link", () => {
+  it("never gives clients the internal links", () => {
     expect(hrefs("client")).toEqual(["/panel/musteri", "/panel/sifre"]);
   });
-  it("gives team Agents, Talepler and Graphify but not team management", () => {
-    expect(hrefs("team")).toEqual(["/panel/agents", "/panel/talepler", "/panel/graphify", "/panel/sifre"]);
+  it("gives team Talepler and Graphify but not team management", () => {
+    expect(hrefs("team")).toEqual(["/panel/talepler", "/panel/graphify", "/panel/sifre"]);
   });
-  it("gives owner Agents and team management", () => {
-    expect(hrefs("owner")).toEqual(["/panel/agents", "/panel/talepler", "/panel/graphify", "/panel/ekip", "/panel/sifre"]);
+  it("gives owner team management", () => {
+    expect(hrefs("owner")).toEqual(["/panel/talepler", "/panel/graphify", "/panel/ekip", "/panel/sifre"]);
   });
 });
