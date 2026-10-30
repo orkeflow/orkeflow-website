@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orkeflow — Yapay Zekâ ile İş Otomasyonu</title>
+  <meta name="description"
+    content="Orkeflow, yapay zekâ ajanları ve akıllı otomasyon ile iş süreçlerinizi dönüştürür. Sistem kurulumu, entegrasyon ve süreç danışmanlığı.">
+  <link rel="icon" type="image/png" href="../public/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="../public/favicon.svg">
+  <link rel="apple-touch-icon" href="../public/apple-touch-icon.png">
+
+  <!-- Google Fonts - Brutalist Signal adapted -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-primary': '#E8E4DD',
+            'brand-accent': '#E6531D',
+            'brand-bg': '#F5F3EE',
+            'brand-text': '#111111',
+            'brand-surface': '#FFFFFF',
+            'brand-dark': '#1A1A1A',
+            'brand-graphite': '#3D3D3D',
+          },
+          fontFamily: {
+            'heading': ['Space Grotesk', 'sans-serif'],
+            'drama': ['DM Serif Display', 'serif'],
+            'mono': ['Space Mono', 'monospace'],
+            'body': ['Space Grotesk', 'sans-serif'],
+          },
+          borderRadius: {
+            'card': '2rem',
+            'pill': '3rem',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #F5F3EE;
+      color: #111111;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Logo size locks to prevent CLS and layout distortion before/after CSS loads */
+    .logo-img-nav {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .logo-img-hero {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+    }
+
+    .logo-img-about {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .logo-img-footer {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    /* Noise overlay */
+    .noise-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.035;
+    }
+
+    .noise-overlay svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Navbar styling with high contrast in both hero and scrolled states */
+    #navbar {
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .navbar-hero {
+      background: rgba(17, 17, 17, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+      color: #FFFFFF;
+    }
+
+    .navbar-hero a,
+    .navbar-hero span,
+    .navbar-hero button {
+      color: #FFFFFF;
+    }
+
+    .navbar-hero .nav-item {
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .navbar-hero .nav-item:hover {
+      color: #FFFFFF;
+    }
+
+    .navbar-scrolled {
+      background: rgba(245, 243, 238, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(17, 17, 17, 0.1);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+      color: #111111;
+    }
+
+    .navbar-scrolled a,
+    .navbar-scrolled span,
+    .navbar-scrolled button {
+      color: #111111;
+    }
+
+    .navbar-scrolled .nav-item {
+      color: rgba(17, 17, 17, 0.7);
+    }
+
+    .navbar-scrolled .nav-item:hover {
+      color: #E6531D;
+    }
+
+    /* WhatsApp pulse */
+    #whatsapp-float {
+      animation: wp-pulse 2.2s infinite;
+    }
+
+    @keyframes wp-pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35);
+      }
+
+      50% {
+        box-shadow: 0 4px 28px rgba(37, 211, 102, 0.65);
+      }
+    }
+
+    /* Feature card */
+    .feature-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(17, 17, 17, 0.08);
+      border-radius: 2rem;
+      padding: 2rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Scenario card */
+    .scenario-card {
+      background: #FFFFFF !important;
+      border: 1px solid rgba(17, 17, 17, 0.08);
+      border-radius: 1.75rem;
+      padding: 2rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Magnetic button */
+    .magnetic-btn {
+      transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.25s ease;
+    }
+
+    .magnetic-btn:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 24px rgba(230, 83, 29, 0.3);
+    }
+
+    /* Drama heading */
+    .drama-heading {
+      font-size: clamp(2.75rem, 7.5vw, 6.5rem);
+      line-height: 0.95;
+    }
+
+    /* Scroll-reveal word */
+    .philosophy-word {
+      display: inline-block;
+      overflow: hidden;
+    }
+
+    /* Smooth links */
+    a {
+      transition: all 0.25s ease;
+    }
+
+    /* Timeline dot glow */
+    .timeline-dot {
+      box-shadow: 0 0 0 4px rgba(230, 83, 29, 0.2);
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      transform: translateY(-100%);
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .mobile-menu.open {
+      transform: translateY(0);
+    }
+
+    /* Typewriter box stability */
+    .typewriter-box {
+      min-height: 3.25rem;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Form success */
+    .form-success {
+      display: none;
+    }
+
+    .form-success.show {
+      display: flex;
+    }
+  </style>
+</head>
+
+<body class="bg-brand-bg text-brand-text">
+
+  <!-- Noise Overlay -->
+  <div class="noise-overlay">
+    <svg width="100%" height="100%">
+      <filter id="noise">
+        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#noise)" opacity="0.5" />
+    </svg>
+  </div>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav id="navbar" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-4xl navbar-hero">
+    <div class="flex items-center justify-between px-4 md:px-6 py-3 rounded-pill">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3">
+        <img src="Emblema Triádico Laranja e Grafite.png" alt="Orkeflow Logo" class="logo-img-nav" width="36"
+          height="36">
+        <span class="font-heading font-bold text-lg tracking-tight">Orkeflow</span>
+      </a>
+
+      <!-- Nav links (desktop) -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#hizmetler" class="font-body text-sm nav-item hover:-translate-y-px">Hizmetler</a>
+        <a href="#nasil-calisir" class="font-body text-sm nav-item hover:-translate-y-px">Nasıl Çalışır</a>
+        <a href="#hakkimizda" class="font-body text-sm nav-item hover:-translate-y-px">Hakkımızda</a>
+      </div>
+
+      <!-- CTA + Mobile toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#iletisim"
+          class="relative overflow-hidden bg-brand-accent text-white px-5 py-2.5 rounded-pill font-heading font-semibold text-sm magnetic-btn">
+          <span class="relative z-10">Ücretsiz Danışmanlık Al</span>
+        </a>
+        <button id="menu-toggle" aria-label="Menüyü Aç"
+          class="md:hidden w-10 h-10 flex items-center justify-center nav-item">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu"
+    class="mobile-menu fixed inset-0 z-40 bg-brand-dark text-white flex flex-col items-center justify-center gap-8 px-6">
+    <button id="menu-close" aria-label="Menüyü Kapat"
+      class="absolute top-6 right-6 w-10 h-10 flex items-center justify-center text-white/70 hover:text-white">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    <a href="#hizmetler" class="font-heading text-2xl font-bold text-white mobile-link">Hizmetler</a>
+    <a href="#nasil-calisir" class="font-heading text-2xl font-bold text-white mobile-link">Nasıl Çalışır</a>
+    <a href="#hakkimizda" class="font-heading text-2xl font-bold text-white mobile-link">Hakkımızda</a>
+    <a href="#iletisim"
+      class="bg-brand-accent text-white px-8 py-4 rounded-pill font-heading font-semibold text-lg mt-4 mobile-link">Ücretsiz
+      Danışmanlık Al</a>
+  </div>
+
+  <!-- ========== HERO ========== -->
+  <section id="hero" class="relative min-h-screen flex flex-col justify-end pt-32 md:pt-40 overflow-hidden">
+    <!-- Background: Pure CSS High-Tech Dark Surface -->
+    <div class="absolute inset-0 bg-[#0E0E12] overflow-hidden">
+      <!-- Ambient Accent Glow -->
+      <div
+        class="absolute -top-[10%] -right-[5%] w-[550px] h-[550px] rounded-full bg-brand-accent/20 blur-[130px] pointer-events-none">
+      </div>
+      <div
+        class="absolute bottom-[5%] -left-[10%] w-[450px] h-[450px] rounded-full bg-brand-accent/10 blur-[120px] pointer-events-none">
+      </div>
+      <!-- Subtle Precision Grid -->
+      <div class="absolute inset-0 opacity-[0.04]"
+        style="background-image: linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px); background-size: 3.5rem 3.5rem;">
+      </div>
+      <!-- Smooth Bottom Gradient to blend into page -->
+      <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-black/30"></div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-6 md:px-16 pb-16 md:pb-24 w-full">
+      <!-- Logo badge -->
+      <div class="hero-line-1 flex items-center gap-3 mb-6">
+        <img src="Emblema Triádico Laranja e Grafite.png" alt="Orkeflow amblem" class="logo-img-hero drop-shadow-xl"
+          width="56" height="56">
+        <span class="font-mono text-xs uppercase tracking-[0.25em] text-white/60">Yapay Zekâ Otomasyon Ajansı</span>
+      </div>
+
+      <!-- Hero text -->
+      <h1 class="hero-line-1 font-heading font-bold text-xl md:text-3xl text-white/90 mb-2">Sistemi kur,</h1>
+      <p class="hero-line-2 font-drama italic drama-heading text-white">
+        <span class="text-brand-accent">Otomasyonu</span> başlat.
+      </p>
+
+      <p class="hero-subtitle font-body text-base md:text-lg text-white/60 max-w-xl mt-6 leading-relaxed">
+        YZ ajanları, iş akışı otomasyonları ve akıllı entegrasyonlarla<br class="hidden md:block"> tekrar eden işleri
+        makinelere bırakın — siz büyümeye odaklanın.
+      </p>
+
+      <div class="hero-cta flex flex-col sm:flex-row gap-4 mt-10">
+        <a href="#iletisim"
+          class="inline-flex items-center justify-center gap-3 bg-brand-accent text-white px-8 py-4 rounded-pill font-heading font-semibold text-base magnetic-btn">
+          Ücretsiz Danışmanlık Al
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </a>
+        <a href="#nasil-calisir"
+          class="inline-flex items-center justify-center gap-3 border border-white/20 text-white/80 px-8 py-4 rounded-pill font-heading font-medium text-base hover:border-white/50 hover:text-white transition-all">
+          Nasıl Çalışır?
+        </a>
+      </div>
+
+      <!-- Hero stats -->
+      <div class="hero-stats flex flex-wrap gap-6 md:gap-12 mt-14 pt-8 border-t border-white/10">
+        <div>
+          <span class="font-mono text-2xl md:text-3xl font-bold text-brand-accent" data-count="50">0</span><span
+            class="text-brand-accent text-2xl md:text-3xl font-bold">+</span>
+          <span class="block text-xs font-mono uppercase tracking-widest text-white/50 mt-1">Otomasyon Projesi</span>
+        </div>
+        <div>
+          <span class="font-mono text-2xl md:text-3xl font-bold text-white">%340</span>
+          <span class="block text-xs font-mono uppercase tracking-widest text-white/50 mt-1">Verimlilik Artışı</span>
+        </div>
+        <div>
+          <span class="font-mono text-2xl md:text-3xl font-bold text-white" data-count="1200">0</span><span
+            class="text-white text-2xl md:text-3xl font-bold">+</span>
+          <span class="block text-xs font-mono uppercase tracking-widest text-white/50 mt-1">Saat Tasarruf / Ay</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SOCIAL PROOF BAR ========== -->
+  <section class="py-10 border-y border-brand-text/8">
+    <div class="max-w-6xl mx-auto px-6">
+      <p class="text-center text-xs font-mono uppercase tracking-[0.2em] text-brand-text/40 mb-6">Kullandığımız
+        Teknolojiler</p>
+      <div class="flex items-center justify-center flex-wrap gap-8 md:gap-14 opacity-50">
+        <span class="font-heading font-bold text-lg">OpenAI</span>
+        <span class="font-heading font-bold text-lg">n8n</span>
+        <span class="font-heading font-bold text-lg">Make</span>
+        <span class="font-heading font-bold text-lg">Supabase</span>
+        <span class="font-heading font-bold text-lg">Zapier</span>
+        <span class="font-heading font-bold text-lg">Python</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HİZMETLER / FEATURES ========== -->
+  <section id="hizmetler" class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+      <span class="font-mono text-xs uppercase tracking-[0.25em] text-brand-accent mb-4 block">Hizmetlerimiz</span>
+      <h2 class="font-heading font-bold text-3xl md:text-5xl mb-4 tracking-tight">İşinizi <span
+          class="text-brand-accent">otomasyonla</span> dönüştürün</h2>
+      <p class="font-body text-brand-text/60 max-w-xl mb-16">Her işletmenin tekrar eden süreçleri vardır. Biz bunları
+        bulur, tasarlar ve yapay zekâyla çalışan sistemlere dönüştürürüz.</p>
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <!-- Card 1: YZ Ajanları — Diagnostic Shuffler -->
+        <div class="feature-card min-h-[340px] justify-between">
+          <div class="relative w-full h-36 mb-4">
+            <div
+              class="shuffler-item absolute inset-0 bg-brand-bg border border-brand-text/10 rounded-xl p-4 shadow-sm z-30 translate-y-0 scale-100 opacity-100 transition-all duration-500">
+              <div class="flex items-center gap-2 mb-2">
+                <div class="w-2 h-2 rounded-full bg-brand-accent"></div>
+                <span class="font-mono text-xs uppercase tracking-widest text-brand-text/60">Müşteri Asistanı</span>
+              </div>
+              <p class="font-heading font-medium text-sm">7/24 sorulara cevap veren, sipariş takibi yapan akıllı chatbot
+              </p>
+            </div>
+            <div
+              class="shuffler-item absolute inset-0 bg-brand-bg border border-brand-text/10 rounded-xl p-4 shadow-sm z-20 translate-y-3 scale-[0.95] opacity-60 transition-all duration-500">
+              <div class="flex items-center gap-2 mb-2">
+                <div class="w-2 h-2 rounded-full bg-brand-text/20"></div>
+                <span class="font-mono text-xs uppercase tracking-widest text-brand-text/60">Veri Analisti</span>
+              </div>
+              <p class="font-heading font-medium text-sm">Raporları otomatik çıkaran, trendleri yakalayan YZ ajanı</p>
+            </div>
+            <div
+              class="shuffler-item absolute inset-0 bg-brand-bg border border-brand-text/10 rounded-xl p-4 shadow-sm z-10 translate-y-6 scale-[0.9] opacity-30 transition-all duration-500">
+              <div class="flex items-center gap-2 mb-2">
+                <div class="w-2 h-2 rounded-full bg-brand-text/20"></div>
+                <span class="font-mono text-xs uppercase tracking-widest text-brand-text/60">Satış Robotu</span>
+              </div>
+              <p class="font-heading font-medium text-sm">Lead'leri skorlayan, takibi otomatik yapan satış asistanı</p>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-heading font-bold text-xl mb-2">Yapay Zekâ Ajanları</h3>
+            <p class="font-body text-sm text-brand-text/70">İşinize özel eğitilmiş, 7/24 çalışan akıllı dijital
+              asistanlar.</p>
+          </div>
+        </div>
+
+        <!-- Card 2: Otomasyon — Telemetry Typewriter -->
+        <div class="feature-card min-h-[340px] justify-between">
+          <div
+            class="bg-brand-dark text-white rounded-xl p-4 mb-4 border border-brand-text/10 shadow-inner relative overflow-hidden flex-1">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-[0.65rem] uppercase tracking-widest text-white/40">Terminal Telemetri</span>
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-accent animate-pulse"></span>
+                <span class="font-mono text-[0.65rem] uppercase tracking-widest text-white/70">Canlı</span>
+              </div>
+            </div>
+
+            <div class="font-mono text-sm leading-relaxed typewriter-box">
+              <span><span class="text-brand-accent">> </span><span id="typewriter-text"></span><span
+                  class="animate-pulse bg-brand-accent w-1.5 h-4 inline-block align-middle ml-1"></span></span>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-heading font-bold text-xl mb-2">İş Akışı Otomasyonu</h3>
+            <p class="font-body text-sm text-brand-text/70">Tekrar eden süreçleri uçtan uca otomatikleştiriyoruz.</p>
+          </div>
+        </div>
+
+        <!-- Card 3: Sistem Kurulumu — Status Grid -->
+        <div class="feature-card min-h-[320px] flex flex-col">
+          <div class="grid grid-cols-7 gap-1 mb-auto pt-4">
+            <div class="text-center font-mono text-[0.6rem] uppercase tracking-widest text-brand-text/40 mb-2">Pzt</div>
+            <div class="text-center font-mono text-[0.6rem] uppercase tracking-widest text-brand-text/40 mb-2">Sal</div>
+            <div class="text-center font-mono text-[0.6rem] uppercase tracking-widest text-brand-text/40 mb-2">Çar</div>
+            <div class="text-center font-mono text-[0.6rem] uppercase tracking-widest text-brand-text/40 mb-2">Per</div>
+            <div class="text-center font-mono text-[0.6rem] uppercase tracking-widest text-brand-text/40 mb-2">Cum</div>
+            <div class="text-center font-mono text-[0.6rem] uppercase tracking-widest text-brand-text/40 mb-2">Cmt</div>
+            <div class="text-center font-mono text-[0.6rem] uppercase tracking-widest text-brand-text/40 mb-2">Paz</div>
+
+            <!-- Row 1 -->
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell highlight"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell highlight"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell highlight"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell highlight"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell"></div>
+            <!-- Row 2 -->
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell highlight"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell highlight"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell highlight"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell highlight"></div>
+            <!-- Row 3 -->
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell highlight"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell highlight"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell highlight"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell highlight"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell"></div>
+            <!-- Row 4 -->
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell highlight"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell highlight"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell highlight"></div>
+          </div>
+
+          <h3 class="font-heading font-bold text-xl mt-6 mb-2">Sistem Kurulumu & Entegrasyon</h3>
+          <p class="font-body text-sm text-brand-text/70">CRM, ERP, e-ticaret — tüm araçlarınızı birbirine bağlıyoruz.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MANIFESTO / FELSEFEMİZ ========== -->
+  <section class="philosophy-section py-32 px-6 bg-brand-dark text-white relative overflow-hidden">
+    <!-- Background: Pure CSS Ambient Glow -->
+    <div class="absolute inset-0 bg-brand-dark overflow-hidden pointer-events-none">
+      <div
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-brand-accent/10 blur-[140px]">
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto">
+      <span
+        class="font-mono text-xs uppercase tracking-[0.25em] text-brand-accent mb-8 block philosophy-word">Felsefemiz</span>
+
+      <p class="font-body text-lg md:text-xl text-white/40 mb-8 philosophy-word">
+        Çoğu ajans size "dijital dönüşüm" satar.<br>
+        Sonuç: karmaşık sistemler, yüksek bağımlılık, belirsiz sonuçlar.
+      </p>
+
+      <h2 class="font-drama italic text-4xl md:text-6xl lg:text-7xl leading-tight">
+        <span class="philosophy-word text-white/90">Biz </span>
+        <span class="philosophy-word text-brand-accent">çalışan sistem</span>
+        <span class="philosophy-word text-white/90"> kurarız.</span>
+      </h2>
+
+      <p class="font-body text-lg text-white/40 mt-10 max-w-2xl philosophy-word">
+        Ölçülebilir sonuçlar. Net teslimatlar. Sisteminiz sizin — biz gitsek bile çalışmaya devam eder.
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== NASIL ÇALIŞIR ========== -->
+  <section id="nasil-calisir" class="py-24 px-6">
+    <div class="max-w-4xl mx-auto">
+      <span class="font-mono text-xs uppercase tracking-[0.25em] text-brand-accent mb-4 block">Süreç</span>
+      <h2 class="font-heading font-bold text-3xl md:text-5xl mb-4 tracking-tight">Nasıl <span
+          class="font-drama italic text-brand-accent">çalışır?</span></h2>
+      <p class="font-body text-brand-text/60 max-w-xl mb-16">Dört aşamalı, şeffaf bir süreçle iş akışınızı baştan aşağı
+        otomatikleştiriyoruz.</p>
+
+      <!-- Timeline -->
+      <div class="relative border-l-2 border-brand-accent/20 ml-4 md:ml-8 pl-8 md:pl-12 space-y-16">
+
+        <!-- Step 1 -->
+        <div class="relative process-step">
+          <div class="absolute -left-[2.85rem] md:-left-[3.35rem] w-5 h-5 rounded-full bg-brand-accent timeline-dot">
+          </div>
+          <span class="font-mono text-sm text-brand-accent font-bold">01</span>
+          <h3 class="font-heading font-bold text-xl md:text-2xl mt-2 mb-3">Keşif & Analiz</h3>
+          <p class="font-body text-brand-text/60 leading-relaxed">İş süreçlerinizi birlikte haritalandırıyoruz. Hangi
+            adımlar tekrar ediyor, nerede zaman kayboluyor, nereyi otomatikleştirsek en çok değer yaratır — bunları
+            çıkarıyoruz.</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="font-mono text-xs bg-brand-accent/10 text-brand-accent px-3 py-1 rounded-pill">Süreç
+              haritası</span>
+            <span class="font-mono text-xs bg-brand-accent/10 text-brand-accent px-3 py-1 rounded-pill">Darboğaz
+              tespiti</span>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="relative process-step">
+          <div class="absolute -left-[2.85rem] md:-left-[3.35rem] w-5 h-5 rounded-full bg-brand-accent timeline-dot">
+          </div>
+          <span class="font-mono text-sm text-brand-accent font-bold">02</span>
+          <h3 class="font-heading font-bold text-xl md:text-2xl mt-2 mb-3">Tasarım & Prototip</h3>
+          <p class="font-body text-brand-text/60 leading-relaxed">Otomasyonun akış şemasını çıkarıyoruz. Hangi araç
+            hangi işi yapacak, YZ ajanı nerede devreye girecek, insan onayı nerede gerekli — her şeyi önceden
+            planlıyoruz.</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="font-mono text-xs bg-brand-accent/10 text-brand-accent px-3 py-1 rounded-pill">Akış
+              şeması</span>
+            <span class="font-mono text-xs bg-brand-accent/10 text-brand-accent px-3 py-1 rounded-pill">Araç
+              seçimi</span>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="relative process-step">
+          <div class="absolute -left-[2.85rem] md:-left-[3.35rem] w-5 h-5 rounded-full bg-brand-accent timeline-dot">
+          </div>
+          <span class="font-mono text-sm text-brand-accent font-bold">03</span>
+          <h3 class="font-heading font-bold text-xl md:text-2xl mt-2 mb-3">Geliştirme & Kurulum</h3>
+          <p class="font-body text-brand-text/60 leading-relaxed">Otomasyonları kuruyor, YZ ajanlarını eğitiyor ve tüm
+            sistemi entegre ediyoruz. Her adımda test ediyor, sizinle birlikte doğruluyoruz.</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="font-mono text-xs bg-brand-accent/10 text-brand-accent px-3 py-1 rounded-pill">YZ
+              eğitimi</span>
+            <span
+              class="font-mono text-xs bg-brand-accent/10 text-brand-accent px-3 py-1 rounded-pill">Entegrasyon</span>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="relative process-step">
+          <div class="absolute -left-[2.85rem] md:-left-[3.35rem] w-5 h-5 rounded-full bg-brand-accent timeline-dot">
+          </div>
+          <span class="font-mono text-sm text-brand-accent font-bold">04</span>
+          <h3 class="font-heading font-bold text-xl md:text-2xl mt-2 mb-3">Teslim & Destek</h3>
+          <p class="font-body text-brand-text/60 leading-relaxed">Sistemi teslim ediyoruz — belgeler, eğitim ve izleme
+            paneli dahil. İlk ay boyunca ince ayar ve destek veriyoruz. Sistem tamamen sizin.</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span
+              class="font-mono text-xs bg-brand-accent/10 text-brand-accent px-3 py-1 rounded-pill">Dokümantasyon</span>
+            <span class="font-mono text-xs bg-brand-accent/10 text-brand-accent px-3 py-1 rounded-pill">1 ay
+              destek</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SENARYOLAR ========== -->
+  <section id="senaryolar" class="py-24 px-6 bg-brand-primary/40">
+    <div class="max-w-6xl mx-auto">
+      <span class="font-mono text-xs uppercase tracking-[0.25em] text-brand-accent mb-4 block">Örnek Senaryolar</span>
+      <h2 class="font-heading font-bold text-3xl md:text-5xl mb-4 tracking-tight">Ne tür işler <span
+          class="font-drama italic text-brand-accent">otomatikleşir?</span></h2>
+      <p class="font-body text-brand-text/60 max-w-xl mb-16">Sektör fark etmez — tekrar eden her süreç
+        otomatikleşebilir.</p>
+
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <div class="feature-card scenario-card">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-brand-accent/10 flex items-center justify-center">
+              <i data-lucide="message-square" class="w-5 h-5 text-brand-accent"></i>
+            </div>
+            <span class="font-mono text-xs uppercase tracking-widest text-brand-accent">Müşteri Desteği</span>
+          </div>
+          <h3 class="font-heading font-bold text-lg mb-2">7/24 Akıllı Destek Botu</h3>
+          <p class="font-body text-sm text-brand-text/60">WhatsApp ve web sitesinde müşteri sorularını cevaplayın,
+            sipariş durumunu bildirin, sık sorulan soruları otomatik yanıtlayın. İnsan müdahalesi gereken konularda
+            ekibinize yönlendirsin.</p>
+        </div>
+
+        <div class="feature-card scenario-card">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-brand-accent/10 flex items-center justify-center">
+              <i data-lucide="trending-up" class="w-5 h-5 text-brand-accent"></i>
+            </div>
+            <span class="font-mono text-xs uppercase tracking-widest text-brand-accent">Satış & CRM</span>
+          </div>
+          <h3 class="font-heading font-bold text-lg mb-2">Otomatik Lead Takibi</h3>
+          <p class="font-body text-sm text-brand-text/60">Web sitenizden veya sosyal medyadan gelen her potansiyel
+            müşteriyi CRM'e kaydedin, skorlayın ve otomatik takip e-postalarıyla dönüşümü artırın.</p>
+        </div>
+
+        <div class="feature-card scenario-card">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-brand-accent/10 flex items-center justify-center">
+              <i data-lucide="file-text" class="w-5 h-5 text-brand-accent"></i>
+            </div>
+            <span class="font-mono text-xs uppercase tracking-widest text-brand-accent">Raporlama</span>
+          </div>
+          <h3 class="font-heading font-bold text-lg mb-2">Otomatik Rapor Üretimi</h3>
+          <p class="font-body text-sm text-brand-text/60">Haftalık satış raporu, stok durumu, müşteri memnuniyeti — her
+            rapor otomatik çıksın, e-posta veya Slack ile ekibinize ulaşsın.</p>
+        </div>
+
+        <div class="feature-card scenario-card">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-brand-accent/10 flex items-center justify-center">
+              <i data-lucide="shopping-cart" class="w-5 h-5 text-brand-accent"></i>
+            </div>
+            <span class="font-mono text-xs uppercase tracking-widest text-brand-accent">E-Ticaret</span>
+          </div>
+          <h3 class="font-heading font-bold text-lg mb-2">Sipariş & Stok Otomasyonu</h3>
+          <p class="font-body text-sm text-brand-text/60">Sipariş geldikçe fatura kesin, kargo kodunu müşteriye
+            bildirin, stok düştüğünde tedarikçiye otomatik sipariş açın.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HAKKIMIZDA ========== -->
+  <section id="hakkimizda" class="py-24 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.25em] text-brand-accent mb-4 block">Hakkımızda</span>
+          <h2 class="font-heading font-bold text-3xl md:text-4xl mb-6 tracking-tight">Teknoloji ajansı değil,<br><span
+              class="font-drama italic text-brand-accent">otomasyon ortağı.</span></h2>
+          <p class="font-body text-brand-text/60 leading-relaxed mb-6">
+            Orkeflow olarak inanıyoruz ki her işletme, doğru sistemlerle çok daha az eforla çok daha fazlasını
+            başarabilir. Amacımız karmaşık teknoloji satmak değil — <strong class="text-brand-text">işinizi gerçekten
+              kolaylaştıran sistemler kurmak.</strong>
+          </p>
+          <p class="font-body text-brand-text/60 leading-relaxed mb-8">
+            Yapay zekâ ajanları, iş akışı otomasyonları ve akıllı entegrasyonlarla süreçlerinizi dijitalleştiriyor,
+            tekrar eden işleri ortadan kaldırıyor ve ekibinizin en değerli işlere odaklanmasını sağlıyoruz.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle" class="w-5 h-5 text-brand-accent"></i>
+              <span class="font-body text-sm">Şeffaf süreç</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle" class="w-5 h-5 text-brand-accent"></i>
+              <span class="font-body text-sm">Ölçülebilir sonuçlar</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle" class="w-5 h-5 text-brand-accent"></i>
+              <span class="font-body text-sm">Sahip olduğunuz sistem</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="bg-brand-dark rounded-card p-8 text-white border border-white/10 shadow-2xl">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="p-2 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
+                <img src="Emblema Triádico Laranja e Grafite.png" alt="Orkeflow" class="logo-img-about" width="48"
+                  height="48">
+              </div>
+              <div>
+                <p class="font-heading font-bold text-lg">Orkeflow</p>
+                <p class="font-mono text-xs text-white/50">YZ & Otomasyon Ajansı</p>
+              </div>
+            </div>
+            <div class="space-y-4">
+              <div class="flex items-center justify-between py-3 border-b border-white/10">
+                <span class="font-mono text-xs text-white/50">Kuruluş</span>
+                <span class="font-heading font-semibold text-sm">2024</span>
+              </div>
+              <div class="flex items-center justify-between py-3 border-b border-white/10">
+                <span class="font-mono text-xs text-white/50">Odak</span>
+                <span class="font-heading font-semibold text-sm">YZ Otomasyon</span>
+              </div>
+              <div class="flex items-center justify-between py-3 border-b border-white/10">
+                <span class="font-mono text-xs text-white/50">Tamamlanan Proje</span>
+                <span class="font-heading font-semibold text-sm text-brand-accent">50+</span>
+              </div>
+              <div class="flex items-center justify-between py-3">
+                <span class="font-mono text-xs text-white/50">Durum</span>
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                  <span class="font-heading font-semibold text-sm text-green-400">Aktif</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Decorative accent -->
+          <div class="absolute -bottom-4 -right-4 w-full h-full rounded-card border-2 border-brand-accent/20 -z-10">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA + İLETİŞİM FORMU ========== -->
+  <section id="iletisim" class="py-32 px-6 bg-brand-dark text-white relative overflow-hidden">
+    <!-- Background: Pure CSS Ambient Glow -->
+    <div class="absolute inset-0 bg-brand-dark overflow-hidden pointer-events-none">
+      <div class="absolute -bottom-[20%] right-0 w-[500px] h-[500px] rounded-full bg-brand-accent/15 blur-[130px]">
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="font-mono text-xs uppercase tracking-[0.25em] text-brand-accent mb-4 block">İletişim</span>
+        <h2 class="font-drama italic text-4xl md:text-6xl mb-6">Bir adım atın,<br><span
+            class="text-brand-accent">gerisini biz halledelim.</span></h2>
+        <p class="font-body text-white/60 max-w-xl mx-auto">
+          Projenizi anlatın, size özel çözüm önerimizi 48 saat içinde iletelim. İlk danışmanlık ücretsizdir.
+        </p>
+      </div>
+
+      <!-- Lead Form -->
+      <div id="lead-form-container"
+        class="max-w-md mx-auto bg-white/5 border border-white/10 rounded-card p-8 backdrop-blur-md shadow-2xl">
+        <form id="lead-form" onsubmit="handleFormSubmit(event)">
+          <div class="space-y-4">
+            <div>
+              <input type="text" id="form-name" placeholder="Adınız Soyadınız" required
+                class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 font-body text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-accent transition-colors" />
+            </div>
+            <div>
+              <input type="tel" id="form-phone" placeholder="Telefon Numaranız" required
+                class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 font-body text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-accent transition-colors" />
+            </div>
+            <div>
+              <input type="email" id="form-email" placeholder="E-posta Adresiniz"
+                class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 font-body text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-accent transition-colors" />
+            </div>
+            <div>
+              <textarea id="form-message" placeholder="Projenizi kısaca anlatın (isteğe bağlı)" rows="3"
+                class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 font-body text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-accent transition-colors resize-none"></textarea>
+            </div>
+            <button type="submit"
+              class="w-full bg-brand-accent text-white py-4 rounded-xl font-heading font-semibold text-sm magnetic-btn hover:scale-[1.02] transition-transform duration-300">
+              Ücretsiz Danışmanlık Al →
+            </button>
+          </div>
+          <p class="text-xs font-mono text-white/30 mt-4 text-center">Bilgileriniz güvende. Spam yapmıyoruz.</p>
+        </form>
+
+        <!-- Success state -->
+        <div id="form-success" class="form-success flex-col items-center justify-center text-center py-6">
+          <div class="w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="check" class="w-8 h-8 text-green-400"></i>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-white mb-2">Talebiniz Alındı!</h3>
+          <p class="font-body text-sm text-white/60 mb-6">En geç 48 saat içinde sizinle iletişime geçeceğiz.</p>
+          <a id="wa-direct-link" href="https://wa.me/90XXXXXXXXXX" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 bg-[#25D366] text-white px-6 py-3 rounded-xl font-heading font-semibold text-sm hover:scale-105 transition-transform shadow-lg shadow-[#25D366]/30">
+            <span>WhatsApp ile Hemen Yazın</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="bg-brand-text text-white/70 rounded-t-[3rem] md:rounded-t-[4rem] pt-16 pb-8 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+      <!-- Brand -->
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <img src="Emblema Triádico Laranja e Grafite.png" alt="Orkeflow Logo" class="logo-img-footer" width="40"
+            height="40">
+          <span class="font-heading font-bold text-xl text-white">Orkeflow</span>
+        </div>
+        <p class="font-body text-sm opacity-60">Yapay zekâ ve otomasyonla iş süreçlerinizi dönüştürüyoruz.</p>
+      </div>
+
+      <!-- Navigation -->
+      <div>
+        <h4 class="font-mono text-xs uppercase tracking-widest opacity-40 mb-4">Sayfalar</h4>
+        <ul class="space-y-3">
+          <li><a href="#hizmetler"
+              class="font-body text-sm opacity-60 hover:opacity-100 hover:text-brand-accent transition-all">Hizmetler</a>
+          </li>
+          <li><a href="#nasil-calisir"
+              class="font-body text-sm opacity-60 hover:opacity-100 hover:text-brand-accent transition-all">Nasıl
+              Çalışır</a></li>
+          <li><a href="#hakkimizda"
+              class="font-body text-sm opacity-60 hover:opacity-100 hover:text-brand-accent transition-all">Hakkımızda</a>
+          </li>
+          <li><a href="#iletisim"
+              class="font-body text-sm opacity-60 hover:opacity-100 hover:text-brand-accent transition-all">İletişim</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h4 class="font-mono text-xs uppercase tracking-widest opacity-40 mb-4">Hizmetler</h4>
+        <ul class="space-y-3">
+          <li><a href="#hizmetler"
+              class="font-body text-sm opacity-60 hover:opacity-100 hover:text-brand-accent transition-all">YZ
+              Ajanları</a></li>
+          <li><a href="#hizmetler"
+              class="font-body text-sm opacity-60 hover:opacity-100 hover:text-brand-accent transition-all">İş Akışı
+              Otomasyonu</a></li>
+          <li><a href="#hizmetler"
+              class="font-body text-sm opacity-60 hover:opacity-100 hover:text-brand-accent transition-all">Sistem
+              Entegrasyonu</a></li>
+          <li><a href="#hizmetler"
+              class="font-body text-sm opacity-60 hover:opacity-100 hover:text-brand-accent transition-all">Raporlama &
+              Analiz</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="font-mono text-xs uppercase tracking-widest opacity-40 mb-4">İletişim</h4>
+        <ul class="space-y-3">
+          <li>
+            <a href="mailto:info@orkeflow.com"
+              class="font-body text-sm opacity-60 hover:opacity-100 hover:text-brand-accent transition-all flex items-center gap-2">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              info@orkeflow.com
+            </a>
+          </li>
+          <li>
+            <a href="https://wa.me/90XXXXXXXXXX" target="_blank" rel="noopener noreferrer"
+              class="font-body text-sm opacity-60 hover:opacity-100 hover:text-brand-accent transition-all flex items-center gap-2">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+              WhatsApp Danışma Hattı
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="flex flex-col md:flex-row items-center justify-between border-t border-white/10 pt-6 gap-4">
+      <p class="text-xs font-mono opacity-40">© 2024 Orkeflow. Tüm hakları saklıdır.</p>
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+        <span class="text-xs font-mono opacity-40">Sistem Aktif</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== FLOATING WHATSAPP ========== -->
+  <a href="https://wa.me/90XXXXXXXXXX?text=Merhaba%2C%20Orkeflow%20web%20sitesinden%20yaz%C4%B1yorum.%20Bilgi%20almak%20istiyorum."
+    target="_blank" rel="noopener noreferrer" id="whatsapp-float"
+    class="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-[#25D366] text-white pl-4 pr-5 py-3 rounded-pill shadow-lg font-heading font-semibold text-sm hover:scale-105 transition-transform duration-300">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+      <path
+        d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.317 0-4.46-.758-6.194-2.04l-.432-.328-2.637.884.884-2.637-.328-.432A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
+    </svg>
+    <span class="hidden sm:inline">Bize Yazın</span>
+  </a>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // GSAP + ScrollTrigger
+    gsap.registerPlugin(ScrollTrigger);
+
+    const ctx = gsap.context(() => {
+
+      // ---- Hero entrance ----
+      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      heroTl
+        .from('.hero-line-1', { y: 40, opacity: 0, duration: 0.8 })
+        .from('.hero-line-2', { y: 60, opacity: 0, duration: 1 }, '-=0.4')
+        .from('.hero-subtitle', { y: 30, opacity: 0, duration: 0.6 }, '-=0.5')
+        .from('.hero-cta', { y: 20, opacity: 0, duration: 0.5 }, '-=0.3')
+        .from('.hero-stats > *', { y: 20, opacity: 0, stagger: 0.1, duration: 0.4 }, '-=0.2');
+
+      // ---- Animated counters ----
+      document.querySelectorAll('[data-count]').forEach(el => {
+        const target = parseInt(el.dataset.count);
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 90%',
+          onEnter: () => {
+            gsap.to(el, {
+              textContent: target,
+              duration: 1.5,
+              ease: 'power2.out',
+              snap: { textContent: 1 },
+              onUpdate: function () {
+                el.textContent = Math.round(parseFloat(el.textContent));
+              }
+            });
+          },
+          once: true
+        });
+      });
+
+      // ---- Feature cards entrance (only inside #hizmetler) ----
+      gsap.from('#hizmetler .feature-card', {
+        y: 40,
+        opacity: 0,
+        stagger: 0.15,
+        duration: 0.8,
+        ease: 'power3.out',
+        clearProps: 'opacity,transform',
+        scrollTrigger: {
+          trigger: '#hizmetler',
+          start: 'top 80%',
+        }
+      });
+
+      // ---- Philosophy text reveal ----
+      const philosophyWords = document.querySelectorAll('.philosophy-word');
+      gsap.from(philosophyWords, {
+        y: 40,
+        opacity: 0,
+        stagger: 0.08,
+        duration: 0.6,
+        ease: 'power3.out',
+        clearProps: 'opacity,transform',
+        scrollTrigger: {
+          trigger: '.philosophy-section',
+          start: 'top 70%',
+        }
+      });
+
+      // ---- Process steps ----
+      gsap.from('.process-step', {
+        y: 40,
+        opacity: 0,
+        stagger: 0.15,
+        duration: 0.7,
+        ease: 'power3.out',
+        clearProps: 'opacity,transform',
+        scrollTrigger: {
+          trigger: '#nasil-calisir',
+          start: 'top 75%',
+        }
+      });
+
+      // ---- Scenario cards entrance (scoped to #senaryolar) ----
+      gsap.from('#senaryolar .scenario-card', {
+        y: 40,
+        opacity: 0,
+        stagger: 0.12,
+        duration: 0.7,
+        ease: 'power3.out',
+        clearProps: 'opacity,transform',
+        scrollTrigger: {
+          trigger: '#senaryolar',
+          start: 'top 80%',
+        }
+      });
+
+      // ---- WhatsApp button entrance ----
+      gsap.from('#whatsapp-float', {
+        y: 100,
+        opacity: 0,
+        duration: 0.6,
+        ease: 'back.out(1.7)',
+        delay: 2,
+      });
+
+    });
+
+    // ---- Navbar morph on scroll ----
+    const navbar = document.getElementById('navbar');
+    const heroSection = document.getElementById('hero');
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          navbar.classList.remove('navbar-scrolled');
+          navbar.classList.add('navbar-hero');
+        } else {
+          navbar.classList.remove('navbar-hero');
+          navbar.classList.add('navbar-scrolled');
+        }
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(heroSection);
+
+    // ---- Diagnostic Shuffler ----
+    const items = gsap.utils.toArray('.shuffler-item');
+    if (items.length > 0) {
+      setInterval(() => {
+        const first = items[0];
+        const parent = first.parentNode;
+        parent.appendChild(first);
+
+        const newItems = Array.from(parent.querySelectorAll('.shuffler-item'));
+        newItems.forEach((el, index) => {
+          if (index === 0) {
+            el.className = 'shuffler-item absolute inset-0 bg-brand-bg border border-brand-text/10 rounded-xl p-4 shadow-sm z-30 translate-y-0 scale-100 opacity-100 transition-all duration-500';
+          } else if (index === 1) {
+            el.className = 'shuffler-item absolute inset-0 bg-brand-bg border border-brand-text/10 rounded-xl p-4 shadow-sm z-20 translate-y-3 scale-[0.95] opacity-60 transition-all duration-500';
+          } else {
+            el.className = 'shuffler-item absolute inset-0 bg-brand-bg border border-brand-text/10 rounded-xl p-4 shadow-sm z-10 translate-y-6 scale-[0.9] opacity-30 transition-all duration-500';
+          }
+        });
+      }, 3000);
+    }
+
+    // ---- Telemetry Typewriter ----
+    const phrases = [
+      "CRM kaydı oluşturuldu → lead skorlandı...",
+      "Fatura kesildi → kargo bildirimi gönderildi...",
+      "Destek talebi alındı → YZ yanıtı oluşturuldu...",
+      "Haftalık rapor üretiliyor → e-posta gönderildi...",
+      "Stok uyarısı → tedarikçiye sipariş açıldı...",
+    ];
+    const twEl = document.getElementById('typewriter-text');
+    if (twEl) {
+      let sleepTime = 60;
+      let curPhraseIndex = 0;
+      const writeLoop = async () => {
+        while (true) {
+          let curWord = phrases[curPhraseIndex];
+          for (let i = 0; i < curWord.length; i++) {
+            twEl.innerText = curWord.substring(0, i + 1);
+            await new Promise((r) => setTimeout(r, sleepTime));
+          }
+          await new Promise((r) => setTimeout(r, 2000));
+          for (let i = curWord.length; i > 0; i--) {
+            twEl.innerText = curWord.substring(0, i - 1);
+            await new Promise((r) => setTimeout(r, 30));
+          }
+          await new Promise((r) => setTimeout(r, 500));
+          curPhraseIndex = (curPhraseIndex + 1) % phrases.length;
+        }
+      };
+      writeLoop();
+    }
+
+    // ---- Status Grid Animation ----
+    const cells = document.querySelectorAll('.grid-cell.highlight');
+    if (cells.length > 0) {
+      gsap.to(cells, {
+        backgroundColor: '#E6531D',
+        opacity: 0.7,
+        duration: 1,
+        stagger: {
+          each: 0.15,
+          yoyo: true,
+          repeat: -1
+        },
+        ease: 'power1.inOut'
+      });
+    }
+
+    // ---- Mobile menu ----
+    const menuToggle = document.getElementById('menu-toggle');
+    const menuClose = document.getElementById('menu-close');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    if (menuToggle && mobileMenu) {
+      menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+      menuClose.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('open');
+          document.body.style.overflow = '';
+        });
+      });
+    }
+
+    // ---- Form submission (WhatsApp redirect + Direct Link) ----
+    function handleFormSubmit(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('form-name').value;
+      const phone = document.getElementById('form-phone').value;
+      const email = document.getElementById('form-email').value;
+      const message = document.getElementById('form-message').value;
+
+      // Show success state
+      document.getElementById('lead-form').style.display = 'none';
+      document.getElementById('form-success').classList.add('show');
+
+      // Construct WhatsApp message
+      const whatsappMsg = encodeURIComponent(
+        `Yeni Danışmanlık Talebi\n` +
+        `Ad: ${name}\n` +
+        `Telefon: ${phone}\n` +
+        (email ? `E-posta: ${email}\n` : '') +
+        (message ? `Mesaj: ${message}` : '')
+      );
+
+      const fullWaUrl = `https://wa.me/90XXXXXXXXXX?text=${whatsappMsg}`;
+
+      // Set fallback direct button href
+      const waDirectLink = document.getElementById('wa-direct-link');
+      if (waDirectLink) {
+        waDirectLink.href = fullWaUrl;
+      }
+
+      // Try direct immediate popup trigger (unblocked in user click event context)
+      try {
+        window.open(fullWaUrl, '_blank');
+      } catch (err) {
+        console.log('Tarayıcı popup penceresini engelledi, direkt butondan devam edilebilir.');
+      }
+    }
+
+  </script>
+</body>
+
+</html>
