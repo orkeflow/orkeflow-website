@@ -1,26 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow, Barlow_Semi_Condensed } from "next/font/google";
+import "@fontsource/barlow/400.css";
+import "@fontsource/barlow/500.css";
+import "@fontsource/barlow/600.css";
+import "@fontsource/barlow/700.css";
 import "./globals.css";
 import { isIndexable, siteConfig } from "@/lib/site-config";
-
-// Barlow is a DIN-derived grotesk close to the brand's Bahnschrift, licensed
-// under OFL and covering Turkish (latin-ext). Self-hosted by next/font.
-const barlow = Barlow({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500"],
-  variable: "--font-barlow",
-  display: "swap",
-});
-
-// Labels and status cells only; not preloaded so it never competes with the
-// body face for first paint.
-const barlowCond = Barlow_Semi_Condensed({
-  subsets: ["latin", "latin-ext"],
-  weight: ["500"],
-  variable: "--font-barlow-cond",
-  display: "swap",
-  preload: false,
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
@@ -53,8 +37,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="tr" className={`${barlow.variable} ${barlowCond.variable}`}>
-      <body className="flex min-h-dvh flex-col bg-night text-ink">{children}</body>
+    <html lang="tr">
+      <body className="flex min-h-dvh flex-col bg-night text-ink font-sans">{children}</body>
     </html>
   );
 }

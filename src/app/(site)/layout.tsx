@@ -1,16 +1,15 @@
-import { SiteHeader, SkipLink } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
+import { LandingNavbar } from "@/components/landing/landing-navbar";
+import { LandingFooter } from "@/components/landing/landing-footer";
 import { ConsentBanner } from "@/components/consent-banner";
 
 export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
     <>
-      <SkipLink />
-      <SiteHeader />
-      <main id="icerik" tabIndex={-1} className="flex-1 outline-none">
+      <LandingNavbar />
+      <main id="icerik" tabIndex={-1} className="flex-1 outline-hidden">
         {children}
       </main>
-      <SiteFooter />
+      <LandingFooter />
       <ConsentBanner />
     </>
   );

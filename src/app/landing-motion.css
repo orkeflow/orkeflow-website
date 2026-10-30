@@ -1,0 +1,398 @@
+/* ------------------------------------------------------------------
+   Landing page motion. Imported from globals.css.
+   Deliberately unlayered: these rules must win over Tailwind utilities
+   (opacity-*, transition-*) on the same elements.
+   Only transform / opacity / stroke-dashoffset are animated.
+   Hidden "before" states live under (scripting: enabled) and
+   (prefers-reduced-motion: no-preference), so the page still reads with
+   JavaScript off and reduced-motion visitors see the settled page.
+   ------------------------------------------------------------------ */
+
+/* ---------- Hero entrance (pure CSS, runs on load) ---------- */
+.hero-in {
+  animation: hero-in 1s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.hero-word {
+  display: inline-block;
+  animation: hero-word 1.1s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.hero-emblem {
+  animation: emblem-in 1.3s var(--ease-out-expo) both;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes hero-word {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em) rotate(2deg);
+  }
+}
+
+@keyframes emblem-in {
+  from {
+    opacity: 0;
+    transform: rotate(-120deg) scale(0.5);
+  }
+}
+
+/* ---------- Ambient orbs ---------- */
+.orb-drift {
+  animation: orb-drift 18s ease-in-out infinite alternate;
+}
+
+.orb-drift-slow {
+  animation: orb-drift 26s ease-in-out infinite alternate-reverse;
+}
+
+.orb-breathe {
+  animation: orb-breathe 12s ease-in-out infinite alternate;
+}
+
+@keyframes orb-drift {
+  to {
+    transform: translate(-60px, 40px) scale(1.12);
+  }
+}
+
+@keyframes orb-breathe {
+  from {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* ---------- Hero flow field ---------- */
+.flow-field {
+  opacity: 0.25;
+}
+
+@media (min-width: 768px) {
+  .flow-field {
+    opacity: 0.7;
+  }
+}
+
+.flow-link {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.14);
+  stroke-width: 1;
+  stroke-dasharray: 3 7;
+  animation: link-drift 24s linear infinite;
+}
+
+.flow-pulse {
+  fill: none;
+  stroke: #e6531d;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  /* pathLength is 100: one 8-unit dash, the gap is longer than the path. */
+  stroke-dasharray: 8 192;
+  stroke-dashoffset: 8;
+  animation: pulse-run 4s linear infinite;
+}
+
+.flow-node {
+  fill: #0e0e12;
+  stroke: #e6531d;
+  stroke-width: 1.5;
+}
+
+.flow-halo {
+  fill: #e6531d;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: halo 3.6s ease-out infinite;
+}
+
+@keyframes link-drift {
+  to {
+    stroke-dashoffset: -200;
+  }
+}
+
+@keyframes pulse-run {
+  0% {
+    stroke-dashoffset: 8;
+  }
+  65%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes halo {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.25;
+  }
+  70%,
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+[data-inview="false"] .flow-link,
+[data-inview="false"] .flow-pulse,
+[data-inview="false"] .flow-halo {
+  animation-play-state: paused;
+}
+
+/* ---------- Scroll reveal ---------- */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transition:
+      opacity 0.8s var(--ease-out-expo),
+      transform 0.9s var(--ease-out-expo),
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
+    transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms, 0ms;
+  }
+
+  .reveal-up {
+    transform: translateY(28px);
+  }
+
+  .reveal-left {
+    transform: translateX(-36px);
+  }
+
+  .reveal-right {
+    transform: translateX(36px);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Word-by-word rise inside a revealed block */
+  .reveal .word-rise {
+    opacity: 0;
+    transform: translateY(0.4em);
+    transition:
+      opacity 0.7s var(--ease-out-expo),
+      transform 0.9s var(--ease-out-expo);
+    transition-delay: calc(var(--reveal-delay, 0ms) + var(--w, 0) * 110ms);
+  }
+
+  .reveal.is-visible .word-rise {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* About card: the offset frame slides out from behind the card */
+  .reveal .offset-frame {
+    transform: translate(-12px, -12px);
+    opacity: 0;
+    transition:
+      transform 1s var(--ease-out-expo) 0.35s,
+      opacity 0.6s ease 0.35s;
+  }
+
+  .reveal.is-visible .offset-frame {
+    transform: none;
+    opacity: 1;
+  }
+
+  /* Weekly grid: active cells stay hidden until the wave runs */
+  .status-grid:not(.is-visible) .status-cell.is-active {
+    opacity: 0;
+  }
+
+  /* Timeline steps wait dimmed until the fill reaches them */
+  .timeline-step > :not(.timeline-dot) {
+    opacity: 0.35;
+    transition: opacity 0.6s var(--ease-out-expo);
+  }
+
+  .timeline-step.is-lit > :not(.timeline-dot) {
+    opacity: 1;
+  }
+}
+
+.word-rise {
+  display: inline-block;
+}
+
+/* ---------- Tech logo marquee ---------- */
+.marquee {
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+.marquee-track {
+  animation: marquee 30s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Weekly status grid ---------- */
+.status-grid.is-visible .status-cell.is-active {
+  animation:
+    cell-in 0.55s var(--ease-out-expo) both,
+    cell-pulse 4.5s ease-in-out infinite;
+  animation-delay:
+    calc(var(--i) * 30ms),
+    calc(var(--i) * 30ms + 1.2s);
+}
+
+.status-grid[data-inview="false"] .status-cell.is-active {
+  animation-play-state: paused;
+}
+
+@keyframes cell-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 0.75;
+    transform: none;
+  }
+}
+
+@keyframes cell-pulse {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ---------- Process timeline ---------- */
+.timeline-fill {
+  transition: transform 150ms linear;
+}
+
+.timeline-dot {
+  border: 2px solid #e6531d;
+  background-color: #f5f3ee;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.4s var(--ease-out-expo),
+    transform 0.4s var(--ease-out-expo);
+}
+
+.timeline-step.is-lit .timeline-dot {
+  background-color: #e6531d;
+  box-shadow: 0 0 0 5px rgb(230 83 29 / 0.2);
+  transform: scale(1.1);
+}
+
+/* ---------- Scenario mini flows ---------- */
+.mini-flow-spark {
+  position: absolute;
+  inset: 0;
+  animation: spark-run 3.6s linear infinite both;
+  animation-delay: calc(var(--i) * 1.2s);
+}
+
+.mini-flow-spark::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: #e6531d;
+  box-shadow: 0 0 10px 2px rgb(230 83 29 / 0.45);
+}
+
+.mini-flow-stop {
+  animation: stop-flash 3.6s ease-out infinite;
+  animation-delay: calc(max(var(--i) * 1.2s - 0.3s, 0s));
+}
+
+.mini-flow[data-inview="false"] .mini-flow-spark,
+.mini-flow[data-inview="false"] .mini-flow-stop {
+  animation-play-state: paused;
+}
+
+@keyframes spark-run {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  25% {
+    transform: translateX(100%);
+    opacity: 1;
+  }
+  30%,
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes stop-flash {
+  0% {
+    background-color: #e6531d;
+    border-color: #e6531d;
+    color: #fff;
+  }
+  20%,
+  100% {
+    background-color: #faf8f5;
+    border-color: rgb(17 17 17 / 0.12);
+    color: rgb(17 17 17 / 0.65);
+  }
+}
+
+/* ---------- Reduced motion: everything settles, loops stop ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .flow-link,
+  .flow-pulse,
+  .flow-halo,
+  .orb-drift,
+  .orb-drift-slow,
+  .orb-breathe,
+  .mini-flow-spark,
+  .mini-flow-stop,
+  .status-grid.is-visible .status-cell.is-active {
+    animation: none !important;
+  }
+
+  .flow-pulse,
+  .flow-halo,
+  .mini-flow-spark {
+    opacity: 0;
+  }
+
+  .timeline-fill {
+    transform: none !important;
+  }
+
+  .timeline-step .timeline-dot {
+    background-color: #e6531d;
+  }
+}
