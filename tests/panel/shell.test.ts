@@ -94,7 +94,7 @@ describe("panel layout", () => {
     const { html } = await shell("owner");
     expect(html.match(/<aside/g)).toHaveLength(1);
     // React also emits a <link rel="preload"> for the image, so count <img> tags only.
-    expect(html.match(/<img[^>]*orkeflow-logo-dark\.svg/g)).toHaveLength(1);
+    expect(html.match(/<img[^>]*orkeflow-emblem-128\.png/g)).toHaveLength(1);
     expect(html.match(/<main/g)).toHaveLength(1);
     expect(html).toContain('id="icerik"');
     expect(html).toContain("sayfa içeriği");

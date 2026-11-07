@@ -13,11 +13,11 @@ const font = (file: string) =>
 
 export default async function OpengraphImage() {
   const [logo, latin, latinExt] = await Promise.all([
-    readFile(join(process.cwd(), "public/brand/orkeflow-logo-dark.svg"), "utf8"),
+    readFile(join(process.cwd(), "public/brand/orkeflow-emblem-512.png")),
     font("barlow-latin-500-normal.woff"),
     font("barlow-latin-ext-500-normal.woff"),
   ]);
-  const logoSrc = `data:image/svg+xml;base64,${Buffer.from(logo).toString("base64")}`;
+  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
 
   const ring = (color: string, filled = false) => (
     <div
@@ -26,7 +26,7 @@ export default async function OpengraphImage() {
         height: 18,
         borderRadius: 9,
         border: `3px solid ${color}`,
-        backgroundColor: filled ? color : "#070C18",
+        backgroundColor: filled ? color : "#111111",
       }}
     />
   );
@@ -41,23 +41,26 @@ export default async function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          backgroundColor: "#070C18",
-          color: "#F1F7FF",
+          backgroundColor: "#111111",
+          color: "#F5F3EE",
           fontFamily: "Barlow",
         }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logoSrc} width={300} height={90} alt="" />
+        <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={logoSrc} width={84} height={84} alt="" />
+          <div style={{ fontSize: 56, letterSpacing: -1 }}>Orkeflow</div>
+        </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 36 }}>
           <div style={{ fontSize: 70, lineHeight: 1.04, letterSpacing: -2, maxWidth: 900 }}>
             Tekrarlayan işleri akıllı akışlara dönüştürün.
           </div>
           <div style={{ display: "flex", alignItems: "center", width: 520 }}>
-            {ring("#4FF0DB")}
-            <div style={{ flex: 1, height: 2, backgroundColor: "#4FF0DB" }} />
-            {ring("#4F8CFF", true)}
-            <div style={{ flex: 1, height: 2, backgroundColor: "#A078FF" }} />
-            {ring("#A078FF")}
+            {ring("#FFB000")}
+            <div style={{ flex: 1, height: 2, backgroundColor: "#FFB000" }} />
+            {ring("#FF7A00", true)}
+            <div style={{ flex: 1, height: 2, backgroundColor: "#F04A00" }} />
+            {ring("#F04A00")}
           </div>
         </div>
       </div>

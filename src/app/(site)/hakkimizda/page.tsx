@@ -24,16 +24,15 @@ export default function AboutPage() {
             <div className="flex items-center gap-5">
               <BrandMark size={64} />
               <h2 id="isim-baslik" className="t-h2">
-                Amblemdeki açık halka
+                Amblemdeki üç kol
               </h2>
             </div>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
             <p className="measure text-[#c4d0e0]">
-              Orkeflow ambleminde açık bir “O” halkası ve içinde iki küçük göz var. Halka, bir bilginin akışa
-              girip işlendikten sonra bir sonraki adıma aktarılmasını; gözler ise bu akışın içinde çalışan dijital
-              ajanı temsil eder. Halkanın açık bırakılması bilinçli: her akış, sonradan eklenecek yeni bağlantılara
-              açık kalmalı.
+              Orkeflow amblemi, aynı merkezin etrafında birbirini izleyen üç koldan oluşur. Her kol, bir öncekinin
+              bıraktığı yerden devam eder: bilgi akışa girer, işlenir ve sonuç bir sonraki adıma geçer. Turuncu bu
+              hareketi, grafit ise akışı yönlendiren kontrolü taşır.
             </p>
             <p className="measure mt-5 text-[#c4d0e0]">
               Ajanın akışın içinde, ama tek başına değil durması da bu yüzden. İşlerimizde ajan bir öneri hazırlar;

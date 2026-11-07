@@ -47,7 +47,7 @@ export function organizationJsonLd() {
     "@type": "Organization",
     name: siteConfig.name,
     url: absoluteUrl("/"),
-    logo: absoluteUrl("/brand/orkeflow-logo-transparent.png"),
+    logo: absoluteUrl("/brand/orkeflow-emblem-512.png"),
     description: siteConfig.positioning,
     ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
     ...(siteConfig.contact.phone ? { telephone: siteConfig.contact.phone } : {}),

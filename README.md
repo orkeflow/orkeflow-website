@@ -108,20 +108,18 @@ npm run sync:brand
 
 ## Marka varlıkları
 
-`npm run sync:brand`, `brand/output/` içindeki zorunlu dosyaları adlarını ve içeriklerini değiştirmeden `public/` altına kopyalar. Eksik dosya olursa yerine başka dosya koymaz, uyarı verir.
+Tek marka işareti turuncu-grafit üçlü amblemdir: `public/brand/orkeflow-emblem.png` (şeffaf, yazısız). Eski halka logo (`brand/output/orkeflow-logo-*`, `orkeflow-mark`, `favicon.svg`) emekliye ayrıldı ve sitede kullanılmaz. `npm run sync:brand` amblemden bütün boyutları üretir ve ana sayfa filmini marka kitinden kopyalar.
 
-| Kaynak | Web yolu | Kullanım |
+| Dosya | Web yolu | Kullanım |
 |---|---|---|
-| `brand/output/orkeflow-logo-dark.svg` | `/brand/orkeflow-logo-dark.svg` | Header, footer, mobil menü, paylaşım görseli |
-| `brand/output/orkeflow-logo-light.svg`, `-white.svg`, `-black.svg` | `/brand/…` | Açık zemin ve tek renk kullanımlar için hazır |
-| `brand/output/orkeflow-mark.svg` | `/brand/orkeflow-mark.svg` | Etkileşimli örnekteki ajan düğümü, iş yükü satırları, hakkımızda |
-| `brand/output/orkeflow-logo-transparent.png` | `/brand/orkeflow-logo-transparent.png` | Yapılandırılmış veri logosu |
-| `brand/output/favicon.svg`, `favicon.png` | `/favicon.svg`, `/favicon.png` | Tarayıcı ikonları |
+| `public/brand/orkeflow-emblem.png` | `/brand/orkeflow-emblem.png` | Kaynak amblem; ana sayfa üst menü, alt bilgi ve hero (`next/image`) |
+| `orkeflow-emblem-128.png` (üretilir) | `/brand/orkeflow-emblem-128.png` | `BrandLogo` (amblem + "Orkeflow" yazısı) ve `BrandMark`: header, footer, mobil menü, panel, giriş, hakkımızda |
+| `orkeflow-emblem-512.png` (üretilir) | `/brand/orkeflow-emblem-512.png` | Yapılandırılmış veri logosu, paylaşım görseli |
+| `favicon.ico`, `favicon.png`, `apple-touch-icon.png` (üretilir) | `/favicon.ico`, `/favicon.png`, `/apple-touch-icon.png` | Tarayıcı ve ana ekran ikonları |
 | `brand/output/orkeflow-hero-1080p.mp4` | `/media/orkeflow-hero-1080p.mp4` | Ana sayfa filmi |
 | `brand/output/orkeflow-hero-poster.jpg` | `/media/orkeflow-hero-poster.jpg` | Film posteri ve hata durumu |
 
-Köken: Sitede yayımlanan raster dosyaların (logo PNG, favicon PNG, film posteri) hepsi marka kitinden birebir kopyadır; nasıl üretildikleri `brand/README.md`, `brand/PROMPTLAR.md` ve `brand/scripts/build_brand.py` içinde anlatılır (Python/Pillow ve FFmpeg ile programlı üretim, görsel üretim modeli kullanılmadı). PRD kaynak içeriklerin korunmasını istediği için bu dosyalara ek metadata gömülmedi. Paylaşım görseli (`/opengraph-image`) derleme sırasında `src/app/opengraph-image.tsx` koduyla logo SVG'si ve marka renklerinden üretilir. Sitede başka fotoğraf veya üretilmiş görsel yoktur.
-
+Paylaşım görseli (`/opengraph-image`) derleme sırasında `src/app/opengraph-image.tsx` koduyla amblem PNG'si ve marka renklerinden üretilir.
 Film kuralları: ayrı 16:9 çerçeve, `object-fit: contain`, üzerine yazı veya düğme yok; film sessiz ve döngülü olarak otomatik oynar. Görünür alandan veya sekmeden çıkınca durur. Yüklenemezse poster kalır, “Tekrar dene” ve “Video dosyasını aç” seçenekleri çıkar.
 
 4 Ekim 2026 video kalite güncellemesi: `brand/output/orkeflow-hero-4k-60fps.mp4` kaynak çizimlerden yeniden üretilmiş 4K/60 fps ana dosyadır. Siteye sunulan `public/media/orkeflow-hero-1080p.mp4`, bu kaynaktan türetilmiş 1080p/60 fps sürümdür. İnce çizgiler ve yazılar supersampling ile temizlenir; kareler doğal 60 fps olarak hesaplanır. Logo, sahne içeriği ve 12 saniyelik döngü korunur. Önceki video `brand/output/previous/` altında yedeklidir. Yalnızca film için `brand/.venv/Scripts/python.exe brand/scripts/render_video_hq.py`, ardından `npm run sync:brand` çalıştırın. Film ve poster URL'leri eski önbellek kopyalarını atlamak için birlikte sürümlenir. İki MP4'ün decode/kare kontrolleri `brand/output/video-hq-validation.json` içindedir.

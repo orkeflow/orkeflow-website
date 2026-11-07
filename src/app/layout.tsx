@@ -16,10 +16,10 @@ export const metadata: Metadata = {
   applicationName: siteConfig.name,
   icons: {
     icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/favicon.png", type: "image/png" },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.png", type: "image/png", sizes: "256x256" },
     ],
-    apple: "/favicon.png",
+    apple: "/apple-touch-icon.png",
   },
   robots: isIndexable ? { index: true, follow: true } : { index: false, follow: false },
   openGraph: {

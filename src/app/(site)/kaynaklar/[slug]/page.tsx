@@ -45,7 +45,7 @@ export default async function ArticlePage({ params }: PageProps<"/kaynaklar/[slu
     publisher: {
       "@type": "Organization",
       name: siteConfig.name,
-      logo: { "@type": "ImageObject", url: absoluteUrl("/brand/orkeflow-logo-transparent.png") },
+      logo: { "@type": "ImageObject", url: absoluteUrl("/brand/orkeflow-emblem-512.png") },
     },
     ...(article.author ? { author: { "@type": "Person", name: article.author } } : {}),
     ...(article.publishedAt ? { datePublished: article.publishedAt } : {}),
