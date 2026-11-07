@@ -1,17 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useId, useRef, useState } from "react";
-import {
-  calculateEstimate,
-  ESTIMATE_STORAGE_KEY,
-  formatHours,
-  type EstimateField,
-  type EstimateInput,
-  type StoredEstimate,
-} from "@/lib/estimate";
+import { calculateEstimate, formatHours, type EstimateField, type EstimateInput } from "@/lib/estimate";
 import { track } from "@/lib/analytics";
-import { Alert, Check } from "./icons";
+import { Alert } from "./icons";
 
 const EXAMPLE: EstimateInput = { repeats: "120", current: "15", next: "3" };
 
@@ -25,7 +17,6 @@ export function TimeEstimator() {
   const id = useId();
   const [values, setValues] = useState<EstimateInput>(EXAMPLE);
   const [touched, setTouched] = useState(false);
-  const [saved, setSaved] = useState(false);
   const completedOnce = useRef(false);
   const result = calculateEstimate(values);
 
@@ -33,26 +24,9 @@ export function TimeEstimator() {
     const nextValues = { ...values, [field]: value };
     setValues(nextValues);
     setTouched(true);
-    setSaved(false);
     if (!completedOnce.current && calculateEstimate(nextValues).ok) {
       completedOnce.current = true;
       track("estimator_complete", { source: "home" });
-    }
-  }
-
-  function saveToForm() {
-    if (!result.ok) return;
-    const payload: StoredEstimate = {
-      repeats: result.repeats,
-      current: result.current,
-      next: result.next,
-      hours: Math.round(result.hours * 10) / 10,
-    };
-    try {
-      sessionStorage.setItem(ESTIMATE_STORAGE_KEY, JSON.stringify(payload));
-      setSaved(true);
-    } catch {
-      setSaved(false);
     }
   }
 
@@ -142,20 +116,6 @@ export function TimeEstimator() {
           Bu hesap, girdiğiniz varsayımlara dayalıdır; gerçek sonuç süreç analizinde belirlenir.
         </p>
 
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <button type="button" className="btn btn-ghost btn-sm" onClick={saveToForm} disabled={!result.ok}>
-            Bu tahmini proje formuna ekle
-          </button>
-          {saved ? (
-            <p className="flex items-center gap-2 text-[0.95rem] text-ink" role="status">
-              <Check size={18} className="text-cyan" />
-              Eklendi.{" "}
-              <Link href="/iletisim" className="link-quiet">
-                Proje formuna git
-              </Link>
-            </p>
-          ) : null}
-        </div>
       </div>
     </div>
   );

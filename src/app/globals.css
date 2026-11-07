@@ -1,5 +1,6 @@
 @import "tailwindcss" source("..");
 @import "./components.css";
+@import "./landing-motion.css";
 
 /* ------------------------------------------------------------------
    Orkeflow design tokens (prd.md §5). Every colour on the site comes
@@ -19,8 +20,8 @@
   --color-field: #52647f;
   --color-danger: #ff8f8f;
 
-  --font-sans: var(--font-barlow), "Bahnschrift", "Segoe UI", system-ui, sans-serif;
-  --font-cond: var(--font-barlow-cond), "Bahnschrift SemiCondensed", var(--font-barlow), sans-serif;
+  --font-sans: 'Barlow', "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --font-cond: 'Barlow', "Bahnschrift SemiCondensed", 'Barlow', sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }

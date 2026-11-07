@@ -1,9 +1,11 @@
 import "server-only";
-import { createHmac } from "node:crypto";
 import { appendFile, mkdir, readFile } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { serviceOptions } from "@/content/services";
-import type { LeadEstimate } from "./schema";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { signBody } from "@/lib/pipeline/signing";
+import { pipelineConfigured, startRun } from "@/lib/pipeline/start";
 
 // A validated, normalised project request ready for storage or delivery.
 export type LeadRecord = {
@@ -11,18 +13,14 @@ export type LeadRecord = {
   submissionId: string;
   createdAt: string;
   sourcePage: string | null;
-  service: string;
+  service: string; // empty when the visitor did not come from a service page
   name: string;
   email: string;
-  company: string;
-  tools: string;
+  site: string; // empty when not given
   need: string;
-  phone: string;
-  budget: string;
-  estimate: LeadEstimate | null;
 };
 
-export type DeliveryMode = "file" | "webhook" | "resend" | "none";
+export type DeliveryMode = "file" | "webhook" | "resend" | "pipeline" | "none";
 
 export type DeliveryResult =
   | { ok: true; status: "stored" | "delivered"; reference?: string }
@@ -33,6 +31,8 @@ const isProduction = process.env.NODE_ENV === "production";
 /** Which adapter handles requests. Secrets are read here, on the server only. */
 export function resolveDeliveryMode(): DeliveryMode {
   const explicit = process.env.LEAD_DELIVERY?.trim();
+  if (explicit === "pipeline" && pipelineConfigured() && isSupabaseConfigured() && process.env.SUPABASE_SERVICE_ROLE_KEY)
+    return "pipeline";
   if (explicit === "webhook" && process.env.LEAD_WEBHOOK_URL && process.env.LEAD_WEBHOOK_SECRET) return "webhook";
   if (explicit === "resend" && process.env.RESEND_API_KEY && process.env.LEAD_EMAIL_TO && process.env.LEAD_EMAIL_FROM)
     return "resend";
@@ -48,8 +48,6 @@ export function deliveryStatus() {
   return {
     mode,
     configured: mode !== "none",
-    localFile: mode === "file",
-    development: !isProduction,
   };
 }
 
@@ -71,27 +69,27 @@ function asText(lead: LeadRecord) {
     "",
     `Ad soyad: ${lead.name}`,
     `E-posta: ${lead.email}`,
-    `Şirket: ${lead.company}`,
-    `Telefon: ${lead.phone || "-"}`,
-    `İlgilenilen hizmet: ${serviceLabel(lead.service)}`,
-    `Mevcut araçlar: ${lead.tools || "-"}`,
-    `Bütçe / zamanlama: ${lead.budget || "-"}`,
+    ...(lead.site ? [`Web sitesi: ${lead.site}`] : []),
+    ...(lead.service ? [`Geldiği hizmet sayfası: ${serviceLabel(lead.service)}`] : []),
     "",
-    "İhtiyaç:",
+    "Proje:",
     lead.need,
   ];
-  if (lead.estimate) {
-    lines.push(
-      "",
-      `Ziyaretçinin eklediği tahmin: ayda ${lead.estimate.repeats} tekrar, ${lead.estimate.current} dk → ${lead.estimate.next} dk, yaklaşık ${lead.estimate.hours} saat/ay (varsayıma dayalı).`,
-    );
-  }
   return lines.join("\n");
 }
 
 /** Looks for an already stored submission (file mode) so retries are not duplicated. */
 export async function findStoredSubmission(submissionId: string): Promise<string | null> {
-  if (resolveDeliveryMode() !== "file") return null;
+  const mode = resolveDeliveryMode();
+  if (mode === "pipeline") {
+    const { data } = await createSupabaseAdminClient()
+      .from("leads")
+      .select("request_id")
+      .eq("submission_id", submissionId)
+      .maybeSingle();
+    return data?.request_id ?? null;
+  }
+  if (mode !== "file") return null;
   try {
     const content = await readFile(leadFilePath(), "utf8");
     for (const line of content.split("\n")) {
@@ -114,12 +112,11 @@ async function deliverToFile(lead: LeadRecord): Promise<DeliveryResult> {
 
 async function deliverToWebhook(lead: LeadRecord): Promise<DeliveryResult> {
   const body = JSON.stringify({ type: "orkeflow.lead.created", lead });
-  const signature = createHmac("sha256", process.env.LEAD_WEBHOOK_SECRET!).update(body).digest("hex");
   const response = await fetch(process.env.LEAD_WEBHOOK_URL!, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "X-Orkeflow-Signature": `sha256=${signature}`,
+      "X-Orkeflow-Signature": signBody(body, process.env.LEAD_WEBHOOK_SECRET!),
       "Idempotency-Key": lead.submissionId,
     },
     body,
@@ -142,7 +139,7 @@ async function deliverWithResend(lead: LeadRecord): Promise<DeliveryResult> {
       from: process.env.LEAD_EMAIL_FROM,
       to,
       reply_to: lead.email,
-      subject: `Yeni proje talebi ${lead.requestId}: ${lead.company}`,
+      subject: `Yeni proje talebi ${lead.requestId}: ${lead.name}`,
       text: asText(lead),
     }),
     signal: AbortSignal.timeout(8000),
@@ -152,6 +149,26 @@ async function deliverWithResend(lead: LeadRecord): Promise<DeliveryResult> {
   const data = (await response.json().catch(() => null)) as { id?: string } | null;
   if (!data?.id) return { ok: false, code: "delivery_failed", detail: "resend_missing_id" };
   return { ok: true, status: "delivered", reference: data.id };
+}
+
+// The lead counts as received once it is stored with its queued run. Starting the engine is best
+// effort: a run the engine never heard of waits on /panel/talepler for a restart.
+async function deliverToPipeline(lead: LeadRecord): Promise<DeliveryResult> {
+  const { data: runId, error } = await createSupabaseAdminClient().rpc("create_lead_run", {
+    p_request_id: lead.requestId,
+    p_submission_id: lead.submissionId,
+    p_name: lead.name,
+    p_email: lead.email,
+    p_site: lead.site,
+    p_need: lead.need,
+    p_service: lead.service,
+    p_source_page: lead.sourcePage ?? undefined,
+  });
+  if (error || typeof runId !== "string")
+    return { ok: false, code: "delivery_failed", detail: `pipeline_store_${error?.code ?? "no_run"}` };
+  const started = await startRun(runId);
+  if (!started.ok) console.info(JSON.stringify({ event: "pipeline_start_deferred", runId, detail: started.detail }));
+  return { ok: true, status: "stored", reference: runId };
 }
 
 export async function deliverLead(lead: LeadRecord): Promise<DeliveryResult> {
@@ -164,6 +181,8 @@ export async function deliverLead(lead: LeadRecord): Promise<DeliveryResult> {
         return await deliverToWebhook(lead);
       case "resend":
         return await deliverWithResend(lead);
+      case "pipeline":
+        return await deliverToPipeline(lead);
       default:
         return { ok: false, code: "not_configured", detail: "no_delivery_adapter" };
     }

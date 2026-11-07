@@ -1,49 +1,31 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { serviceOptions } from "@/content/services";
 import {
   FIELD_ORDER,
   LIMITS,
   validateLead,
   type LeadErrors,
-  type LeadEstimate,
   type LeadField,
   type LeadInput,
 } from "@/lib/lead/schema";
-import { ESTIMATE_STORAGE_KEY, formatHours } from "@/lib/estimate";
 import { track } from "@/lib/analytics";
-import { Alert, Check, Close } from "./icons";
+import { Alert, Check } from "./icons";
 
 type Phase = "editing" | "submitting" | "success";
 
 type ServerFailure = { code: string; message: string };
 
-export type DeliveryNotice = { configured: boolean; localFile: boolean; development: boolean };
+export type DeliveryNotice = { configured: boolean };
 
-const EMPTY: LeadInput = {
-  name: "",
-  email: "",
-  company: "",
-  service: "",
-  tools: "",
-  need: "",
-  phone: "",
-  budget: "",
-};
+const EMPTY: LeadInput = { name: "", email: "", site: "", need: "" };
 
 const LABELS: Record<LeadField, string> = {
   name: "Ad soyad",
-  email: "İş e-postası",
-  company: "Şirket / organizasyon",
-  service: "İlgilendiğiniz hizmet",
-  tools: "Şu an kullandığınız araçlar",
-  need: "İhtiyacınız",
-  phone: "Telefon",
-  budget: "Bütçe / zamanlama",
+  email: "E-posta",
+  site: "Web siteniz",
+  need: "Projenizi anlatın",
 };
-
-const REQUIRED: LeadField[] = ["name", "email", "company", "service", "need"];
 
 function Field({
   id,
@@ -60,13 +42,11 @@ function Field({
   children: ReactNode;
   aside?: ReactNode;
 }) {
-  const required = REQUIRED.includes(field);
   return (
     <div className="grid gap-2">
       <div className="flex items-baseline justify-between gap-4">
         <label htmlFor={id} className="field-label">
           {LABELS[field]}
-          <span className="ml-2 text-[0.9rem] font-normal text-mute">{required ? "(zorunlu)" : "(isteğe bağlı)"}</span>
         </label>
         {aside}
       </div>
@@ -95,15 +75,13 @@ export function LeadForm({
 }) {
   const uid = useId();
   const id = (field: LeadField) => `${uid}-${field}`;
-  const [values, setValues] = useState<LeadInput>({ ...EMPTY, service: initialService ?? "" });
+  const [values, setValues] = useState<LeadInput>({ ...EMPTY });
   const [errors, setErrors] = useState<LeadErrors>({});
   const [touched, setTouched] = useState<Partial<Record<LeadField, boolean>>>({});
   const [submitted, setSubmitted] = useState(false);
   const [phase, setPhase] = useState<Phase>("editing");
   const [failure, setFailure] = useState<ServerFailure | null>(null);
   const [requestId, setRequestId] = useState<string | null>(null);
-  const [storedLocally, setStoredLocally] = useState(false);
-  const [estimate, setEstimate] = useState<LeadEstimate | null>(null);
   const [summaryCount, setSummaryCount] = useState(0);
 
   const summaryRef = useRef<HTMLDivElement>(null);
@@ -116,13 +94,6 @@ export function LeadForm({
 
   useEffect(() => {
     startedAt.current = Date.now();
-    try {
-      const raw = sessionStorage.getItem(ESTIMATE_STORAGE_KEY);
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- reads browser-only storage after mount
-      if (raw) setEstimate(JSON.parse(raw) as LeadEstimate);
-    } catch {
-      // Storage unavailable: the form works without the estimate.
-    }
   }, []);
 
   useEffect(() => {
@@ -132,7 +103,7 @@ export function LeadForm({
   function update(field: LeadField, value: string) {
     if (!started.current) {
       started.current = true;
-      track("lead_form_start", { service: values.service || undefined });
+      track("lead_form_start", { service: initialService });
     }
     const next = { ...values, [field]: value };
     setValues(next);
@@ -147,15 +118,6 @@ export function LeadForm({
     const value = values[field];
     if (value.trim() !== "" || submitted) {
       setErrors((current) => ({ ...current, [field]: validateLead(values)[field] }));
-    }
-  }
-
-  function removeEstimate() {
-    setEstimate(null);
-    try {
-      sessionStorage.removeItem(ESTIMATE_STORAGE_KEY);
-    } catch {
-      // ignore
     }
   }
 
@@ -199,7 +161,7 @@ export function LeadForm({
           startedAt: startedAt.current,
           website: honeypot.current?.value ?? "",
           source: source ?? "/iletisim",
-          estimate,
+          service: initialService ?? "",
         }),
       });
       const data = (await response.json().catch(() => null)) as
@@ -209,10 +171,8 @@ export function LeadForm({
 
       if (response.ok && data && data.ok) {
         setRequestId(data.requestId);
-        setStoredLocally(data.status === "stored");
         setPhase("success");
-        removeEstimate();
-        track("lead_form_submit_success", { service: values.service });
+        track("lead_form_submit_success", { service: initialService });
         return;
       }
 
@@ -275,12 +235,6 @@ export function LeadForm({
         <p className="measure mt-4 text-mute">
           Talebinizi okuduktan sonra verdiğiniz e-posta adresinden size ulaşacağız.
         </p>
-        {storedLocally && delivery.development ? (
-          <p className="note mt-6 text-[0.95rem] text-[#c4d0e0]">
-            Geliştirme modu: talep yerel olarak <code>.data/leads.jsonl</code> dosyasına kaydedildi. E-posta
-            veya CRM teslimatı yapılandırılmadı.
-          </p>
-        ) : null}
         <button type="button" className="btn btn-ghost mt-8" onClick={startOver}>
           Yeni bir talep oluştur
         </button>
@@ -303,11 +257,6 @@ export function LeadForm({
             Bu form henüz bir teslimat kanalına bağlanmadı. Gönderim denemeleri kaydedilmez ve hata mesajıyla
             sonuçlanır.
           </p>
-        </div>
-      ) : delivery.localFile && delivery.development ? (
-        <div className="note text-[0.95rem] text-[#c4d0e0]" role="note">
-          Geliştirme modu: talepler yerel <code>.data/leads.jsonl</code> dosyasına yazılır; e-posta veya CRM
-          teslimatı yapılandırılmadı.
         </div>
       ) : null}
 
@@ -363,43 +312,28 @@ export function LeadForm({
         </Field>
       </div>
 
-      <div className="grid gap-7 md:grid-cols-2 md:gap-x-6">
-        <Field id={id("company")} field="company" error={errors.company}>
-          <input
-            id={id("company")}
-            name="company"
-            autoComplete="organization"
-            className="field-input"
-            value={values.company}
-            maxLength={LIMITS.company}
-            aria-required="true"
-            aria-invalid={errors.company ? true : undefined}
-            aria-describedby={describedBy("company", false)}
-            onChange={(e) => update("company", e.target.value)}
-            onBlur={() => blur("company")}
-          />
-        </Field>
-        <Field id={id("service")} field="service" error={errors.service}>
-          <select
-            id={id("service")}
-            name="service"
-            className="field-input"
-            value={values.service}
-            aria-required="true"
-            aria-invalid={errors.service ? true : undefined}
-            aria-describedby={describedBy("service", false)}
-            onChange={(e) => update("service", e.target.value)}
-            onBlur={() => blur("service")}
-          >
-            <option value="">Bir hizmet seçin</option>
-            {serviceOptions.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </Field>
-      </div>
+      <Field
+        id={id("site")}
+        field="site"
+        error={errors.site}
+        hint="Varsa şirketinizin ya da projenizin adresi, örneğin ornek.com"
+        aside={<span className="t-label">İsteğe bağlı</span>}
+      >
+        <input
+          id={id("site")}
+          name="site"
+          type="url"
+          autoComplete="url"
+          inputMode="url"
+          className="field-input"
+          value={values.site}
+          maxLength={LIMITS.site}
+          aria-invalid={errors.site ? true : undefined}
+          aria-describedby={describedBy("site", true)}
+          onChange={(e) => update("site", e.target.value)}
+          onBlur={() => blur("site")}
+        />
+      </Field>
 
       <Field
         id={id("need")}
@@ -427,87 +361,6 @@ export function LeadForm({
         />
       </Field>
 
-      <Field
-        id={id("tools")}
-        field="tools"
-        error={errors.tools}
-        hint="Örneğin: e-posta, Excel, bir CRM veya e-ticaret paneli. Parola ya da erişim anahtarı yazmayın."
-      >
-        <input
-          id={id("tools")}
-          name="tools"
-          className="field-input"
-          value={values.tools}
-          maxLength={LIMITS.tools}
-          aria-invalid={errors.tools ? true : undefined}
-          aria-describedby={describedBy("tools", true)}
-          onChange={(e) => update("tools", e.target.value)}
-          onBlur={() => blur("tools")}
-        />
-      </Field>
-
-      <div className="grid gap-7 md:grid-cols-2 md:gap-x-6">
-        <Field id={id("phone")} field="phone" error={errors.phone} hint="Ülke koduyla yazabilirsiniz, örneğin +90.">
-          <input
-            id={id("phone")}
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            inputMode="tel"
-            className="field-input"
-            value={values.phone}
-            maxLength={LIMITS.phone}
-            aria-invalid={errors.phone ? true : undefined}
-            aria-describedby={describedBy("phone", true)}
-            onChange={(e) => update("phone", e.target.value)}
-            onBlur={() => blur("phone")}
-          />
-        </Field>
-        <Field
-          id={id("budget")}
-          field="budget"
-          error={errors.budget}
-          hint={
-            <>
-              Serbestçe yazın ya da{" "}
-              <button
-                type="button"
-                className="link-quiet text-ink"
-                onClick={() => update("budget", "Belirlenmedi")}
-              >
-                “Belirlenmedi”
-              </button>{" "}
-              seçin.
-            </>
-          }
-        >
-          <input
-            id={id("budget")}
-            name="budget"
-            className="field-input"
-            value={values.budget}
-            maxLength={LIMITS.budget}
-            aria-invalid={errors.budget ? true : undefined}
-            aria-describedby={describedBy("budget", true)}
-            onChange={(e) => update("budget", e.target.value)}
-            onBlur={() => blur("budget")}
-          />
-        </Field>
-      </div>
-
-      {estimate ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-rule bg-deep px-4 py-3">
-          <p className="text-[0.98rem] text-[#c4d0e0]">
-            <span className="font-medium text-ink">Eklenen tahmin:</span> ayda yaklaşık {formatHours(estimate.hours)} saat
-            ({estimate.repeats} tekrar, {estimate.current} dk → {estimate.next} dk). Varsayımlara dayalıdır.
-          </p>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={removeEstimate}>
-            <Close size={16} />
-            Tahmini kaldır
-          </button>
-        </div>
-      ) : null}
-
       {/* Honeypot: hidden from people and assistive technology. */}
       <div aria-hidden="true" className="honeypot">
         <label htmlFor={`${uid}-website`}>Web sitesi</label>
@@ -525,7 +378,7 @@ export function LeadForm({
 
       <div className="flex flex-wrap items-center gap-4 border-t border-rule pt-6">
         <button type="submit" className="btn btn-primary" disabled={submitting}>
-          {submitting ? "Gönderiliyor" : failure ? "Tekrar gönder" : "Talebi gönder"}
+          {submitting ? "Gönderiliyor" : failure ? "Tekrar gönder" : "Gönder"}
           {submitting ? (
             <span aria-hidden="true" className="sending">
               <span className="ring ring-filled" />
@@ -537,7 +390,7 @@ export function LeadForm({
           )}
         </button>
         <p className="text-[0.95rem] text-mute" role="status" aria-live="polite">
-          {submitting ? "Talebiniz gönderiliyor, lütfen bekleyin." : "Zorunlu alanlar işaretlidir."}
+          {submitting ? "Talebiniz gönderiliyor, lütfen bekleyin." : "Web sitesi dışındaki tüm alanlar zorunludur."}
         </p>
       </div>
     </form>

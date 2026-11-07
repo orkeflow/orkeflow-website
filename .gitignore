@@ -59,3 +59,12 @@ __pycache__/
 
 # packaged brand archives (rebuilt from brand/output)
 /brand/*.zip
+
+# graphify output (rebuilt locally, uploaded by `npm run graph:upload`)
+/graphify-out/
+
+# python engine
+engine/.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/

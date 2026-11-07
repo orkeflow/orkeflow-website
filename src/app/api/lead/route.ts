@@ -1,4 +1,5 @@
-import { isValidEstimate, LIMITS, validateLead, type LeadInput } from "@/lib/lead/schema";
+import { serviceOptions } from "@/content/services";
+import { LIMITS, normalizeSite, validateLead, type LeadInput } from "@/lib/lead/schema";
 import { deliverLead, findStoredSubmission, resolveDeliveryMode, type LeadRecord } from "@/lib/lead/delivery";
 import { clientKey, completedRequestId, createRequestId, rateLimit, rememberSubmission } from "@/lib/lead/guard";
 
@@ -27,13 +28,12 @@ async function handle(payload: Record<string, unknown>): Promise<ApiResult> {
   const input: LeadInput = {
     name: str(payload.name, LIMITS.name),
     email: str(payload.email, LIMITS.email),
-    company: str(payload.company, LIMITS.company),
-    service: str(payload.service, 64),
-    tools: str(payload.tools, LIMITS.tools),
+    site: str(payload.site, LIMITS.site),
     need: str(payload.need, LIMITS.need),
-    phone: str(payload.phone, LIMITS.phone),
-    budget: str(payload.budget, LIMITS.budget),
   };
+  // Optional context from ?hizmet=; unknown values are dropped rather than rejected.
+  const requestedService = str(payload.service, 64);
+  const service = serviceOptions.some((o) => o.value === requestedService) ? requestedService : "";
 
   const errors = validateLead(input);
   if (Object.keys(errors).length > 0) {
@@ -56,15 +56,11 @@ async function handle(payload: Record<string, unknown>): Promise<ApiResult> {
     submissionId,
     createdAt: new Date().toISOString(),
     sourcePage: source.startsWith("/") ? source : null,
-    service: input.service,
+    service,
     name: input.name.trim(),
     email: input.email.trim(),
-    company: input.company.trim(),
-    tools: input.tools.trim(),
+    site: normalizeSite(input.site) ?? "",
     need: input.need.trim(),
-    phone: input.phone.trim(),
-    budget: input.budget.trim(),
-    estimate: isValidEstimate(payload.estimate) ? payload.estimate : null,
   };
 
   const result = await deliverLead(record);
