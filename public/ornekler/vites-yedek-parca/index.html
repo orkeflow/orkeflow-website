@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vites Oto Yedek Parça · Orkeflow örnek tasarımı</title>
+  <meta name="description" content="Orkeflow örnek tasarımı. Vites Oto Yedek Parça hayali bir işletmedir.">
+  <meta name="robots" content="noindex">
+
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/lucide@1.73.0/dist/umd/lucide.min.js" integrity="sha384-DdDSdhkTpRzHOpRXj0iG8b2rBu5xPWN5SFqnCEZ0YKb/Yh1Ymmc9PVsYEZZOq40r" crossorigin="anonymous"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-primary': '#E8E4DD',
+            'brand-accent': '#E63B2E',
+            'brand-bg': '#F5F3EE',
+            'brand-text': '#111111',
+            'brand-surface': '#FFFFFF',
+          },
+          fontFamily: {
+            'heading': ['Space Grotesk', 'sans-serif'],
+            'drama': ['DM Serif Display', 'serif'],
+            'mono': ['Space Mono', 'monospace'],
+            'body': ['Space Grotesk', 'sans-serif'],
+          },
+          borderRadius: { 'card': '2rem', 'pill': '3rem' }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root { --brand-accent: #E63B2E; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+    body { background: #F5F3EE; color: #111111; font-family: 'Space Grotesk', sans-serif; line-height: 1.6; }
+    .noise-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.05; }
+    .noise-overlay svg { width: 100%; height: 100%; }
+    .demo-ribbon { position: fixed; top: 0; left: 0; right: 0; z-index: 60; }
+
+    #navbar { transition: background .4s ease, border-color .4s ease, box-shadow .4s ease, color .4s ease; }
+    .navbar-transparent { background: transparent; border: 1px solid transparent; color: #fff; }
+    .navbar-scrolled {
+      background: rgba(245, 243, 238, 0.8); color: #111;
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(17, 17, 17, 0.15); box-shadow: 0 4px 30px rgba(0,0,0,.05);
+    }
+
+    .btn { position: relative; overflow: hidden; transition: transform .35s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .btn .slide { position: absolute; inset: 0; transform: translateX(-101%); transition: transform .5s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    @media (hover: hover) {
+      .btn:hover { transform: scale(1.03); }
+      .btn:hover .slide { transform: translateX(0); }
+      .lift { transition: transform .3s ease; }
+      .lift:hover { transform: translateY(-1px); }
+      .cat:hover { background: #111; color: #F5F3EE; }
+      .cat:hover .cat-arrow { transform: translate(4px, -4px); color: #E63B2E; }
+    }
+    .cat { transition: background-color .35s ease, color .35s ease; }
+    .cat-arrow { transition: transform .35s cubic-bezier(0.25, 0.46, 0.45, 0.94), color .35s ease; }
+
+    .feature-card {
+      background: #FFFFFF; border: 1px solid rgba(17, 17, 17, 0.15);
+      border-radius: 2rem; padding: 2rem; overflow: hidden;
+    }
+    .grid-bg { background-image: linear-gradient(rgba(17,17,17,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(17,17,17,.06) 1px, transparent 1px); background-size: 48px 48px; }
+    .philosophy-line { overflow: hidden; display: block; padding-bottom: .1em; }
+    .philosophy-word { display: inline-block; }
+    .ticker-track { animation: ticker 28s linear infinite; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="font-body antialiased">
+  <div class="noise-overlay" aria-hidden="true">
+    <svg width="100%" height="100%"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#noise)" opacity="0.5"/></svg>
+  </div>
+
+  <div class="demo-ribbon bg-brand-accent text-white text-[0.7rem] md:text-xs font-mono">
+    <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-center gap-2 text-center">
+      <span class="hidden sm:inline">Orkeflow örnek tasarımı · Gerçek bir işletme değildir</span><span class="sm:hidden">Orkeflow örneği · Hayali işletme</span>
+      <a href="/#iletisim" target="_top" class="font-bold whitespace-nowrap underline underline-offset-2">Benzerini isteyin →</a>
+    </div>
+  </div>
+
+  <nav id="navbar" class="navbar-transparent fixed top-12 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-5xl rounded-pill">
+    <div class="flex items-center justify-between px-5 md:px-6 py-3">
+      <a href="#hero" class="font-heading font-bold text-lg tracking-tight flex items-center gap-2"><span class="w-6 h-6 bg-brand-accent text-white grid place-items-center rounded-md font-mono text-xs">V</span>VİTES</a>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#parca-bul" class="lift opacity-80 hover:opacity-100">Parça Bul</a>
+        <a href="#kategoriler" class="lift opacity-80 hover:opacity-100">Kategoriler</a>
+        <a href="#usta" class="lift opacity-80 hover:opacity-100">Ustalara</a>
+      </div>
+      <a href="#parca-sor" class="btn bg-brand-accent text-white px-5 py-2.5 rounded-pill font-semibold text-sm">
+        <span class="slide bg-black/25"></span><span class="relative z-10">Parça Sor</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero" class="relative min-h-[100dvh] flex items-end overflow-hidden bg-brand-text">
+    <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1920&q=80" alt="Araç motoru yakın plan" class="absolute inset-0 w-full h-full object-cover grayscale-[40%]">
+    <div class="absolute inset-0 bg-gradient-to-t from-brand-text via-brand-text/75 to-brand-text/20"></div>
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-6 md:px-12 pb-16 md:pb-20 pt-40 text-white">
+      <p class="hero-line-1 font-heading font-bold text-2xl md:text-4xl tracking-tight">Şasi numarasını yaz,</p>
+      <p class="hero-line-2 font-drama italic leading-[0.95] text-brand-accent" style="font-size: clamp(3.8rem, 12vw, 9rem);">parça gelsin.</p>
+      <p class="hero-subtitle font-mono text-sm md:text-base text-white/65 mt-6 max-w-xl">Orijinal ve muadil. 40.000 kalem stok, aynı gün kargo.</p>
+
+      <form id="parca-bul" class="hero-cta mt-8 max-w-2xl flex flex-col sm:flex-row gap-2 rounded-[1.75rem] sm:rounded-pill bg-white p-2" role="search">
+        <label class="sr-only" for="q">Parça ya da şasi numarası</label>
+        <div class="flex items-center gap-3 flex-1 px-4">
+          <i data-lucide="search" class="w-5 h-5 text-brand-text/40 shrink-0"></i>
+          <input id="q" type="text" placeholder="Şasi no, OEM kodu ya da parça adı" class="w-full py-3 bg-transparent text-brand-text font-mono text-sm focus:outline-none">
+        </div>
+        <button type="submit" class="btn bg-brand-accent text-white px-8 py-3.5 rounded-pill font-semibold"><span class="slide bg-black/25"></span><span class="relative z-10">Parça bul</span></button>
+      </form>
+      <p id="search-note" class="hidden mt-3 text-sm font-mono text-white/80">Örnek sitede arama kapalı. <a href="/#iletisim" target="_top" class="text-brand-accent underline">Bu siteyi Orkeflow kurdu, benzerini isteyin.</a></p>
+
+      <div class="hero-stats flex flex-wrap gap-8 md:gap-14 mt-12 pt-8 border-t border-white/15 font-mono">
+        <div><span class="text-2xl md:text-3xl font-bold text-brand-accent"><span data-count="40000">0</span>+</span><span class="block text-xs uppercase tracking-widest text-white/50 mt-1">Stok kalemi</span></div>
+        <div><span class="text-2xl md:text-3xl font-bold">14:00</span><span class="block text-xs uppercase tracking-widest text-white/50 mt-1">Aynı gün kargo saati</span></div>
+        <div><span class="text-2xl md:text-3xl font-bold"><span data-count="2">0</span> yıl</span><span class="block text-xs uppercase tracking-widest text-white/50 mt-1">Parça garantisi</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ticker -->
+  <div class="bg-brand-text text-brand-bg overflow-hidden border-y border-white/10" aria-hidden="true">
+    <div class="ticker-track flex w-max py-3 font-mono text-sm uppercase tracking-widest">
+      <div class="flex gap-10 pr-10"><span>Fren balatası</span><span class="text-brand-accent">◆</span><span>Triger seti</span><span class="text-brand-accent">◆</span><span>Debriyaj kiti</span><span class="text-brand-accent">◆</span><span>Amortisör</span><span class="text-brand-accent">◆</span><span>Yağ filtresi</span><span class="text-brand-accent">◆</span><span>Far grubu</span><span class="text-brand-accent">◆</span></div>
+      <div class="flex gap-10 pr-10"><span>Fren balatası</span><span class="text-brand-accent">◆</span><span>Triger seti</span><span class="text-brand-accent">◆</span><span>Debriyaj kiti</span><span class="text-brand-accent">◆</span><span>Amortisör</span><span class="text-brand-accent">◆</span><span>Yağ filtresi</span><span class="text-brand-accent">◆</span><span>Far grubu</span><span class="text-brand-accent">◆</span></div>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <section id="kategoriler" class="py-24 px-6 grid-bg">
+    <div class="max-w-6xl mx-auto">
+      <span class="font-mono text-xs uppercase tracking-[0.25em] text-brand-accent">[ Kategoriler ]</span>
+      <h2 class="font-heading font-bold text-3xl md:text-5xl tracking-tight mt-3 mb-12">Ne arıyorsun?</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <a href="#parca-sor" class="cat rounded-[1.5rem] border border-brand-text/15 bg-white p-6 min-h-[150px] flex flex-col justify-between"><div class="flex justify-between"><i data-lucide="disc" class="w-7 h-7"></i><i data-lucide="arrow-up-right" class="cat-arrow w-5 h-5"></i></div><div><p class="font-bold">Fren sistemi</p><p class="font-mono text-xs opacity-50">6.200 kalem</p></div></a>
+        <a href="#parca-sor" class="cat rounded-[1.5rem] border border-brand-text/15 bg-white p-6 min-h-[150px] flex flex-col justify-between"><div class="flex justify-between"><i data-lucide="cog" class="w-7 h-7"></i><i data-lucide="arrow-up-right" class="cat-arrow w-5 h-5"></i></div><div><p class="font-bold">Motor</p><p class="font-mono text-xs opacity-50">11.400 kalem</p></div></a>
+        <a href="#parca-sor" class="cat rounded-[1.5rem] border border-brand-text/15 bg-white p-6 min-h-[150px] flex flex-col justify-between"><div class="flex justify-between"><i data-lucide="move-vertical" class="w-7 h-7"></i><i data-lucide="arrow-up-right" class="cat-arrow w-5 h-5"></i></div><div><p class="font-bold">Süspansiyon</p><p class="font-mono text-xs opacity-50">5.800 kalem</p></div></a>
+        <a href="#parca-sor" class="cat rounded-[1.5rem] border border-brand-text/15 bg-white p-6 min-h-[150px] flex flex-col justify-between"><div class="flex justify-between"><i data-lucide="zap" class="w-7 h-7"></i><i data-lucide="arrow-up-right" class="cat-arrow w-5 h-5"></i></div><div><p class="font-bold">Elektrik</p><p class="font-mono text-xs opacity-50">7.300 kalem</p></div></a>
+        <a href="#parca-sor" class="cat rounded-[1.5rem] border border-brand-text/15 bg-white p-6 min-h-[150px] flex flex-col justify-between"><div class="flex justify-between"><i data-lucide="filter" class="w-7 h-7"></i><i data-lucide="arrow-up-right" class="cat-arrow w-5 h-5"></i></div><div><p class="font-bold">Filtre & yağ</p><p class="font-mono text-xs opacity-50">3.900 kalem</p></div></a>
+        <a href="#parca-sor" class="cat rounded-[1.5rem] border border-brand-text/15 bg-white p-6 min-h-[150px] flex flex-col justify-between"><div class="flex justify-between"><i data-lucide="lightbulb" class="w-7 h-7"></i><i data-lucide="arrow-up-right" class="cat-arrow w-5 h-5"></i></div><div><p class="font-bold">Aydınlatma</p><p class="font-mono text-xs opacity-50">2.600 kalem</p></div></a>
+        <a href="#parca-sor" class="cat rounded-[1.5rem] border border-brand-text/15 bg-white p-6 min-h-[150px] flex flex-col justify-between"><div class="flex justify-between"><i data-lucide="thermometer" class="w-7 h-7"></i><i data-lucide="arrow-up-right" class="cat-arrow w-5 h-5"></i></div><div><p class="font-bold">Soğutma</p><p class="font-mono text-xs opacity-50">1.900 kalem</p></div></a>
+        <a href="#parca-sor" class="cat rounded-[1.5rem] border border-brand-accent bg-brand-accent text-white p-6 min-h-[150px] flex flex-col justify-between"><div class="flex justify-between"><i data-lucide="message-square" class="w-7 h-7"></i><i data-lucide="arrow-up-right" class="cat-arrow w-5 h-5"></i></div><div><p class="font-bold">Bulamadın mı?</p><p class="font-mono text-xs opacity-80">Bize sor</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="usta" class="py-24 px-6 border-t border-brand-text/15">
+    <div class="max-w-6xl mx-auto">
+      <span class="font-mono text-xs uppercase tracking-[0.25em] text-brand-accent">[ Ustalara ]</span>
+      <h2 class="font-heading font-bold text-3xl md:text-5xl tracking-tight mt-3 mb-4">Servis bekletmez, <span class="font-drama italic font-normal">parça da.</span></h2>
+      <p class="text-brand-text/60 max-w-xl mb-16">Sanayideki ustalara cari hesap, toplu iskonto ve aynı gün kurye.</p>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="feature-card relative min-h-[320px] flex flex-col justify-end">
+          <div class="absolute inset-x-6 top-6 h-32">
+            <div class="shuffler-item absolute inset-0 bg-brand-bg border border-brand-text/10 rounded-xl p-4 shadow-sm z-30 translate-y-0 scale-100 opacity-100 transition-all duration-500">
+              <div class="flex items-center gap-2 mb-2"><div class="w-2 h-2 rounded-full bg-brand-accent"></div><span class="font-mono text-xs uppercase tracking-widest text-brand-text/60">OEM eşleşti</span></div>
+              <p class="font-heading font-medium text-sm">Ön balata · 3 muadil seçenek stokta</p>
+            </div>
+            <div class="shuffler-item absolute inset-0 bg-brand-bg border border-brand-text/10 rounded-xl p-4 shadow-sm z-20 translate-y-3 scale-[0.95] opacity-60 transition-all duration-500">
+              <div class="flex items-center gap-2 mb-2"><div class="w-2 h-2 rounded-full bg-brand-text/20"></div><span class="font-mono text-xs uppercase tracking-widest text-brand-text/60">Şasi kontrol</span></div>
+              <p class="font-heading font-medium text-sm">Model yılı ve motor kodu doğrulandı</p>
+            </div>
+            <div class="shuffler-item absolute inset-0 bg-brand-bg border border-brand-text/10 rounded-xl p-4 shadow-sm z-10 translate-y-6 scale-[0.9] opacity-30 transition-all duration-500">
+              <div class="flex items-center gap-2 mb-2"><div class="w-2 h-2 rounded-full bg-brand-text/20"></div><span class="font-mono text-xs uppercase tracking-widest text-brand-text/60">Fiyat</span></div>
+              <p class="font-heading font-medium text-sm">Orijinal ve muadil yan yana</p>
+            </div>
+          </div>
+          <h3 class="font-heading font-bold text-xl mt-8 mb-2">Yanlış parça yok</h3>
+          <p class="text-sm text-brand-text/70">Her parça şasi numarasıyla eşleştirilir.</p>
+        </div>
+
+        <div class="feature-card min-h-[320px] flex flex-col">
+          <div class="bg-brand-text text-white rounded-xl p-4 mb-6 flex-1 relative overflow-hidden">
+            <div class="absolute top-4 right-4 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-accent animate-pulse"></span><span class="font-mono text-[0.65rem] uppercase tracking-widest text-white/60">Kurye</span></div>
+            <div class="font-mono text-sm leading-relaxed mt-8"><span class="text-brand-accent">&gt; </span><span id="typewriter-text"></span><span class="animate-pulse bg-brand-accent w-1.5 h-4 inline-block align-middle ml-1"></span></div>
+          </div>
+          <h3 class="font-heading font-bold text-xl mb-2">Sanayiye aynı gün kurye</h3>
+          <p class="text-sm text-brand-text/70">Şehir içi 2 saatte, il dışı ertesi gün.</p>
+        </div>
+
+        <div class="feature-card min-h-[320px] flex flex-col">
+          <div class="grid grid-cols-7 gap-1 mb-auto pt-2">
+            <div class="text-center font-mono text-[0.6rem] uppercase tracking-widest text-brand-text/40 mb-2">Pzt</div>
+            <div class="text-center font-mono text-[0.6rem] uppercase tracking-widest text-brand-text/40 mb-2">Sal</div>
+            <div class="text-center font-mono text-[0.6rem] uppercase tracking-widest text-brand-text/40 mb-2">Çar</div>
+            <div class="text-center font-mono text-[0.6rem] uppercase tracking-widest text-brand-text/40 mb-2">Per</div>
+            <div class="text-center font-mono text-[0.6rem] uppercase tracking-widest text-brand-text/40 mb-2">Cum</div>
+            <div class="text-center font-mono text-[0.6rem] uppercase tracking-widest text-brand-text/40 mb-2">Cmt</div>
+            <div class="text-center font-mono text-[0.6rem] uppercase tracking-widest text-brand-text/40 mb-2">Paz</div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell highlight"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell highlight"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell highlight"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell highlight"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell highlight"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell highlight"></div>
+            <div class="h-8 rounded-[4px] bg-brand-text/5 grid-cell"></div>
+          </div>
+          <h3 class="font-heading font-bold text-xl mt-8 mb-2">Cumartesi de açık</h3>
+          <p class="text-sm text-brand-text/70">Haftada altı gün, 08:00'den itibaren.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy -->
+  <section class="philosophy-section relative overflow-hidden bg-brand-text text-white py-28 md:py-36 px-6">
+    <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=1600&q=60" alt="" aria-hidden="true" class="parallax-bg absolute inset-0 w-full h-[130%] object-cover opacity-10 grayscale">
+    <div class="relative max-w-4xl mx-auto">
+      <p class="text-lg md:text-xl text-white/50 font-mono">Çoğu parçacı "gelince haber veririz" der.</p>
+      <h2 class="mt-8 font-heading font-bold text-3xl md:text-5xl leading-tight">
+        <span class="philosophy-line"><span class="philosophy-word">Biz</span> <span class="philosophy-word">parçanın</span></span>
+        <span class="philosophy-line"><span class="philosophy-word font-drama italic font-normal text-brand-accent text-5xl md:text-8xl">nerede olduğunu</span></span>
+        <span class="philosophy-line"><span class="philosophy-word">söyleriz.</span></span>
+      </h2>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="parca-sor" class="py-24 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-6">
+      <div class="rounded-[2rem] bg-brand-text text-white p-8 md:p-12 flex flex-col justify-between min-h-[320px] relative overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?w=1000&q=70" alt="Motor bölmesinde çalışan usta" class="absolute inset-0 w-full h-full object-cover opacity-30 grayscale" loading="lazy">
+        <div class="relative">
+          <span class="font-mono text-xs uppercase tracking-[0.25em] text-brand-accent">[ Parça sor ]</span>
+          <h2 class="font-drama italic text-4xl md:text-6xl leading-[1.05] mt-4">Bulamadığın parçayı biz bulalım.</h2>
+        </div>
+        <p class="relative font-mono text-sm text-white/60 mt-6">Ortalama dönüş süresi: 15 dk</p>
+      </div>
+      <form id="lead-form" class="rounded-[2rem] bg-white border border-brand-text/15 p-8 md:p-12 space-y-3" novalidate>
+        <input type="text" placeholder="Araç (marka, model, yıl)" class="w-full px-6 py-4 rounded-pill bg-brand-bg border border-brand-text/15 font-mono text-sm focus:outline-none focus:border-brand-accent">
+        <input type="text" placeholder="Aradığın parça" class="w-full px-6 py-4 rounded-pill bg-brand-bg border border-brand-text/15 font-mono text-sm focus:outline-none focus:border-brand-accent">
+        <input type="tel" placeholder="Telefon" class="w-full px-6 py-4 rounded-pill bg-brand-bg border border-brand-text/15 font-mono text-sm focus:outline-none focus:border-brand-accent">
+        <button type="submit" class="btn w-full bg-brand-accent text-white px-8 py-4 rounded-pill font-semibold"><span class="slide bg-black/25"></span><span class="relative z-10">Fiyat ve stok sor</span></button>
+        <p id="form-note" class="hidden text-sm bg-brand-bg rounded-2xl p-4">Bu bir örnek sitedir, talebiniz kimseye gitmedi. Bu siteyi beğendiyseniz <a href="/#iletisim" target="_top" class="text-brand-accent font-semibold underline">benzerini Orkeflow'dan isteyin</a>.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-brand-text text-white/80 rounded-t-[4rem] pt-16 pb-8 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+      <div class="md:col-span-2">
+        <h3 class="font-heading font-bold text-xl text-white mb-3 flex items-center gap-2"><span class="w-6 h-6 bg-brand-accent text-white grid place-items-center rounded-md font-mono text-xs">V</span>Vites Oto Yedek Parça</h3>
+        <p class="text-sm text-white/50 max-w-xs">Orijinal ve muadil binek araç yedek parçası. Ustaya ve son kullanıcıya.</p>
+      </div>
+      <div>
+        <h4 class="font-mono text-xs uppercase tracking-widest text-white/40 mb-4">Sayfalar</h4>
+        <ul class="space-y-2 text-sm"><li><a href="#parca-bul" class="lift inline-block hover:text-white">Parça Bul</a></li><li><a href="#kategoriler" class="lift inline-block hover:text-white">Kategoriler</a></li><li><a href="#usta" class="lift inline-block hover:text-white">Ustalara</a></li></ul>
+      </div>
+      <div>
+        <h4 class="font-mono text-xs uppercase tracking-widest text-white/40 mb-4">Mağaza</h4>
+        <p class="text-sm text-white/55">Sanayi sitesi · Pzt–Cmt 08:00–19:00</p>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row gap-3 items-center justify-between border-t border-white/10 pt-6">
+      <p class="text-xs font-mono text-white/40">Hayali işletme · Orkeflow örnek tasarımı</p>
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span><span class="text-xs font-mono text-white/40">Depo açık</span></div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+    gsap.registerPlugin(ScrollTrigger);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const navbar = document.getElementById('navbar');
+    new IntersectionObserver(([e]) => {
+      navbar.classList.toggle('navbar-transparent', e.isIntersecting);
+      navbar.classList.toggle('navbar-scrolled', !e.isIntersecting);
+    }, { threshold: 0.1 }).observe(document.getElementById('hero'));
+
+    document.getElementById('parca-bul').addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      document.getElementById('search-note').classList.remove('hidden');
+    });
+    document.getElementById('lead-form').addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      document.getElementById('form-note').classList.remove('hidden');
+    });
+
+    const ctx = gsap.context(() => {
+      if (!reduce) {
+        gsap.timeline({ defaults: { ease: 'power3.out' } })
+          .from('.hero-line-1', { y: 40, opacity: 0, duration: 0.8 })
+          .from('.hero-line-2', { y: 60, opacity: 0, duration: 1 }, '-=0.4')
+          .from('.hero-subtitle', { y: 30, opacity: 0, duration: 0.6 }, '-=0.5')
+          .from('.hero-cta', { y: 20, opacity: 0, duration: 0.5 }, '-=0.3')
+          .from('.hero-stats > *', { y: 20, opacity: 0, stagger: 0.08, duration: 0.4 }, '-=0.2');
+
+        gsap.from('.cat', { y: 40, opacity: 0, stagger: 0.06, duration: 0.6, ease: 'power3.out', scrollTrigger: { trigger: '#kategoriler', start: 'top 80%' } });
+        gsap.from('.feature-card', { y: 60, opacity: 0, stagger: 0.15, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '#usta', start: 'top 80%' } });
+        gsap.from('.philosophy-word', { y: '100%', opacity: 0, stagger: 0.08, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: '.philosophy-section', start: 'top 70%' } });
+        gsap.to('.parallax-bg', { yPercent: -20, ease: 'none', scrollTrigger: { trigger: '.philosophy-section', scrub: true } });
+        gsap.to(document.querySelectorAll('.grid-cell.highlight'), { backgroundColor: 'var(--brand-accent)', opacity: 0.85, duration: 1, stagger: { each: 0.2, yoyo: true, repeat: -1 }, ease: 'power1.inOut' });
+      }
+
+      document.querySelectorAll('[data-count]').forEach((el) => {
+        const target = parseInt(el.dataset.count, 10);
+        if (reduce) { el.textContent = target.toLocaleString('tr-TR'); return; }
+        const o = { v: 0 };
+        gsap.to(o, { v: target, duration: 1.6, ease: 'power2.out', delay: 1.2, onUpdate: () => { el.textContent = Math.round(o.v).toLocaleString('tr-TR'); } });
+      });
+    });
+
+    const shufflerClasses = [
+      'shuffler-item absolute inset-0 bg-brand-bg border border-brand-text/10 rounded-xl p-4 shadow-sm z-30 translate-y-0 scale-100 opacity-100 transition-all duration-500',
+      'shuffler-item absolute inset-0 bg-brand-bg border border-brand-text/10 rounded-xl p-4 shadow-sm z-20 translate-y-3 scale-[0.95] opacity-60 transition-all duration-500',
+      'shuffler-item absolute inset-0 bg-brand-bg border border-brand-text/10 rounded-xl p-4 shadow-sm z-10 translate-y-6 scale-[0.9] opacity-30 transition-all duration-500',
+    ];
+    const firstItem = document.querySelector('.shuffler-item');
+    if (firstItem && !reduce) {
+      setInterval(() => {
+        const parent = firstItem.parentNode;
+        parent.appendChild(parent.querySelector('.shuffler-item'));
+        parent.querySelectorAll('.shuffler-item').forEach((el, i) => { el.className = shufflerClasses[Math.min(i, 2)]; });
+      }, 3000);
+    }
+
+    const phrases = [
+      'Kurye 3 · Sanayi C blok · yolda',
+      'Triger seti · Sanayi B blok · teslim',
+      'Debriyaj kiti · paketlendi',
+      'İl dışı kargo · 14:00 kapanışa 2 sa',
+    ];
+    const tw = document.getElementById('typewriter-text');
+    if (tw) {
+      if (reduce) { tw.textContent = phrases[0]; }
+      else {
+        (async () => {
+          let i = 0;
+          const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+          while (true) {
+            const p = phrases[i];
+            for (let c = 0; c < p.length; c++) { tw.textContent = p.slice(0, c + 1); await wait(70); }
+            await wait(2000);
+            for (let c = p.length; c > 0; c--) { tw.textContent = p.slice(0, c - 1); await wait(30); }
+            await wait(400);
+            i = (i + 1) % phrases.length;
+          }
+        })();
+      }
+    }
+  </script>
+</body>
+</html>

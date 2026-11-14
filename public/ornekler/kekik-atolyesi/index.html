@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kekik Atölyesi · Orkeflow örnek tasarımı</title>
+  <meta name="description" content="Orkeflow örnek tasarımı. Kekik Atölyesi hayali bir e-ticaret mağazasıdır.">
+  <meta name="robots" content="noindex">
+
+  <!-- Custom palette: olive + lavender suits a natural soap brand better than any preset as-is. -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/lucide@1.73.0/dist/umd/lucide.min.js" integrity="sha384-DdDSdhkTpRzHOpRXj0iG8b2rBu5xPWN5SFqnCEZ0YKb/Yh1Ymmc9PVsYEZZOq40r" crossorigin="anonymous"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-primary': '#3D4A2A',
+            'brand-accent': '#7B5EA7',
+            'brand-bg': '#F4EFE6',
+            'brand-text': '#1F1D1A',
+            'brand-surface': '#FFFFFF',
+          },
+          fontFamily: {
+            'heading': ['DM Sans', 'sans-serif'],
+            'drama': ['Fraunces', 'serif'],
+            'mono': ['DM Mono', 'monospace'],
+            'body': ['DM Sans', 'sans-serif'],
+          },
+          borderRadius: { 'card': '2rem', 'pill': '3rem' }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root { --brand-accent: #7B5EA7; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+    body { background: #F4EFE6; color: #1F1D1A; font-family: 'DM Sans', sans-serif; line-height: 1.6; }
+    .noise-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.05; }
+    .noise-overlay svg { width: 100%; height: 100%; }
+    .demo-ribbon { position: fixed; top: 0; left: 0; right: 0; z-index: 60; }
+
+    #navbar { transition: background .4s ease, border-color .4s ease, box-shadow .4s ease; }
+    .navbar-top { background: rgba(244, 239, 230, 0.4); border: 1px solid rgba(61, 74, 42, 0.08); }
+    .navbar-scrolled {
+      background: rgba(244, 239, 230, 0.8);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(61, 74, 42, 0.14); box-shadow: 0 4px 30px rgba(0,0,0,.06);
+    }
+
+    .btn { position: relative; overflow: hidden; transition: transform .35s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .btn .slide { position: absolute; inset: 0; transform: translateX(-101%); transition: transform .5s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .product img { transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    @media (hover: hover) {
+      .btn:hover { transform: scale(1.03); }
+      .btn:hover .slide { transform: translateX(0); }
+      .lift { transition: transform .3s ease; }
+      .lift:hover { transform: translateY(-1px); }
+      .product:hover img { transform: scale(1.06); }
+    }
+    .chip[aria-pressed="true"] { background: #3D4A2A; color: #fff; border-color: #3D4A2A; }
+    .product.is-hidden { display: none; }
+
+    #drawer { transition: transform .5s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    #drawer[data-open="false"] { transform: translateX(105%); }
+    #scrim { transition: opacity .4s ease; }
+    #scrim[data-open="false"] { opacity: 0; pointer-events: none; }
+    .bump { animation: bump .45s cubic-bezier(.3,1.6,.5,1); }
+    @keyframes bump { 50% { transform: scale(1.35); } }
+
+    .philosophy-line { overflow: hidden; display: block; padding-bottom: .1em; }
+    .philosophy-word { display: inline-block; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="font-body antialiased">
+  <div class="noise-overlay" aria-hidden="true">
+    <svg width="100%" height="100%"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#noise)" opacity="0.5"/></svg>
+  </div>
+
+  <div class="demo-ribbon bg-brand-primary text-white/80 text-[0.7rem] md:text-xs font-mono">
+    <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-center gap-2 text-center">
+      <span class="hidden sm:inline">Orkeflow örnek tasarımı · Gerçek bir mağaza değildir</span><span class="sm:hidden">Orkeflow örneği · Hayali mağaza</span>
+      <a href="/#iletisim" target="_top" class="text-[#CDBBEB] font-medium whitespace-nowrap hover:underline">Benzerini isteyin →</a>
+    </div>
+  </div>
+
+  <nav id="navbar" class="navbar-top fixed top-12 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-5xl rounded-pill">
+    <div class="flex items-center justify-between px-5 md:px-6 py-3">
+      <a href="#hero" class="font-drama italic text-xl text-brand-primary flex items-center gap-2"><i data-lucide="sprout" class="w-5 h-5 text-brand-accent"></i>Kekik Atölyesi</a>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-brand-primary">
+        <a href="#magaza" class="lift opacity-80 hover:opacity-100">Mağaza</a>
+        <a href="#hikaye" class="lift opacity-80 hover:opacity-100">Hikayemiz</a>
+        <a href="#kargo" class="lift opacity-80 hover:opacity-100">Kargo</a>
+      </div>
+      <button id="cart-btn" type="button" class="relative inline-flex items-center gap-2 bg-brand-primary text-white px-4 py-2.5 rounded-pill text-sm font-semibold" aria-label="Sepeti aç">
+        <i data-lucide="shopping-bag" class="w-4 h-4"></i><span class="hidden sm:inline">Sepet</span>
+        <span id="cart-count" class="min-w-[1.4rem] h-[1.4rem] rounded-full bg-brand-accent text-white text-xs grid place-items-center">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero: split layout -->
+  <section id="hero" class="pt-36 md:pt-40 pb-16 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-6">
+        <span class="hero-in inline-flex items-center gap-2 rounded-pill bg-white border border-brand-primary/10 px-4 py-1.5 font-mono text-xs uppercase tracking-widest text-brand-primary/70"><span class="w-2 h-2 rounded-full bg-brand-accent"></span>Kasım hasadı geldi</span>
+        <h1 class="mt-6">
+          <span class="hero-in block font-heading font-semibold text-2xl md:text-4xl tracking-tight text-brand-primary">Zeytinyağından, elle</span>
+          <span class="hero-in block font-drama italic font-medium leading-[0.95] text-brand-accent" style="font-size: clamp(3.6rem, 10vw, 7.5rem);">kesilmiş sabun.</span>
+        </h1>
+        <p class="hero-in mt-6 max-w-md text-brand-text/65">Ayvalık'ta soğuk yöntemle, katkısız yapılır. Kalıptan çıkar, 6 hafta dinlenir, kapınıza gelir.</p>
+        <div class="hero-in mt-8 flex flex-col sm:flex-row gap-3">
+          <a href="#magaza" class="btn inline-flex items-center justify-center gap-2 bg-brand-primary text-white px-8 py-4 rounded-pill font-semibold"><span class="slide bg-brand-accent"></span><span class="relative z-10">Alışverişe başla</span><i data-lucide="arrow-right" class="relative z-10 w-4 h-4"></i></a>
+          <a href="#hikaye" class="lift inline-flex items-center justify-center px-8 py-4 rounded-pill border border-brand-primary/20 font-medium text-brand-primary">Nasıl yapıyoruz?</a>
+        </div>
+        <div class="hero-in mt-10 flex flex-wrap gap-x-8 gap-y-2 text-sm text-brand-primary/70">
+          <span class="flex items-center gap-2"><i data-lucide="truck" class="w-4 h-4"></i>500 TL üzeri kargo bedava</span>
+          <span class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4"></i>Güvenli ödeme</span>
+          <span class="flex items-center gap-2"><i data-lucide="rotate-ccw" class="w-4 h-4"></i>14 gün iade</span>
+        </div>
+      </div>
+      <div class="md:col-span-6 grid grid-cols-5 grid-rows-6 gap-3 h-[420px] md:h-[560px]">
+        <div class="hero-img col-span-3 row-span-6 rounded-card overflow-hidden"><img src="https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=1000&q=80" alt="Lavantalı el yapımı sabunlar" class="w-full h-full object-cover"></div>
+        <div class="hero-img col-span-2 row-span-3 rounded-card overflow-hidden"><img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=700&q=80" alt="Cam şişede zeytinyağı" class="w-full h-full object-cover"></div>
+        <div class="hero-img col-span-2 row-span-3 rounded-card overflow-hidden bg-brand-accent text-white p-5 flex flex-col justify-between">
+          <i data-lucide="leaf" class="w-6 h-6"></i>
+          <div><p class="font-drama italic text-3xl md:text-4xl leading-none">%100</p><p class="text-sm text-white/80 mt-1">bitkisel içerik, palm yağı yok</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Store -->
+  <section id="magaza" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.25em] text-brand-accent">Mağaza</span>
+          <h2 class="font-heading font-bold text-3xl md:text-5xl tracking-tight mt-3 text-brand-primary">Bu ayın <span class="font-drama italic font-medium">rafı</span></h2>
+        </div>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Kategori süzgeci">
+          <button type="button" class="chip rounded-pill border border-brand-primary/20 px-4 py-2 text-sm font-medium" data-filter="hepsi" aria-pressed="true">Hepsi</button>
+          <button type="button" class="chip rounded-pill border border-brand-primary/20 px-4 py-2 text-sm font-medium" data-filter="sabun" aria-pressed="false">Sabun</button>
+          <button type="button" class="chip rounded-pill border border-brand-primary/20 px-4 py-2 text-sm font-medium" data-filter="bakim" aria-pressed="false">Bakım yağı</button>
+          <button type="button" class="chip rounded-pill border border-brand-primary/20 px-4 py-2 text-sm font-medium" data-filter="mutfak" aria-pressed="false">Mutfak</button>
+          <button type="button" class="chip rounded-pill border border-brand-primary/20 px-4 py-2 text-sm font-medium" data-filter="ev" aria-pressed="false">Ev</button>
+        </div>
+      </div>
+
+      <div id="grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5"></div>
+    </div>
+  </section>
+
+  <!-- Bundle banner -->
+  <section class="px-6 pb-20">
+    <div class="max-w-6xl mx-auto rounded-[2.5rem] bg-brand-primary text-white overflow-hidden grid md:grid-cols-2">
+      <div class="p-8 md:p-14">
+        <span class="font-mono text-xs uppercase tracking-[0.25em] text-[#CDBBEB]">Hediye kutusu</span>
+        <h2 class="font-drama italic font-medium text-4xl md:text-5xl leading-[1.05] mt-4">Üç sabun, bir yağ, bir mum. Kurdeleli.</h2>
+        <p class="text-white/65 mt-4 max-w-sm">Yılbaşı için tek tek seçmeye gerek yok. Ayrı ayrı almaktan %20 uygun.</p>
+        <div class="mt-8 flex items-center gap-5">
+          <p><span class="font-drama text-3xl">₺ 899</span> <span class="text-white/45 line-through ml-2">₺ 1.126</span></p>
+          <button type="button" class="add btn bg-white text-brand-primary px-6 py-3 rounded-pill font-semibold" data-id="kutu"><span class="slide bg-[#CDBBEB]"></span><span class="relative z-10">Sepete ekle</span></button>
+        </div>
+      </div>
+      <div class="relative min-h-[260px]"><img src="https://images.unsplash.com/photo-1607006344380-b6775a0824a7?w=1000&q=80" alt="Üst üste dizilmiş el yapımı sabunlar" class="absolute inset-0 w-full h-full object-cover" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- Philosophy -->
+  <section id="hikaye" class="philosophy-section py-24 md:py-32 px-6 border-t border-brand-primary/10">
+    <div class="max-w-4xl mx-auto">
+      <p class="text-lg md:text-xl text-brand-text/50">Raftaki çoğu sabun aslında deterjandır.</p>
+      <h2 class="mt-8 font-heading font-bold text-3xl md:text-5xl leading-tight text-brand-primary">
+        <span class="philosophy-line"><span class="philosophy-word">Biz</span> <span class="philosophy-word">zeytinyağını,</span></span>
+        <span class="philosophy-line"><span class="philosophy-word font-drama italic font-medium text-brand-accent text-5xl md:text-8xl">sabır ve kekikle</span></span>
+        <span class="philosophy-line"><span class="philosophy-word">sabuna</span> <span class="philosophy-word">çeviriyoruz.</span></span>
+      </h2>
+      <div class="grid sm:grid-cols-3 gap-4 mt-16">
+        <div class="step rounded-card bg-white border border-brand-primary/10 p-6"><span class="font-mono text-sm text-brand-accent">01 · Kaynatma yok</span><p class="mt-2 text-sm text-brand-text/70">Soğuk yöntem, yağın faydası kaybolmaz.</p></div>
+        <div class="step rounded-card bg-white border border-brand-primary/10 p-6"><span class="font-mono text-sm text-brand-accent">02 · 6 hafta kür</span><p class="mt-2 text-sm text-brand-text/70">Rafta dinlenir, sertleşir, uzun dayanır.</p></div>
+        <div class="step rounded-card bg-white border border-brand-primary/10 p-6"><span class="font-mono text-sm text-brand-accent">03 · Elle kesim</span><p class="mt-2 text-sm text-brand-text/70">Her kalıp küçük partide, numaralı.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shipping + newsletter -->
+  <section id="kargo" class="px-6 pb-24">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-6">
+      <div class="rounded-[2rem] bg-white border border-brand-primary/10 p-8 md:p-10">
+        <h3 class="font-heading font-bold text-2xl text-brand-primary">Kargo ve iade</h3>
+        <ul class="mt-6 space-y-4 text-sm text-brand-text/75">
+          <li class="flex gap-3"><i data-lucide="clock" class="w-5 h-5 text-brand-accent shrink-0"></i>Saat 15:00'e kadar verilen sipariş aynı gün kargoda.</li>
+          <li class="flex gap-3"><i data-lucide="package" class="w-5 h-5 text-brand-accent shrink-0"></i>Plastiksiz, kağıt dolgulu paket.</li>
+          <li class="flex gap-3"><i data-lucide="rotate-ccw" class="w-5 h-5 text-brand-accent shrink-0"></i>Açılmamış üründe 14 gün koşulsuz iade.</li>
+          <li class="flex gap-3"><i data-lucide="message-circle" class="w-5 h-5 text-brand-accent shrink-0"></i>Siparişinizin durumu WhatsApp'tan bildirilir.</li>
+        </ul>
+      </div>
+      <form id="news-form" class="rounded-[2rem] bg-brand-accent text-white p-8 md:p-10 flex flex-col justify-between" novalidate>
+        <div>
+          <h3 class="font-drama italic font-medium text-3xl md:text-4xl leading-tight">İlk siparişte %10 indirim.</h3>
+          <p class="text-white/75 mt-3 text-sm">Yeni hasat ve kampanyalar ayda bir e-postayla. Fazlası değil.</p>
+        </div>
+        <div class="mt-8 flex flex-col sm:flex-row gap-2">
+          <input type="email" placeholder="E-posta adresiniz" class="flex-1 px-6 py-4 rounded-pill bg-white/15 placeholder-white/60 border border-white/25 focus:outline-none focus:border-white">
+          <button type="submit" class="btn bg-white text-brand-accent px-6 py-4 rounded-pill font-semibold"><span class="slide bg-brand-bg"></span><span class="relative z-10">Kodu gönder</span></button>
+        </div>
+        <p id="news-note" class="hidden mt-4 text-sm bg-white/15 rounded-2xl p-4">Bu bir örnek mağazadır, e-posta kimseye gitmedi. <a href="/#iletisim" target="_top" class="underline font-semibold">Benzerini Orkeflow'dan isteyin.</a></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-brand-primary text-white/80 rounded-t-[4rem] pt-16 pb-8 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+      <div class="md:col-span-2">
+        <h3 class="font-drama italic text-2xl text-white mb-3 flex items-center gap-2"><i data-lucide="sprout" class="w-5 h-5 text-[#CDBBEB]"></i>Kekik Atölyesi</h3>
+        <p class="text-sm text-white/55 max-w-xs">Ayvalık'tan zeytinyağlı sabun, bakım yağı ve mutfak ürünleri.</p>
+      </div>
+      <div>
+        <h4 class="font-mono text-xs uppercase tracking-widest text-white/40 mb-4">Mağaza</h4>
+        <ul class="space-y-2 text-sm"><li><a href="#magaza" class="lift inline-block hover:text-white">Tüm ürünler</a></li><li><a href="#hikaye" class="lift inline-block hover:text-white">Hikayemiz</a></li><li><a href="#kargo" class="lift inline-block hover:text-white">Kargo ve iade</a></li></ul>
+      </div>
+      <div>
+        <h4 class="font-mono text-xs uppercase tracking-widest text-white/40 mb-4">Ödeme</h4>
+        <p class="text-sm text-white/55">Kredi kartı · Havale · Kapıda ödeme<br>9 taksite kadar</p>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row gap-3 items-center justify-between border-t border-white/10 pt-6">
+      <p class="text-xs font-mono text-white/40">Hayali mağaza · Orkeflow örnek tasarımı</p>
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span><span class="text-xs font-mono text-white/40">Bugün kargoya çıkıyor</span></div>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div id="scrim" data-open="false" class="fixed inset-0 z-[70] bg-black/30"></div>
+  <aside id="drawer" data-open="false" class="fixed top-0 right-0 bottom-0 z-[80] w-full max-w-md bg-brand-bg shadow-2xl flex flex-col" aria-label="Sepet" aria-hidden="true">
+    <div class="flex items-center justify-between px-6 py-5 border-b border-brand-primary/10">
+      <h2 class="font-drama italic text-2xl text-brand-primary">Sepetiniz</h2>
+      <button id="close-cart" type="button" class="w-10 h-10 rounded-full grid place-items-center hover:bg-white" aria-label="Sepeti kapat"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div class="px-6 py-4 border-b border-brand-primary/10">
+      <p id="ship-text" class="text-sm text-brand-primary"></p>
+      <div class="mt-2 h-2 rounded-full bg-brand-primary/10 overflow-hidden"><div id="ship-bar" class="h-full bg-brand-accent rounded-full" style="width:0%; transition: width .5s ease"></div></div>
+    </div>
+    <ul id="cart-items" class="flex-1 overflow-y-auto px-6 py-4 space-y-4"></ul>
+    <div class="px-6 py-5 border-t border-brand-primary/10 space-y-3">
+      <div class="flex justify-between font-semibold"><span>Ara toplam</span><span id="cart-total">₺ 0</span></div>
+      <button id="checkout" type="button" class="btn w-full bg-brand-primary text-white px-8 py-4 rounded-pill font-semibold"><span class="slide bg-brand-accent"></span><span class="relative z-10">Ödemeye geç</span></button>
+      <p id="checkout-note" class="hidden text-sm bg-white rounded-2xl p-4">Bu bir örnek mağazadır, ödeme alınmaz. Gerçek ödeme ve kargo bağlantılı bir mağaza için <a href="/#iletisim" target="_top" class="text-brand-accent font-semibold underline">Orkeflow'a yazın</a>.</p>
+    </div>
+  </aside>
+
+  <script>
+    lucide.createIcons();
+    gsap.registerPlugin(ScrollTrigger);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tl = (n) => '₺ ' + n.toLocaleString('tr-TR');
+
+    const PRODUCTS = [
+      { id: 'lavanta', cat: 'sabun', name: 'Lavantalı zeytinyağı sabunu', note: '3 adet · 330 g', price: 249, img: '1600857544200-b2f666a9a2ec', tag: 'Çok satan' },
+      { id: 'set', cat: 'sabun', name: 'Doğal sabun seti', note: 'Kil, kömür, gül · 4 adet', price: 329, img: '1607006344380-b6775a0824a7' },
+      { id: 'zeytinyagi', cat: 'mutfak', name: 'Erken hasat zeytinyağı', note: 'Soğuk sıkım · 1 L', price: 420, img: '1474979266404-7eaacbcd87c5', tag: 'Yeni hasat' },
+      { id: 'bal', cat: 'mutfak', name: 'Kekik balı', note: 'Süzme · 850 g', price: 480, img: '1471943311424-646960669fbc' },
+      { id: 'serum', cat: 'bakim', name: 'Kekik ve argan yağı', note: 'Saç ve cilt · 50 ml', price: 289, img: '1608571423902-eed4a5ad8108' },
+      { id: 'yuz', cat: 'bakim', name: 'Yüz bakım yağı', note: 'Okaliptüs · 30 ml', price: 349, img: '1617897903246-719242758050' },
+      { id: 'mum', cat: 'ev', name: 'Soya mumu', note: 'Defne kokulu · 40 saat', price: 199, img: '1602874801007-bd458bb1b8b6' },
+      { id: 'losyon', cat: 'bakim', name: 'Vücut losyonu üçlüsü', note: 'Zeytin, lavanta, sade', price: 389, img: '1631729371254-42c2892f0e6e' },
+    ];
+    const EXTRA = { kutu: { id: 'kutu', name: 'Hediye kutusu', note: '3 sabun + yağ + mum', price: 899, img: '1607006344380-b6775a0824a7' } };
+    const FREE_SHIP = 500;
+
+    const grid = document.getElementById('grid');
+    grid.innerHTML = PRODUCTS.map((p) => `
+      <article class="product group rounded-[1.75rem] bg-white border border-brand-primary/10 overflow-hidden flex flex-col" data-cat="${p.cat}">
+        <div class="relative aspect-square overflow-hidden bg-brand-bg">
+          <img src="https://images.unsplash.com/photo-${p.img}?w=600&q=80" alt="${p.name}" class="w-full h-full object-cover" loading="lazy">
+          ${p.tag ? `<span class="absolute top-3 left-3 rounded-pill bg-white/90 text-brand-primary text-[0.7rem] font-mono uppercase tracking-wider px-3 py-1">${p.tag}</span>` : ''}
+        </div>
+        <div class="p-4 md:p-5 flex flex-col flex-1">
+          <h3 class="font-semibold text-brand-primary leading-snug">${p.name}</h3>
+          <p class="text-xs text-brand-text/50 mt-1">${p.note}</p>
+          <div class="mt-auto pt-4 flex items-center justify-between gap-2">
+            <span class="font-drama text-xl text-brand-primary">${tl(p.price)}</span>
+            <button type="button" class="add w-10 h-10 rounded-full bg-brand-primary text-white grid place-items-center hover:bg-brand-accent transition-colors" data-id="${p.id}" aria-label="${p.name} sepete ekle"><i data-lucide="plus" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+      </article>`).join('');
+    lucide.createIcons();
+
+    // Filter chips
+    document.querySelectorAll('.chip').forEach((chip) => chip.addEventListener('click', () => {
+      document.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      const f = chip.dataset.filter;
+      const shown = [];
+      document.querySelectorAll('.product').forEach((el) => {
+        const hide = f !== 'hepsi' && el.dataset.cat !== f;
+        el.classList.toggle('is-hidden', hide);
+        if (!hide) shown.push(el);
+      });
+      if (!reduce) gsap.fromTo(shown, { y: 20, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.06, duration: 0.45, ease: 'power3.out' });
+    }));
+
+    // Cart
+    const cart = new Map();
+    const find = (id) => PRODUCTS.find((p) => p.id === id) || EXTRA[id];
+    const drawer = document.getElementById('drawer');
+    const scrim = document.getElementById('scrim');
+    const setOpen = (open) => {
+      drawer.dataset.open = scrim.dataset.open = String(open);
+      drawer.setAttribute('aria-hidden', String(!open));
+    };
+    function render() {
+      let count = 0, total = 0;
+      const rows = [];
+      cart.forEach((qty, id) => {
+        const p = find(id); count += qty; total += qty * p.price;
+        rows.push(`<li class="flex gap-4 items-center">
+          <img src="https://images.unsplash.com/photo-${p.img}?w=160&q=70" alt="" class="w-16 h-16 rounded-2xl object-cover">
+          <div class="flex-1 min-w-0"><p class="font-semibold text-sm text-brand-primary truncate">${p.name}</p><p class="text-xs text-brand-text/50">${tl(p.price)}</p></div>
+          <div class="flex items-center gap-2"><button type="button" class="qty w-7 h-7 rounded-full border border-brand-primary/20" data-id="${id}" data-d="-1" aria-label="Azalt">−</button><span class="w-5 text-center text-sm">${qty}</span><button type="button" class="qty w-7 h-7 rounded-full border border-brand-primary/20" data-id="${id}" data-d="1" aria-label="Artır">+</button></div>
+        </li>`);
+      });
+      document.getElementById('cart-items').innerHTML = rows.length ? rows.join('') : '<li class="text-sm text-brand-text/50 py-10 text-center">Sepetiniz boş.</li>';
+      document.getElementById('cart-total').textContent = tl(total);
+      const countEl = document.getElementById('cart-count');
+      countEl.textContent = count;
+      const left = Math.max(0, FREE_SHIP - total);
+      document.getElementById('ship-text').innerHTML = left > 0 ? `Ücretsiz kargoya <strong>${tl(left)}</strong> kaldı.` : '<strong>Kargonuz bedava.</strong>';
+      document.getElementById('ship-bar').style.width = Math.min(100, (total / FREE_SHIP) * 100) + '%';
+    }
+    document.addEventListener('click', (e) => {
+      const add = e.target.closest('.add');
+      if (add) {
+        const id = add.dataset.id;
+        cart.set(id, (cart.get(id) || 0) + 1);
+        render();
+        const c = document.getElementById('cart-count');
+        c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
+        setOpen(true);
+      }
+      const q = e.target.closest('.qty');
+      if (q) {
+        const next = (cart.get(q.dataset.id) || 0) + Number(q.dataset.d);
+        if (next <= 0) cart.delete(q.dataset.id); else cart.set(q.dataset.id, next);
+        render();
+      }
+    });
+    document.getElementById('cart-btn').addEventListener('click', () => setOpen(true));
+    document.getElementById('close-cart').addEventListener('click', () => setOpen(false));
+    scrim.addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    document.getElementById('checkout').addEventListener('click', () => document.getElementById('checkout-note').classList.remove('hidden'));
+    document.getElementById('news-form').addEventListener('submit', (e) => { e.preventDefault(); document.getElementById('news-note').classList.remove('hidden'); });
+    render();
+
+    // Navbar
+    const navbar = document.getElementById('navbar');
+    new IntersectionObserver(([e]) => {
+      navbar.classList.toggle('navbar-top', e.isIntersecting);
+      navbar.classList.toggle('navbar-scrolled', !e.isIntersecting);
+    }, { threshold: 0.6 }).observe(document.getElementById('hero'));
+
+    const ctx = gsap.context(() => {
+      if (reduce) return;
+      gsap.timeline({ defaults: { ease: 'power3.out' } })
+        .from('.hero-in', { y: 30, opacity: 0, stagger: 0.08, duration: 0.8 })
+        .from('.hero-img', { y: 40, opacity: 0, scale: 0.96, stagger: 0.15, duration: 0.9 }, 0.2);
+      gsap.from('.product', { y: 50, opacity: 0, stagger: 0.08, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: '#magaza', start: 'top 80%' } });
+      gsap.from('.philosophy-word', { y: '100%', opacity: 0, stagger: 0.08, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: '.philosophy-section', start: 'top 70%' } });
+      gsap.from('.step', { y: 40, opacity: 0, stagger: 0.15, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: '.step', start: 'top 85%' } });
+    });
+  </script>
+</body>
+</html>
