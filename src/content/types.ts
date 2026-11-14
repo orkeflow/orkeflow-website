@@ -6,7 +6,8 @@ export type ServiceSlug =
   | "is-akisi-otomasyonu"
   | "entegrasyonlar"
   | "raporlama"
-  | "surec-danismanligi";
+  | "surec-danismanligi"
+  | "web-sitesi-olusturma";
 
 export type ScenarioSlug =
   | "satis-ve-crm"

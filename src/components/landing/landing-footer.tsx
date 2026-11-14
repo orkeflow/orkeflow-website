@@ -80,6 +80,11 @@ export function LandingFooter() {
                   Raporlama & Analiz
                 </a>
               </li>
+              <li>
+                <a href="#ornek-siteler" className="hover:text-[#E6531D] transition-colors">
+                  Web Sitesi Oluşturma
+                </a>
+              </li>
             </ul>
           </div>
 

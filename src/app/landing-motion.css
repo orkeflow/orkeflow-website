@@ -230,22 +230,31 @@
   display: inline-block;
 }
 
-/* ---------- Tech logo marquee ---------- */
-.marquee {
-  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+/* ---------- Example site preview (browser cross-fade) ---------- */
+.site-preview-slide {
+  opacity: 0;
+  animation: site-preview calc(var(--n) * 4s) ease-in-out infinite;
+  animation-delay: calc(var(--i) * 4s);
 }
 
-.marquee-track {
-  animation: marquee 30s linear infinite;
+.site-preview-slide:first-child {
+  opacity: 1;
 }
 
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
+@keyframes site-preview {
+  0% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  4%,
+  25% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  29%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
   }
 }
 
@@ -369,7 +378,7 @@
 
 /* ---------- Reduced motion: everything settles, loops stop ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track,
+  .site-preview-slide,
   .flow-link,
   .flow-pulse,
   .flow-halo,
@@ -385,6 +394,10 @@
   .flow-pulse,
   .flow-halo,
   .mini-flow-spark {
+    opacity: 0;
+  }
+
+  .site-preview-slide:not(:first-child) {
     opacity: 0;
   }
 

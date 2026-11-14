@@ -18,6 +18,7 @@ const needs: { need: string; service: ServiceSlug }[] = [
   { need: "Bir iş, bir kişiden diğerine geçerken hatırlatmalarla ilerliyor.", service: "is-akisi-otomasyonu" },
   { need: "Aynı bilgiyi birkaç farklı araca elle giriyoruz.", service: "entegrasyonlar" },
   { need: "Her hafta veya ay aynı raporu baştan hazırlıyoruz.", service: "raporlama" },
+  { need: "Web sitemiz yok ya da eski; müşteri bizi internette bulamıyor.", service: "web-sitesi-olusturma" },
   { need: "Neyi otomatikleştireceğimizden henüz emin değiliz.", service: "surec-danismanligi" },
 ];
 
@@ -26,7 +27,7 @@ export default function ServicesPage() {
     <>
       <PageHead
         crumbs={[{ name: "Hizmetler", path: "/hizmetler" }]}
-        title="Tekrar eden işi doğru yere bağlayan beş hizmet"
+        title="Tekrar eden işi doğru yere bağlayan altı hizmet"
         lead="Her proje, hangi işin otomatikleşeceğini ve hangisinin insanda kalacağını birlikte belirlemekle başlar. Kapsam ihtiyaca göre çıkarılır; sabit paket veya fiyat listesi yoktur."
       />
 

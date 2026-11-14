@@ -5,6 +5,7 @@ import { CtaBand } from "@/components/cta-band";
 import { CtaLink } from "@/components/cta-link";
 import { Faq } from "@/components/faq";
 import { ScenarioRoutes } from "@/components/scenario-routes";
+import { SampleSites } from "@/components/landing/sample-sites";
 import { TrackView } from "@/components/track-view";
 import { ArrowRight } from "@/components/icons";
 import { getService, services } from "@/content/services";
@@ -127,6 +128,24 @@ export default async function ServicePage({ params }: PageProps<"/hizmetler/[slu
           </ul>
         </div>
       </section>
+
+      {service.slug === "web-sitesi-olusturma" ? (
+        <section aria-labelledby="ornek-siteler-baslik" className="section border-t border-rule">
+          <div className="shell">
+            <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
+              <h2 id="ornek-siteler-baslik" className="t-h2 lg:col-span-6">
+                Örnek siteler
+              </h2>
+              <p className="measure text-mute lg:col-span-5 lg:col-start-8">
+                Dört farklı sektör için hazırladığımız örnekler. Her biri yeni sekmede açılır.
+              </p>
+            </div>
+            <div className="mt-12">
+              <SampleSites tone="dark" />
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {/* Human approval + integrations note */}
       <section aria-labelledby="onay-baslik" className="border-y border-rule">

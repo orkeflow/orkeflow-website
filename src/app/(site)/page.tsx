@@ -13,7 +13,9 @@ import { LandingLeadForm } from "@/components/landing/lead-form";
 import { WhatsAppFloat } from "@/components/landing/whatsapp-float";
 import { Reveal } from "@/components/landing/reveal";
 import { FlowField } from "@/components/landing/flow-field";
-import { LogoMarquee } from "@/components/landing/logo-marquee";
+import { LiveSystem } from "@/components/landing/live-system";
+import { SitePreview } from "@/components/landing/site-preview";
+import { SampleSites } from "@/components/landing/sample-sites";
 import { ProcessTimeline } from "@/components/landing/process-timeline";
 import { MiniFlow } from "@/components/landing/mini-flow";
 
@@ -162,15 +164,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ========== 2. TECH LOGO STRIP ========== */}
-      <section className="border-y border-[#111111]/10 py-10 bg-[#FAF8F5]">
-        <div className="mx-auto max-w-6xl px-6 text-center">
-          <p className="mb-6 font-medium text-xs uppercase tracking-[0.25em] text-[#111111]/45">
-            Kullandığımız Teknolojiler
-          </p>
-          <LogoMarquee />
-        </div>
-      </section>
+      {/* ========== 2. ŞU AN CANLIDA ========== */}
+      <LiveSystem />
 
       {/* ========== 3. FEATURES / HİZMETLERİMİZ ========== */}
       <section id="hizmetler" className="py-24 px-6 bg-[#F5F3EE]">
@@ -186,7 +181,7 @@ export default function HomePage() {
             tasarlar ve yapay zekâyla çalışan sistemlere dönüştürürüz.
           </Reveal>
 
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2">
             {/* Card 1: Diagnostic Shuffler */}
             <Reveal delay={0} className="flex min-h-[340px] flex-col justify-between rounded-2xl border border-[#111111]/10 bg-white p-6 shadow-xs hover:shadow-md transition-shadow">
               <DiagnosticShuffler />
@@ -225,7 +220,38 @@ export default function HomePage() {
                 </p>
               </div>
             </Reveal>
+
+            {/* Card 4: Site Preview */}
+            <Reveal delay={110} className="flex min-h-[340px] flex-col justify-between gap-6 rounded-2xl border border-[#111111]/10 bg-white p-6 shadow-xs hover:shadow-md transition-shadow">
+              <SitePreview />
+              <div>
+                <h3 className="mb-1.5 font-semibold text-xl text-[#111111]">
+                  Web Sitesi Oluşturma
+                </h3>
+                <p className="text-sm text-[#111111]/70 leading-relaxed">
+                  İşinizi anlatan, hızlı açılan ve müşteriyi WhatsApp&apos;a ya da forma yönlendiren modern web siteleri kuruyoruz.{" "}
+                  <a href="#ornek-siteler" className="font-semibold text-[#E6531D] hover:underline">Örneklere bakın</a>
+                </p>
+              </div>
+            </Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* ========== 3b. ÖRNEK WEB SİTELERİ ========== */}
+      <section id="ornek-siteler" className="py-24 px-6 bg-[#FAF8F5] border-t border-[#111111]/10">
+        <div className="mx-auto max-w-6xl">
+          <Reveal as="span" className="mb-3 block font-medium text-xs uppercase tracking-[0.25em] text-[#E6531D]">
+            Örnek Web Siteleri
+          </Reveal>
+          <Reveal as="h2" delay={80} className="mb-4 font-semibold text-3xl md:text-5xl tracking-tight text-[#111111]">
+            Kurduğumuz siteler <span className="text-[#E6531D]">nasıl görünür?</span>
+          </Reveal>
+          <Reveal as="p" delay={160} className="mb-14 max-w-xl text-[#111111]/70 leading-relaxed">
+            Dört farklı sektör için hazırladığımız örnekler. Açın, gezin, sepete ürün ekleyin; her biri
+            telefonda da aynı özenle çalışır.
+          </Reveal>
+          <SampleSites />
         </div>
       </section>
 

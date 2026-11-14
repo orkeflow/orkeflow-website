@@ -342,6 +342,79 @@ export const services: Service[] = [
       },
     ],
   },
+  {
+    slug: "web-sitesi-olusturma",
+    name: "Web sitesi oluşturma",
+    summary:
+      "İşinizi anlatan, telefonda hızlı açılan ve ziyaretçiyi WhatsApp'a, forma ya da sepete yönlendiren modern web siteleri kuruyoruz.",
+    usage:
+      "İşletmenin ürünlerini ve hizmetlerini tek sayfada anlatır, gelen talepleri form veya WhatsApp üzerinden ekibe iletir.",
+    pipe: { input: "Ziyaretçi", output: "Form, WhatsApp mesajı veya sipariş" },
+    forWhom: [
+      "Web sitesi hiç olmayan ya da yıllardır güncellenmemiş işletmeler",
+      "Müşterisi onu internette arayıp bulamayan yerel işletmeler ve toptancılar",
+      "Ürünlerini kendi sitesinden satmak isteyen küçük markalar",
+    ],
+    problems: [
+      "Müşteri işletmeyi internette arıyor, güncel bir bilgiye ulaşamıyor.",
+      "Mevcut site telefonda yavaş açılıyor veya bozuk görünüyor.",
+      "Siteden gelen talepler bir e-posta kutusunda kayboluyor.",
+      "Ürün listesi ve fiyatlar her değiştiğinde birinin elle güncellemesi gerekiyor.",
+    ],
+    examples: [
+      {
+        input: "Ziyaretçi siteden teklif formunu doldurur.",
+        process: "Form bilgileri kontrol edilir ve doğru kişiye yönlendirilir.",
+        output: "Satış ekibine bildirim, ziyaretçiye otomatik teşekkür mesajı.",
+      },
+      {
+        input: "Müşteri sitedeki WhatsApp düğmesine basar.",
+        process: "Hangi sayfadan geldiği bilgisiyle hazır bir mesaj açılır.",
+        output: "Ekibin WhatsApp hattına konusu belli bir konuşma düşer.",
+      },
+      {
+        input: "E-ticaret sitesinde sipariş verilir.",
+        process: "Sipariş, stok ve kargo bilgisi ilgili araçlara aktarılır.",
+        output: "Müşteriye sipariş onayı, ekibe hazırlanacak sipariş listesi.",
+      },
+    ],
+    humanApproval: {
+      intro:
+        "Site sizin adınıza konuşur; bu yüzden yayına çıkmadan önce her metni ve görseli siz onaylarsınız.",
+      points: [
+        "Tasarım taslağı ve metinler yayın öncesi onayınıza sunulur.",
+        "Fiyat, kampanya ve iletişim bilgileri sizin verdiğiniz bilgiyle yazılır.",
+        "Yayından sonraki büyük değişiklikler de onayınızla canlıya alınır.",
+      ],
+    },
+    deliverables: [
+      { title: "Tasarım", text: "İşletmenize ve sektörünüze uygun, telefona öncelik veren sayfa tasarımı." },
+      { title: "Site", text: "Hızlı açılan, arama motorlarının okuyabildiği canlı web sitesi." },
+      { title: "Talep akışı", text: "Form, WhatsApp veya sepetten gelen talebin ekibe ulaşma yolu." },
+      { title: "Devir", text: "Alan adı, barındırma ve içerik güncelleme bilgileriyle teslim." },
+    ],
+    relatedScenarios: ["e-ticaret", "satis-ve-crm"],
+    faqs: [
+      {
+        question: "Alan adı ve barındırma kimin adına olur?",
+        answer:
+          "Sizin adınıza. Site ve alan adı işletmenizin mülküdür; teslimde tüm erişim bilgileri size verilir.",
+        topic: "web-sitesi-olusturma",
+      },
+      {
+        question: "Mevcut sitemizi yenileyebilir misiniz?",
+        answer:
+          "Evet. Mevcut içerik ve alan adı korunarak yeni tasarıma taşınabilir; nelerin taşınacağı keşifte birlikte belirlenir.",
+        topic: "web-sitesi-olusturma",
+      },
+      {
+        question: "Siteyi otomasyonlarla birlikte kurabilir misiniz?",
+        answer:
+          "Evet. Siteden gelen talepler, siparişler ve mesajlar mevcut araçlarınıza veya bir yapay zekâ asistanına bağlanabilir.",
+        topic: "web-sitesi-olusturma",
+      },
+    ],
+  },
 ];
 
 export const serviceOptions: { value: ServiceSlug | "emin-degilim"; label: string }[] = [
