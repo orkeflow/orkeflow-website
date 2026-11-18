@@ -65,40 +65,40 @@ export function LandingNavbar() {
 
           {/* Nav links (desktop) */}
           <div className="hidden md:flex items-center gap-8">
-            <a
+            <Link
               href="/#hizmetler"
               className={`text-sm font-medium transition-colors hover:text-[#E6531D] ${
                 scrolled ? "text-[#111111]/75" : "text-white/80 hover:text-white"
               }`}
             >
               Hizmetler
-            </a>
-            <a
+            </Link>
+            <Link
               href="/#nasil-calisir"
               className={`text-sm font-medium transition-colors hover:text-[#E6531D] ${
                 scrolled ? "text-[#111111]/75" : "text-white/80 hover:text-white"
               }`}
             >
               Nasıl Çalışır
-            </a>
-            <a
+            </Link>
+            <Link
               href="/#hakkimizda"
               className={`text-sm font-medium transition-colors hover:text-[#E6531D] ${
                 scrolled ? "text-[#111111]/75" : "text-white/80 hover:text-white"
               }`}
             >
               Hakkımızda
-            </a>
+            </Link>
           </div>
 
           {/* CTA + Mobile toggle */}
           <div className="flex items-center gap-2.5">
-            <a
+            <Link
               href="/#iletisim"
               className="inline-flex items-center rounded-full bg-[#E6531D] px-5 py-2.5 text-xs md:text-sm font-semibold text-white shadow-md shadow-[#E6531D]/30 transition-transform hover:scale-105"
             >
               Ücretsiz Danışmanlık Al
-            </a>
+            </Link>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
@@ -128,34 +128,34 @@ export function LandingNavbar() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
-          <a
+          <Link
             href="/#hizmetler"
             onClick={closeMenu}
             className="text-2xl font-semibold tracking-tight hover:text-[#E6531D] transition-colors"
           >
             Hizmetler
-          </a>
-          <a
+          </Link>
+          <Link
             href="/#nasil-calisir"
             onClick={closeMenu}
             className="text-2xl font-semibold tracking-tight hover:text-[#E6531D] transition-colors"
           >
             Nasıl Çalışır
-          </a>
-          <a
+          </Link>
+          <Link
             href="/#hakkimizda"
             onClick={closeMenu}
             className="text-2xl font-semibold tracking-tight hover:text-[#E6531D] transition-colors"
           >
             Hakkımızda
-          </a>
-          <a
+          </Link>
+          <Link
             href="/#iletisim"
             onClick={closeMenu}
             className="mt-4 rounded-full bg-[#E6531D] px-8 py-4 text-base font-semibold text-white shadow-xl"
           >
             Ücretsiz Danışmanlık Al
-          </a>
+          </Link>
         </div>
       )}
     </>
