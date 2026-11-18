@@ -48,7 +48,7 @@ export function Faq({ items, headingLevel = 3 }: { items: FaqItem[]; headingLeve
             </Heading>
             <div id={panelId} role="region" aria-labelledby={buttonId} className="faq__panel">
               <div className="faq__inner">
-                <p className="measure pb-7 text-[#c4d0e0]">{item.answer}</p>
+                <p className="measure pb-7 text-soft">{item.answer}</p>
               </div>
             </div>
           </div>

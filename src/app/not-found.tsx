@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 // Unmatched URLs render under the root layout only, so this page brings the same chrome as the (site) layout.
 export default function NotFound() {
   return (
-    <>
+    <div className="site-theme">
       <Link
         href="#icerik"
         className="sr-only-focusable fixed left-4 top-3 z-[60] rounded-full bg-[#E6531D] px-5 py-3 font-medium text-white"
@@ -26,6 +26,6 @@ export default function NotFound() {
       </main>
       <LandingFooter />
       <ConsentBanner />
-    </>
+    </div>
   );
 }

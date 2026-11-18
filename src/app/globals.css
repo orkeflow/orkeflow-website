@@ -1,6 +1,7 @@
 @import "tailwindcss" source("..");
 @import "./components.css";
 @import "./landing-motion.css";
+@import "./site-theme.css";
 
 /* ------------------------------------------------------------------
    Orkeflow design tokens (prd.md §5). Every colour on the site comes
@@ -19,6 +20,8 @@
   --color-rule: #253247;
   --color-field: #52647f;
   --color-danger: #ff8f8f;
+  --color-soft: #c4d0e0;
+  --color-prose: #c9d4e3;
 
   --font-sans: 'Barlow', "Bahnschrift", "Segoe UI", system-ui, sans-serif;
   --font-cond: 'Barlow', "Bahnschrift SemiCondensed", 'Barlow', sans-serif;
@@ -27,6 +30,12 @@
 }
 
 :root {
+  --scrollbar-thumb: #2e3d55;
+  --tag-border: #3a2f66;
+  --tag-text: #c8b3ff;
+  --tag-bg: #120f2a;
+  --field-hover: #6d7f9b;
+  --error-bg: #1c1220;
   --gutter: 20px;
   --section-space: clamp(4.5rem, 2.75rem + 5.5vw, 8.5rem);
   --header-h: 68px;
@@ -53,7 +62,7 @@
     background-color: var(--color-night);
     color: var(--color-ink);
     color-scheme: dark;
-    scrollbar-color: #2e3d55 var(--color-night);
+    scrollbar-color: var(--scrollbar-thumb) var(--color-night);
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: calc(var(--header-h) + 16px);
   }
@@ -164,7 +173,7 @@
   .t-lead {
     font-size: clamp(1.125rem, 1.04rem + 0.3vw, 1.3rem);
     line-height: 1.5;
-    color: #c4d0e0;
+    color: var(--color-soft);
   }
 
   .t-label {
@@ -204,7 +213,7 @@
 
   .prose-flow p,
   .prose-flow li {
-    color: #c9d4e3;
+    color: var(--color-prose);
   }
 
   .prose-flow ul,
@@ -393,13 +402,13 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.2rem 0.65rem 0.25rem;
-    border: 1px solid #3a2f66;
+    border: 1px solid var(--tag-border);
     border-radius: 999px;
     font-family: var(--font-cond);
     font-size: 0.875rem;
     font-weight: 500;
-    color: #c8b3ff;
-    background-color: #120f2a;
+    color: var(--tag-text);
+    background-color: var(--tag-bg);
   }
 
   /* Form fields */
@@ -429,7 +438,7 @@
   }
 
   .field-input:hover {
-    border-color: #6d7f9b;
+    border-color: var(--field-hover);
   }
 
   .field-input:focus-visible {

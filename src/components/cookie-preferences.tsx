@@ -9,7 +9,7 @@ export function CookiePreferences() {
 
   if (!analyticsEnabled) {
     return (
-      <div className="note text-[0.98rem] text-[#c4d0e0]">
+      <div className="note text-[0.98rem] text-soft">
         <p className="font-medium text-ink">Ölçüm: kapalı</p>
         <p className="mt-2">
           Sitede şu anda bir ölçüm aracı etkin değil, bu yüzden verilecek bir tercih yok. Bir ölçüm aracı
@@ -23,7 +23,7 @@ export function CookiePreferences() {
     consent === "granted" ? "Kabul ettiniz" : consent === "denied" ? "Reddettiniz" : "Henüz bir seçim yapmadınız";
 
   return (
-    <div className="note text-[0.98rem] text-[#c4d0e0]">
+    <div className="note text-[0.98rem] text-soft">
       <p className="font-medium text-ink">Ölçüm çerezleri</p>
       <p className="mt-2" role="status" aria-live="polite">
         Mevcut tercihiniz: {consent === undefined ? "yükleniyor" : label}.

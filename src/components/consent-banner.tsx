@@ -26,7 +26,7 @@ export function ConsentBanner() {
       className="fixed inset-x-0 bottom-0 z-40 border-t border-rule bg-surface"
     >
       <div className="shell flex flex-col gap-4 py-5 md:flex-row md:items-center md:justify-between">
-        <p className="max-w-[70ch] text-[0.98rem] text-[#c4d0e0]">
+        <p className="max-w-[70ch] text-[0.98rem] text-soft">
           Siteyi nasıl kullandığınızı anlamak için ölçüm çerezi kullanmak istiyoruz. Ad, e-posta veya form
           içeriği ölçüme gönderilmez.{" "}
           <Link href="/cerezler" className="link-quiet">

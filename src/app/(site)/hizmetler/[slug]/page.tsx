@@ -71,7 +71,7 @@ export default async function ServicePage({ params }: PageProps<"/hizmetler/[slu
             <h2 className="t-h2">Çözdüğü tekrar eden işler</h2>
             <ul className="mt-6 border-t border-rule">
               {service.problems.map((problem) => (
-                <li key={problem} className="flex gap-4 border-b border-rule py-4 text-[#c4d0e0]">
+                <li key={problem} className="flex gap-4 border-b border-rule py-4 text-soft">
                   <span aria-hidden="true" className="ring stage-in mt-[0.55rem]" />
                   {problem}
                 </li>
@@ -155,19 +155,19 @@ export default async function ServicePage({ params }: PageProps<"/hizmetler/[slu
               <h2 id="onay-baslik" className="t-h2 max-w-[18ch]">
                 İnsan onayı nerede gerekir?
               </h2>
-              <p className="measure mt-6 text-[#c4d0e0]">{service.humanApproval.intro}</p>
+              <p className="measure mt-6 text-soft">{service.humanApproval.intro}</p>
             </div>
           </div>
           <div className="control-points">
             <ul>
               {service.humanApproval.points.map((point) => (
-                <li key={point} className="control-points__item flex gap-4 text-[#c4d0e0]">
+                <li key={point} className="control-points__item flex gap-4 text-soft">
                   <span aria-hidden="true" className="ring stage-agent mt-[0.55rem]" />
                   {point}
                 </li>
               ))}
             </ul>
-            <p className="note mt-6 text-[0.98rem] text-[#c4d0e0]">
+            <p className="note mt-6 text-[0.98rem] text-soft">
               <strong className="font-medium text-ink">Entegrasyonlar keşifte doğrulanır.</strong> Kullandığınız
               araçlara nasıl bağlanılacağı, araçların erişim seçeneklerine bakılarak proje başlamadan önce
               kontrol edilir. Bir araçtan söz etmek, hazır bir bağlantı olduğu anlamına gelmez.

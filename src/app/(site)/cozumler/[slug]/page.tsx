@@ -107,16 +107,16 @@ export default async function ScenarioPage({ params }: PageProps<"/cozumler/[slu
 
       <section aria-label="Senaryonun akışı" className="section pt-12 lg:pt-16">
         <div className="shell">
-          <p className="note mb-14 max-w-[70ch] text-[0.98rem] text-[#c4d0e0]">
+          <p className="note mb-14 max-w-[70ch] text-[0.98rem] text-soft">
             Bu bir örnek senaryodur; gerçek bir müşteri projesini veya sonucunu anlatmaz. Kendi sürecinizde
             adımlar, araçlar ve onay noktaları keşif aşamasında birlikte belirlenir.
           </p>
           <ol className="scenario-stages">
             <Stage name="Mevcut problem" tone="in">
-              <p className="measure text-[#c4d0e0]">{scenario.problem}</p>
+              <p className="measure text-soft">{scenario.problem}</p>
             </Stage>
             <Stage name="Tetikleyici" tone="in">
-              <p className="measure text-[#c4d0e0]">{scenario.trigger}</p>
+              <p className="measure text-soft">{scenario.trigger}</p>
             </Stage>
             <Stage name="Veri akışı" tone="process">
               <ol className="border-t border-rule">
@@ -134,13 +134,13 @@ export default async function ScenarioPage({ params }: PageProps<"/cozumler/[slu
               </ol>
             </Stage>
             <Stage name="Ajan değerlendirmesi" tone="agent">
-              <p className="measure text-[#c4d0e0]">{scenario.agentEvaluation}</p>
+              <p className="measure text-soft">{scenario.agentEvaluation}</p>
             </Stage>
             <Stage name="İnsan onayı" tone="agent">
-              <p className="measure text-[#c4d0e0]">{scenario.humanApproval}</p>
+              <p className="measure text-soft">{scenario.humanApproval}</p>
             </Stage>
             <Stage name="Aksiyon" tone="agent">
-              <p className="measure text-[#c4d0e0]">{scenario.action}</p>
+              <p className="measure text-soft">{scenario.action}</p>
             </Stage>
             <Stage name="Beklenen işleyiş" tone="agent">
               <ul className="prose-flow measure">

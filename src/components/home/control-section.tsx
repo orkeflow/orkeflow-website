@@ -9,7 +9,7 @@ export function ControlSection() {
             <h2 id="kontrol-baslik" className="t-h2 max-w-[16ch]">
               Ajan önerir. Onay sizin ekibinizde kalır.
             </h2>
-            <p className="measure mt-6 text-[#c4d0e0]">
+            <p className="measure mt-6 text-soft">
               Neyin otomatik ilerlediği, neyin bir insanı beklediği ve bir şey ters gittiğinde ne olacağı
               baştan yazılır.
             </p>

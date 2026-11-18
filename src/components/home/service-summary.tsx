@@ -32,7 +32,7 @@ export function ServiceSummary() {
                   <h3 className="text-[clamp(1.5rem,1.2rem+0.9vw,2rem)] font-medium leading-tight tracking-[-0.015em] text-ink transition-colors duration-200 group-hover:text-cyan">
                     {service.name}
                   </h3>
-                  <p className="measure mt-3 text-[#c4d0e0]">{service.usage}</p>
+                  <p className="measure mt-3 text-soft">{service.usage}</p>
                 </div>
                 <span
                   aria-hidden="true"

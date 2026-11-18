@@ -14,7 +14,7 @@ const tones = {
   },
   dark: {
     card: "border-rule bg-surface hover:border-[#E6531D]/50",
-    bar: "border-rule bg-[#0b1324]",
+    bar: "border-rule bg-deep",
     dot: "bg-white/15",
     url: "bg-white/5 text-white/40",
     name: "text-ink",

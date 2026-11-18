@@ -45,7 +45,7 @@ export function ScenarioRoutes({ items, headingLevel = 3 }: { items: Scenario[];
             </p>
           </div>
           <div className="scenario-row__body">
-            <p className="measure text-[#c4d0e0]">{scenario.summary}</p>
+            <p className="measure text-soft">{scenario.summary}</p>
             <div className="mt-6">
               <ScenarioChain steps={scenario.chain} />
             </div>

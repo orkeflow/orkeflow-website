@@ -131,7 +131,7 @@
     font-family: var(--font-cond);
     font-size: 0.9375rem;
     font-weight: 500;
-    color: #c8b3ff;
+    color: var(--tag-text);
   }
 
   .board__head,
@@ -304,7 +304,7 @@
   }
 
   .board__row[data-state="done"] .board__detail {
-    color: #c4d0e0;
+    color: var(--color-soft);
   }
 
   @media (min-width: 768px) {
@@ -430,7 +430,7 @@
     display: flex;
     align-items: baseline;
     gap: 0.85rem;
-    color: #c4d0e0;
+    color: var(--color-soft);
   }
 
   .route__ring {
@@ -727,7 +727,7 @@
     border: 1px solid var(--color-field);
     border-radius: 999px;
     font-size: 0.975rem;
-    color: #c4d0e0;
+    color: var(--color-soft);
     cursor: pointer;
     transition: border-color 160ms var(--ease-out-expo), background-color 160ms, color 160ms;
   }
@@ -770,7 +770,7 @@
   }
 
   .compare td {
-    color: #c9d4e3;
+    color: var(--color-prose);
   }
 
   .note {
@@ -824,7 +824,7 @@
     padding: 1rem 1.25rem;
     border: 1px solid var(--color-danger);
     border-radius: 6px;
-    background-color: #1c1220;
+    background-color: var(--error-bg);
   }
 
   .error-summary:focus-visible {

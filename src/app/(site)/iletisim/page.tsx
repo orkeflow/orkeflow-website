@@ -61,7 +61,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/iletisim
 
               <div className="border-t border-rule pt-8">
                 <h2 className="t-h3">Verileriniz</h2>
-                <p className="mt-3 text-[0.98rem] text-[#c4d0e0]">
+                <p className="mt-3 text-[0.98rem] text-soft">
                   Bu formla paylaştığınız bilgiler yalnızca proje talebinize yanıt vermek için kullanılır ve ölçüm
                   araçlarına gönderilmez. Parola, erişim anahtarı veya müşterilerinize ait kişisel veri yazmayın.
                 </p>

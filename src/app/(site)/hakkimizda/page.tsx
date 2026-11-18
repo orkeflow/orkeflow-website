@@ -29,12 +29,12 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
-            <p className="measure text-[#c4d0e0]">
+            <p className="measure text-soft">
               Orkeflow amblemi, aynı merkezin etrafında birbirini izleyen üç koldan oluşur. Her kol, bir öncekinin
               bıraktığı yerden devam eder: bilgi akışa girer, işlenir ve sonuç bir sonraki adıma geçer. Turuncu bu
               hareketi, grafit ise akışı yönlendiren kontrolü taşır.
             </p>
-            <p className="measure mt-5 text-[#c4d0e0]">
+            <p className="measure mt-5 text-soft">
               Ajanın akışın içinde, ama tek başına değil durması da bu yüzden. İşlerimizde ajan bir öneri hazırlar;
               karar ve onay, süreci yürüten ekipte kalır.
             </p>
@@ -54,7 +54,7 @@ export default function AboutPage() {
                   <span aria-hidden="true" className="ring stage-in mt-[0.55rem]" />
                   {principle.title}
                 </dt>
-                <dd className="measure text-[#c4d0e0] lg:col-span-7 lg:col-start-6">{principle.text}</dd>
+                <dd className="measure text-soft lg:col-span-7 lg:col-start-6">{principle.text}</dd>
               </div>
             ))}
           </dl>
@@ -86,7 +86,7 @@ export default function AboutPage() {
             Neden burada müşteri logosu yok?
           </h2>
           <div className="lg:col-span-6 lg:col-start-7">
-            <p className="measure text-[#c4d0e0]">
+            <p className="measure text-soft">
               Yayımlamaya izin verilmiş bir müşteri çalışmamız olduğunda burada paylaşacağız. O zamana kadar
               referans, rakam veya logo göstermek yerine nasıl çalıştığımızı ve hangi işlere uygun olduğumuzu
               açıkça anlatmayı tercih ediyoruz.

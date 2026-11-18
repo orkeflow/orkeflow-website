@@ -21,7 +21,7 @@ export function ArticleList({ items, headingLevel = 2 }: { items: Article[]; hea
               <Heading className="text-[clamp(1.4rem,1.15rem+0.8vw,1.85rem)] font-medium leading-tight tracking-[-0.015em] text-ink transition-colors group-hover:text-cyan">
                 {article.title}
               </Heading>
-              <p className="measure mt-3 text-[#c4d0e0]">{article.summary}</p>
+              <p className="measure mt-3 text-soft">{article.summary}</p>
             </div>
             <div aria-hidden="true" className="hidden justify-end lg:col-span-2 lg:flex lg:pt-1.5">
               <span className="inline-flex size-12 items-center justify-center rounded-full border border-field text-ink transition-colors group-hover:border-cyan group-hover:text-cyan">

@@ -32,22 +32,22 @@ export function LandingFooter() {
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <a href="#hizmetler" className="hover:text-[#E6531D] transition-colors">
+                <a href="/#hizmetler" className="hover:text-[#E6531D] transition-colors">
                   Hizmetler
                 </a>
               </li>
               <li>
-                <a href="#nasil-calisir" className="hover:text-[#E6531D] transition-colors">
+                <a href="/#nasil-calisir" className="hover:text-[#E6531D] transition-colors">
                   Nasıl Çalışır
                 </a>
               </li>
               <li>
-                <a href="#hakkimizda" className="hover:text-[#E6531D] transition-colors">
+                <a href="/#hakkimizda" className="hover:text-[#E6531D] transition-colors">
                   Hakkımızda
                 </a>
               </li>
               <li>
-                <a href="#iletisim" className="hover:text-[#E6531D] transition-colors">
+                <a href="/#iletisim" className="hover:text-[#E6531D] transition-colors">
                   İletişim & Teklif
                 </a>
               </li>
@@ -61,27 +61,27 @@ export function LandingFooter() {
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <a href="#hizmetler" className="hover:text-[#E6531D] transition-colors">
+                <a href="/#hizmetler" className="hover:text-[#E6531D] transition-colors">
                   Yapay Zekâ Ajanları
                 </a>
               </li>
               <li>
-                <a href="#hizmetler" className="hover:text-[#E6531D] transition-colors">
+                <a href="/#hizmetler" className="hover:text-[#E6531D] transition-colors">
                   İş Akışı Otomasyonu
                 </a>
               </li>
               <li>
-                <a href="#hizmetler" className="hover:text-[#E6531D] transition-colors">
+                <a href="/#hizmetler" className="hover:text-[#E6531D] transition-colors">
                   Sistem Entegrasyonu
                 </a>
               </li>
               <li>
-                <a href="#hizmetler" className="hover:text-[#E6531D] transition-colors">
+                <a href="/#hizmetler" className="hover:text-[#E6531D] transition-colors">
                   Raporlama & Analiz
                 </a>
               </li>
               <li>
-                <a href="#ornek-siteler" className="hover:text-[#E6531D] transition-colors">
+                <a href="/#ornek-siteler" className="hover:text-[#E6531D] transition-colors">
                   Web Sitesi Oluşturma
                 </a>
               </li>

@@ -34,12 +34,12 @@ export default function ApproachPage() {
             Süre ve fiyat neden en başta verilmiyor?
           </h2>
           <div className="lg:col-span-6 lg:col-start-7">
-            <p className="measure text-[#c4d0e0]">
+            <p className="measure text-soft">
               Bir akışın ne kadar sürede kurulacağı; bağlanacak araçlara, istisnaların sayısına ve onay adımlarına
               bağlıdır. Bunlar keşif aşamasında netleşir. Kapsamı görmeden verilen bir süre veya fiyat, ya gereğinden
               yüksek olur ya da proje ilerledikçe değişir.
             </p>
-            <p className="measure mt-5 text-[#c4d0e0]">
+            <p className="measure mt-5 text-soft">
               Bu yüzden keşiften sonra kapsamı, gereken erişimleri ve pilot için başarı ölçütünü yazılı olarak
               paylaşırız. Süre ve maliyet bu yazılı kapsam üzerinden konuşulur.
             </p>

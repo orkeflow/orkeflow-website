@@ -52,7 +52,7 @@ export default function ServicesPage() {
                     href={`/hizmetler/${service.slug}`}
                     className="group grid gap-3 py-7 no-underline lg:grid-cols-12 lg:items-center lg:gap-8"
                   >
-                    <span className="text-[1.125rem] text-[#c4d0e0] lg:col-span-6">{row.need}</span>
+                    <span className="text-[1.125rem] text-soft lg:col-span-6">{row.need}</span>
                     <span aria-hidden="true" className="hidden items-center lg:col-span-2 lg:flex">
                       <span className="ring stage-in" />
                       <span className="h-px flex-1 bg-rule transition-colors duration-200 group-hover:bg-blue" />
@@ -91,7 +91,7 @@ export default function ServicesPage() {
                     {service.name}
                   </Link>
                 </h3>
-                <p className="measure mt-4 text-[#c4d0e0]">{service.summary}</p>
+                <p className="measure mt-4 text-soft">{service.summary}</p>
                 <h4 className="t-label mt-6">Kimler için</h4>
                 <ul className="prose-flow mt-2 measure text-[0.98rem]">
                   {service.forWhom.slice(0, 2).map((item) => (

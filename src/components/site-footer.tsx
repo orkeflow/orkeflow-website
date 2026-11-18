@@ -12,7 +12,7 @@ function FooterColumn({ title, links }: { title: string; links: readonly { href:
           <li key={link.href}>
             <Link
               href={link.href}
-              className="inline-flex min-h-11 items-center text-[0.98rem] text-[#c4d0e0] no-underline transition-colors hover:text-cyan"
+              className="inline-flex min-h-11 items-center text-[0.98rem] text-soft no-underline transition-colors hover:text-cyan"
             >
               {link.label}
             </Link>
@@ -33,7 +33,7 @@ export function SiteFooter() {
       <div className="shell grid gap-12 py-16 lg:grid-cols-12 lg:gap-8 lg:py-20">
         <div className="lg:col-span-4">
           <BrandLogo variant="dark" height={34} />
-          <p className="mt-6 max-w-[34ch] text-[#c4d0e0]">{siteConfig.positioning}</p>
+          <p className="mt-6 max-w-[34ch] text-soft">{siteConfig.positioning}</p>
 
           {hasContact ? (
             <address className="mt-8 grid gap-1 not-italic text-[0.98rem]">

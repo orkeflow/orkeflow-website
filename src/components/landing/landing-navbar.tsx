@@ -66,7 +66,7 @@ export function LandingNavbar() {
           {/* Nav links (desktop) */}
           <div className="hidden md:flex items-center gap-8">
             <a
-              href="#hizmetler"
+              href="/#hizmetler"
               className={`text-sm font-medium transition-colors hover:text-[#E6531D] ${
                 scrolled ? "text-[#111111]/75" : "text-white/80 hover:text-white"
               }`}
@@ -74,7 +74,7 @@ export function LandingNavbar() {
               Hizmetler
             </a>
             <a
-              href="#nasil-calisir"
+              href="/#nasil-calisir"
               className={`text-sm font-medium transition-colors hover:text-[#E6531D] ${
                 scrolled ? "text-[#111111]/75" : "text-white/80 hover:text-white"
               }`}
@@ -82,7 +82,7 @@ export function LandingNavbar() {
               Nasıl Çalışır
             </a>
             <a
-              href="#hakkimizda"
+              href="/#hakkimizda"
               className={`text-sm font-medium transition-colors hover:text-[#E6531D] ${
                 scrolled ? "text-[#111111]/75" : "text-white/80 hover:text-white"
               }`}
@@ -94,7 +94,7 @@ export function LandingNavbar() {
           {/* CTA + Mobile toggle */}
           <div className="flex items-center gap-2.5">
             <a
-              href="#iletisim"
+              href="/#iletisim"
               className="inline-flex items-center rounded-full bg-[#E6531D] px-5 py-2.5 text-xs md:text-sm font-semibold text-white shadow-md shadow-[#E6531D]/30 transition-transform hover:scale-105"
             >
               Ücretsiz Danışmanlık Al
@@ -129,28 +129,28 @@ export function LandingNavbar() {
             </svg>
           </button>
           <a
-            href="#hizmetler"
+            href="/#hizmetler"
             onClick={closeMenu}
             className="text-2xl font-semibold tracking-tight hover:text-[#E6531D] transition-colors"
           >
             Hizmetler
           </a>
           <a
-            href="#nasil-calisir"
+            href="/#nasil-calisir"
             onClick={closeMenu}
             className="text-2xl font-semibold tracking-tight hover:text-[#E6531D] transition-colors"
           >
             Nasıl Çalışır
           </a>
           <a
-            href="#hakkimizda"
+            href="/#hakkimizda"
             onClick={closeMenu}
             className="text-2xl font-semibold tracking-tight hover:text-[#E6531D] transition-colors"
           >
             Hakkımızda
           </a>
           <a
-            href="#iletisim"
+            href="/#iletisim"
             onClick={closeMenu}
             className="mt-4 rounded-full bg-[#E6531D] px-8 py-4 text-base font-semibold text-white shadow-xl"
           >

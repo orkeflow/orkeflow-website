@@ -251,7 +251,7 @@ export function LeadForm({
   return (
     <form noValidate onSubmit={onSubmit} aria-busy={submitting} className="grid gap-7">
       {!delivery.configured ? (
-        <div className="note flex gap-3 text-[0.98rem] text-[#c4d0e0]" role="note">
+        <div className="note flex gap-3 text-[0.98rem] text-soft" role="note">
           <Alert size={20} className="mt-0.5 shrink-0 text-danger" />
           <p>
             Bu form henüz bir teslimat kanalına bağlanmadı. Gönderim denemeleri kaydedilmez ve hata mesajıyla
