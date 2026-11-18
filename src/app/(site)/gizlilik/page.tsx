@@ -34,7 +34,7 @@ export default function PrivacyPage() {
 
             <h2 id="toplanan">Proje talep formuyla toplanan bilgiler</h2>
             <p>
-              <Link href="/iletisim">Proje talep formunu</Link> doldurduğunuzda yalnızca formda gördüğünüz alanları
+              <Link href="/#iletisim">Proje talep formunu</Link> doldurduğunuzda yalnızca formda gördüğünüz alanları
               alırız:
             </p>
             <ul>

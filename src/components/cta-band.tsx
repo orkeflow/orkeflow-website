@@ -16,7 +16,7 @@ export function CtaBand({
   source: string;
   secondary?: { href: string; label: string } | null;
 }) {
-  const href = service ? `/iletisim?hizmet=${encodeURIComponent(service)}` : "/iletisim";
+  const href = "/#iletisim";
   return (
     <section aria-labelledby={`cta-${source}`} className="section">
       <div className="shell">

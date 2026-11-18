@@ -23,6 +23,10 @@ const nextConfig: NextConfig = {
       { pathname: "/media/orkeflow-hero-poster.jpg", search: "?v=20261004-hq" },
     ],
   },
+  // The contact page was removed; the home page's contact section replaces it.
+  async redirects() {
+    return [{ source: "/iletisim", destination: "/#iletisim", permanent: true }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

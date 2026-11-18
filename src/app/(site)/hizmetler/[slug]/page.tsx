@@ -34,7 +34,7 @@ export default async function ServicePage({ params }: PageProps<"/hizmetler/[slu
   const related = service.relatedScenarios
     .map((s) => getScenario(s))
     .filter((s): s is Scenario => Boolean(s));
-  const formHref = `/iletisim?hizmet=${service.slug}`;
+  const formHref = "/#iletisim";
 
   return (
     <>

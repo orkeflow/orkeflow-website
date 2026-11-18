@@ -95,7 +95,7 @@ export function MobileMenu() {
             </nav>
 
             <Link
-              href="/iletisim"
+              href="/#iletisim"
               className="btn btn-primary mt-10 w-full sm:w-auto"
               onClick={() => {
                 track("cta_project_click", { source: "mobile-menu" });

@@ -112,7 +112,7 @@ export function ScenarioFilter() {
               <button type="button" className="btn btn-ghost" onClick={() => router.push(pathname, { scroll: false })}>
                 Filtreleri temizle
               </button>
-              <Link href={service ? `/iletisim?hizmet=${service}` : "/iletisim"} className="btn btn-primary">
+              <Link href="/#iletisim" className="btn btn-primary">
                 Sürecinizi anlatın
               </Link>
             </div>

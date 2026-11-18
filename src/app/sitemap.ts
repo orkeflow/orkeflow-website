@@ -13,7 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/yaklasimimiz",
     "/hakkimizda",
     "/kaynaklar",
-    "/iletisim",
     "/gizlilik",
     "/cerezler",
   ];

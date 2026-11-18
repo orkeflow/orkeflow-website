@@ -14,7 +14,7 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-2">
           <CtaLink
-            href="/iletisim"
+            href="/#iletisim"
             source="header"
             className="btn btn-primary btn-sm hidden sm:inline-flex"
           >

@@ -9,7 +9,7 @@ export const primaryNav = [
 export const mobileNav = [
   ...primaryNav,
   { href: "/hakkimizda", label: "Hakkımızda" },
-  { href: "/iletisim", label: "İletişim" },
+  { href: "/#iletisim", label: "İletişim" },
 ] as const;
 
 export const footerServiceLinks = services.map((s) => ({
@@ -22,7 +22,7 @@ export const footerCompanyLinks = [
   { href: "/yaklasimimiz", label: "Yaklaşımımız" },
   { href: "/hakkimizda", label: "Hakkımızda" },
   { href: "/kaynaklar", label: "Kaynaklar" },
-  { href: "/iletisim", label: "İletişim" },
+  { href: "/#iletisim", label: "İletişim" },
 ] as const;
 
 export const footerLegalLinks = [
