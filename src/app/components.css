@@ -737,7 +737,8 @@
     color: var(--color-ink);
   }
 
-  .chip[aria-pressed="true"] {
+  .chip[aria-pressed="true"],
+  .chip[aria-current="page"] {
     border-color: var(--color-cyan);
     background-color: var(--color-cyan);
     color: var(--color-night);

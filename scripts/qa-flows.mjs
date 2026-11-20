@@ -234,14 +234,13 @@ await check("filters", async (page) => {
   const pressed = await page.getByRole("button", { name: "E-ticaret", exact: true }).getAttribute("aria-pressed");
   result("filters: state restored from the URL", pressed === "true");
 
-  await page.goto(url("/kaynaklar"), { waitUntil: "networkidle" });
-  await page.getByLabel("Yazılarda ara").fill("zzzz");
-  result("resources: empty search result explained", await page.getByText("için sonuç bulunamadı").isVisible());
-  await page.getByLabel("Yazılarda ara").fill("ajan");
-  await page.waitForTimeout(200);
-  result("resources: search narrows the list", (await page.locator("main ul > li a[href^='/kaynaklar/']").count()) >= 1);
-  await page.goto(url("/kaynaklar?konu=planlama"), { waitUntil: "networkidle" });
-  result("resources: topic filter from URL", (await page.locator("main ul > li a[href^='/kaynaklar/']").count()) === 1);
+  await page.goto(url("/blog"), { waitUntil: "networkidle" });
+  result("blog: list shows posts", (await page.locator("main ul > li a[href^='/blog/']").count()) >= 3);
+  await page.getByRole("link", { name: "Yapay Zekâ", exact: true }).click();
+  await page.waitForURL("**/blog/konu/yapay-zeka");
+  result("blog: topic link opens the topic page", (await page.locator("main ul > li a[href^='/blog/']").count()) >= 1);
+  const old = await page.goto(url("/kaynaklar/hangi-isler-otomasyona-uygundur"), { waitUntil: "networkidle" });
+  result("blog: old resources address redirects", old.url().endsWith("/blog/hangi-isler-otomasyona-uygundur"));
 });
 
 await check("form", async (page) => {

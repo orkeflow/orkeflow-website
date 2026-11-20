@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Article, ArticleBlock } from "@/content/types";
-import { topicLabels } from "@/content/articles";
+import { topicLabels } from "@/content/blog-topics";
 import { Breadcrumbs } from "./page-head";
 
 function Block({ block }: { block: ArticleBlock }) {
@@ -69,8 +69,8 @@ export function ArticleLayout({ article, aside }: { article: Article; aside?: Re
         <div className="shell">
           <Breadcrumbs
             items={[
-              { name: "Kaynaklar", path: "/kaynaklar" },
-              { name: article.title, path: `/kaynaklar/${article.slug}` },
+              { name: "Blog", path: "/blog" },
+              { name: article.title, path: `/blog/${article.slug}` },
             ]}
           />
           <div className="mt-6 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:gap-8">
@@ -78,22 +78,27 @@ export function ArticleLayout({ article, aside }: { article: Article; aside?: Re
               <h1 className="t-h1 max-w-[22ch]">{article.title}</h1>
               <p className="t-lead measure mt-6">{article.summary}</p>
               <p className="t-label mt-6">
-                <Link href={`/kaynaklar?konu=${article.topic}`} className="text-mute no-underline hover:text-ink">
+                <Link href={`/blog/konu/${article.topic}`} className="text-mute no-underline hover:text-ink">
                   {topicLabels[article.topic]}
                 </Link>
                 <span aria-hidden="true" className="mx-3 inline-block h-px w-4 align-middle bg-field" />
                 {article.readingMinutes} dakikalık okuma
               </p>
-              {article.author || article.publishedAt ? (
-                <p className="mt-6 text-[0.95rem] text-mute">
-                  {article.author ? <span>{article.author}</span> : null}
-                  {article.publishedAt ? (
-                    <time dateTime={article.publishedAt} className={article.author ? "ml-3" : ""}>
-                      {new Date(article.publishedAt).toLocaleDateString("tr-TR", { dateStyle: "long" })}
+              <p className="mt-6 text-[0.95rem] text-mute">
+                <span>{article.author}</span>
+                <time dateTime={article.publishedAt} className="ml-3">
+                  {new Date(article.publishedAt).toLocaleDateString("tr-TR", { dateStyle: "long" })}
+                </time>
+                {article.updatedAt ? (
+                  <span className="ml-3">
+                    (güncellendi:{" "}
+                    <time dateTime={article.updatedAt}>
+                      {new Date(article.updatedAt).toLocaleDateString("tr-TR", { dateStyle: "long" })}
                     </time>
-                  ) : null}
-                </p>
-              ) : null}
+                    )
+                  </span>
+                ) : null}
+              </p>
             </div>
           </div>
         </div>
@@ -122,6 +127,21 @@ export function ArticleLayout({ article, aside }: { article: Article; aside?: Re
           ))}
         </div>
       </div>
+      {article.sources.length > 0 ? (
+        <section aria-labelledby="kaynaklar" className="shell -mt-8 pb-[var(--section-space)]">
+          <div className="grid gap-4 border-t border-rule pt-8 lg:grid-cols-12 lg:gap-8">
+            <h2 id="kaynaklar" className="t-label lg:col-span-3">Kaynaklar</h2>
+            <ol className="grid gap-2 text-[0.95rem] text-mute lg:col-span-8 lg:col-start-5">
+              {article.sources.map((s) => (
+                <li key={s.url}>
+                  <a href={s.url} rel="noopener" className="link-quiet">{s.name}</a>
+                  <span className="ml-2">({s.date})</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      ) : null}
       {aside}
     </article>
   );

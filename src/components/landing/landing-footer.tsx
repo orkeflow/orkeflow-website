@@ -47,6 +47,11 @@ export function LandingFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/blog" className="hover:text-[#E6531D] transition-colors">
+                  Blog
+                </Link>
+              </li>
+              <li>
                 <Link href="/#iletisim" className="hover:text-[#E6531D] transition-colors">
                   İletişim & Teklif
                 </Link>

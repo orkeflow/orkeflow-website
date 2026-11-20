@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { topicLabels } from "@/content/articles";
+import { topicLabels } from "@/content/blog-topics";
 import type { Article } from "@/content/types";
 import { ArrowRight } from "./icons";
 
@@ -10,7 +10,7 @@ export function ArticleList({ items, headingLevel = 2 }: { items: Article[]; hea
       {items.map((article) => (
         <li key={article.slug} className="border-b border-rule">
           <Link
-            href={`/kaynaklar/${article.slug}`}
+            href={`/blog/${article.slug}`}
             className="group grid gap-4 py-9 no-underline lg:grid-cols-12 lg:gap-8"
           >
             <div className="t-label lg:col-span-2 lg:pt-1.5">
