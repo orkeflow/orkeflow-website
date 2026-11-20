@@ -19,8 +19,7 @@ Tarih: 2026-11-20. Yol: mimari (yeni alt sistem). Kaynak kit: `Projeler/SEO_GEO_
    çünkü LinkedIn şirket hattı aynı botta `getUpdates` okuyor.
 9. Yazar adı: "Orkeflow Ekibi" (kurum). Kullanıcı sonra kendi adını isterse tek alan değişir.
 10. Kapak görseli yapay zekaya çizdirilmez; site her yazı için başlıklı paylaşım görselini üretir.
-11. LinkedIn şirket sayfası: Pzt `ipucu`, Çar `siparis_asistani`, Cum `blog`. `otomasyon` türü kalkar
-    (yedek olarak kalır). Ayrıntı: "LinkedIn eki".
+11. LinkedIn: kişisel profil perşembe günü en yeni blog yazısını tanıtır (RSS'ten). Ayrıntı: "LinkedIn eki".
 
 ## Mimari
 
@@ -162,16 +161,15 @@ Ek: `onay_sayisi` (4'e ulaşınca `onay_modu = false`), `duraklatildi`, `bekleye
 `VERCEL_BYPASS_SECRET`, `INDEXNOW_KEY`. Deneme kopyasının durumu ve adresi Vercel anahtarı
 olmadan GitHub'ın "deployments" kayıtlarından okunur (Vercel bu kayıtları GitHub'a yazar). Hiçbiri kayda ya da Telegram hatasına yazılmaz.
 
-## LinkedIn eki (bu oturum LinkedIn dosyalarına dokunmaz)
+## LinkedIn eki (2026-11-20 güncellendi)
 
-`Linkedin_Otomasyon` `sirket-sayfasi` dalı canlıya alınıp main'e birleşince, o işi yürüten
-oturuma şu ek iletilir:
-- `sirket.py` `TURLER = {0: "ipucu", 2: "siparis_asistani", 4: "blog"}`.
-- `blog` türü: `https://orkeflow.com/blog/rss.xml`'den son 7 günde yayınlanmış ve şirket
-  geçmişinde paylaşılmamış en yeni yazıyı alır. Post: yazının sorusu, 2-3 cümlelik cevap özeti,
-  yazının linki. Kalite kontrolünde bu türde link kuralı `https://orkeflow.com/blog/<slug>`
-  olarak uygulanır.
-- Uygun yazı yoksa o cuma `otomasyon` türü (mevcut konu listesi) yedek olarak üretilir.
+Şirket sayfası iptal edildi; LinkedIn her şeyi kullanıcının kişisel profilinden paylaşır ve bunu
+`Linkedin_Otomasyon` oturumu yürütür (bu iş LinkedIn dosyalarına dokunmaz). Perşembe 08:30 postu,
+`https://orkeflow.com/blog/rss.xml` akışındaki en yeni ve daha önce paylaşılmamış yazının
+tanıtımıdır (tekrar `guid` ile engellenir; yazı yoksa müşteri içeriğine düşer). Bu yüzden RSS
+sözleşmesi sabittir: RSS 2.0, her `<item>`'da `title`, tam https `link`, düz metin `description`
+(yazının `summary`'si), RFC 822 `pubDate`, kalıcı `guid` (yazı adresi). Akışta yalnız main'deki
+yazılar bulunur, en yeni üstte. RSS canlıya çıkınca LinkedIn oturumuna haber verilir.
 
 ## Test
 
