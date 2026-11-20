@@ -82,20 +82,28 @@ export type ArticleBlock =
   | { type: "note"; title: string; text: string }
   | { type: "compare"; columns: [string, string]; rows: [string, string, string][] };
 
-export type ArticleTopic = "baslangic" | "kavramlar" | "planlama";
+export type ArticleTopic = import("./blog-topics").BlogTopic;
+
+export type ArticleSource = {
+  name: string;
+  url: string;
+  /** YYYY, YYYY-MM or YYYY-MM-DD, as given by the source. */
+  date: string;
+};
 
 export type Article = {
   slug: string;
   title: string;
   summary: string;
   topic: ArticleTopic;
-  status: "draft" | "published";
-  /** Only set when a verified author exists. */
-  author?: string;
-  /** ISO date; only set when the publication date is real. */
-  publishedAt?: string;
+  author: string;
+  /** ISO date (YYYY-MM-DD). Every file in src/content/blog is published. */
+  publishedAt: string;
+  updatedAt?: string;
+  /** Computed from the word count by the loader, never stored in the file. */
   readingMinutes: number;
   body: ArticleBlock[];
+  sources: ArticleSource[];
   related: string[];
   relatedServices: ServiceSlug[];
 };

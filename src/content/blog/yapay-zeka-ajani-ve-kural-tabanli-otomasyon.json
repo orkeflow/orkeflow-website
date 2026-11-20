@@ -1,0 +1,114 @@
+{
+  "slug": "yapay-zeka-ajani-ve-kural-tabanli-otomasyon",
+  "title": "Yapay zekâ ajanı ile kural tabanlı otomasyon arasındaki fark",
+  "summary": "Kural tabanlı otomasyon aynı girdiye her seferinde aynı yanıtı verir; yapay zekâ ajanı serbest metni yorumlayabilir ama sonucu kontrol gerektirir. Hangisinin ne zaman kullanılacağı, işin girdisine ve hata maliyetine bağlıdır.",
+  "topic": "yapay-zeka",
+  "author": "Orkeflow Ekibi",
+  "publishedAt": "2026-10-04",
+  "body": [
+    {
+      "type": "p",
+      "text": "“Yapay zekâ ile otomasyon” ifadesi iki farklı yaklaşımı bir arada anlatır. Birincisi kural tabanlı otomasyondur: önceden yazılmış koşullara göre çalışan akışlar. İkincisi yapay zekâ ajanlarıdır: metni okuyup yorumlayabilen, belirli bir amaç için hangi adımı atacağına karar verebilen yazılımlar. Çoğu gerçek iş akışında ikisi birlikte kullanılır. Farkı anlamak, doğru beklentiyi kurmanın ilk adımıdır."
+    },
+    {
+      "type": "h2",
+      "id": "kural-tabanli",
+      "text": "Kural tabanlı otomasyon nasıl çalışır?"
+    },
+    {
+      "type": "p",
+      "text": "Kural tabanlı bir akış “eğer şu olursa, şunu yap” mantığıyla çalışır. Bir teklif onaylandığında müşteri kaydı açılır. Bir formda e-posta alanı boşsa kayıt kontrol listesine düşer. Her ayın ilk günü belirli bir rapor hazırlanır."
+    },
+    {
+      "type": "p",
+      "text": "Bu yaklaşımın en güçlü yanı öngörülebilir olmasıdır. Aynı girdi her seferinde aynı sonucu verir. Ne yaptığını açıklamak kolaydır ve bir hata olduğunda nedenini bulmak da kolaydır. Zayıf yanı ise esnek olmamasıdır: kuralı yazılmamış bir durumla karşılaştığında akış ya durur ya da yanlış yola girer."
+    },
+    {
+      "type": "h2",
+      "id": "ajan",
+      "text": "Yapay zekâ ajanı neyi farklı yapar?"
+    },
+    {
+      "type": "p",
+      "text": "Yapay zekâ ajanı, kuralı önceden yazılması zor olan işlerde devreye girer. En tipik örnek serbest metindir. Müşterinin “siparişim hâlâ gelmedi, bu arada faturayı da şirket adına kesebilir misiniz?” diye yazdığı bir e-postada iki ayrı talep vardır. Bir kural bunu yakalamakta zorlanır; bir ajan ise metni okuyup iki talebi ayırabilir ve her birini ilgili yere yönlendirebilir."
+    },
+    {
+      "type": "p",
+      "text": "Ajanın esnekliği, sonucunun her zaman aynı olmayacağı anlamına da gelir. Aynı e-postayı iki kez okuduğunda küçük farklarla iki farklı özet çıkarabilir. Bu nedenle ajanlarla kurulan akışlarda iki şey önemlidir: ajanın neye bakabileceğinin sınırlanması ve sonucunun hangi noktada insan tarafından kontrol edileceğinin belirlenmesi."
+    },
+    {
+      "type": "compare",
+      "columns": [
+        "Kural tabanlı otomasyon",
+        "Yapay zekâ ajanı"
+      ],
+      "rows": [
+        [
+          "Girdi",
+          "Alanları belli veri: form, tablo, sistem kaydı",
+          "Serbest metin, belge, karışık içerik"
+        ],
+        [
+          "Sonuç",
+          "Aynı girdiye her seferinde aynı sonuç",
+          "Bağlama göre değişebilen öneri"
+        ],
+        [
+          "Açıklanabilirlik",
+          "Hangi kuralın çalıştığı görülür",
+          "Gerekçe istenebilir ama kontrol gerekir"
+        ],
+        [
+          "Uygun iş",
+          "Aktarım, kontrol, zamanlanmış görevler",
+          "Sınıflandırma, özetleme, taslak hazırlama"
+        ],
+        [
+          "Kontrol",
+          "Kural dışı durumlar listeye düşer",
+          "Önemli çıktılar insan onayından geçer"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "id": "birlikte",
+      "text": "İkisi bir akışta nasıl birlikte çalışır?"
+    },
+    {
+      "type": "p",
+      "text": "Bir destek talebinin yolculuğunu düşünelim. Talep e-postayla gelir ve kurallı bir adım onu akışa alır. Ajan metni okur, konusunu belirler ve sipariş numarasını ayırır. Kurallı bir adım sipariş numarasıyla sipariş sistemini sorgular. Ajan bulunan bilgiye dayanarak bir yanıt taslağı hazırlar. Taslak, destek ekibinin onay kuyruğuna düşer. Ekip onayladığında kurallı bir adım yanıtı gönderir ve talebi kapatır."
+    },
+    {
+      "type": "p",
+      "text": "Bu akışta ajan yalnızca yorum gerektiren iki adımda çalışır: metni anlamak ve taslak yazmak. Veri çekmek, kayıt güncellemek ve e-posta göndermek gibi adımlar kurallıdır. Böylece akışın büyük kısmı öngörülebilir kalır; esneklik yalnızca gerçekten gerektiği yerde kullanılır."
+    },
+    {
+      "type": "note",
+      "title": "Sık yapılan bir hata",
+      "text": "Her adımı ajana bırakmak. Bir tablodaki iki sütunu toplamak için yapay zekâ kullanmak hem gereksiz hem de hata riskini artırır. Hesaplama, aktarım ve kontrol gibi adımlar kurallı kalmalıdır."
+    },
+    {
+      "type": "h2",
+      "id": "nasil-secilir",
+      "text": "Hangisini seçmeli?"
+    },
+    {
+      "type": "p",
+      "text": "Bir adımı tasarlarken şu soruyu sorun: bu adımın doğru sonucunu bir kural olarak yazabilir miyim? Yazabiliyorsanız kural tabanlı otomasyon daha güvenilir, daha ucuz ve daha kolay sürdürülebilir bir seçimdir. Yazamıyorsanız, örneğin girdi serbest metinse ya da karar birden fazla belirsiz işarete dayanıyorsa, ajan bir öneri hazırlayabilir."
+    },
+    {
+      "type": "p",
+      "text": "Ardından ikinci soruyu sorun: bu önerinin yanlış olması neye mal olur? Düşük maliyetli hatalarda ajanın önerisi doğrudan uygulanabilir ve sonuçlar düzenli olarak gözden geçirilir. Yüksek maliyetli hatalarda öneri bir insanın onayına gider. Bu iki soru, akışın hangi kısmının nasıl kurulacağını büyük ölçüde belirler."
+    }
+  ],
+  "sources": [],
+  "related": [
+    "hangi-isler-otomasyona-uygundur",
+    "otomasyondan-once-neyi-netlestirmelisiniz"
+  ],
+  "relatedServices": [
+    "yapay-zeka-ajanlari",
+    "is-akisi-otomasyonu"
+  ]
+}
