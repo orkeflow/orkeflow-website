@@ -78,7 +78,7 @@ salı/perşembe 04:00
   derleme tarihi değil: kit tuzak 3). `/blog` ve konu sayfaları eklenir, `/kaynaklar` çıkar.
 - Paylaşım görseli: `src/app/(site)/blog/[slug]/opengraph-image.tsx`, Orkeflow renkleri, başlık,
   amblem.
-- RSS: `/blog/rss.xml` route handler, son 20 yazı. LinkedIn cuma postu buradan okur.
+- RSS: `/blog/rss.xml` route handler, son 20 yazı. LinkedIn perşembe postu buradan okur.
 - IndexNow: anahtar dosyası `public/<anahtar>.txt`; yazar yayından sonra yeni adresi bildirir
   (Bing, Yandex; ChatGPT araması Bing'den beslenir). Google site haritasından bulur. Search
   Console erişim anahtarı bugün yok; bu yüzden bu sürümde Search Console'a gönderim yapılmaz.
