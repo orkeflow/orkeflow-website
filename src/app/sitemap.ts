@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { services } from "@/content/services";
 import { scenarios } from "@/content/scenarios";
-import { articles } from "@/content/articles";
+import { posts, postsByTopic } from "@/lib/blog/posts";
+import { blogTopics } from "@/content/blog-topics";
 import { absoluteUrl } from "@/lib/site-config";
 
 // Only real, published routes. Drafts and the 404 page are never listed.
@@ -12,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/cozumler",
     "/yaklasimimiz",
     "/hakkimizda",
-    "/kaynaklar",
+    "/blog",
     "/gizlilik",
     "/cerezler",
   ];
@@ -20,9 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...staticPaths.map((path) => ({ url: absoluteUrl(path) })),
     ...services.map((s) => ({ url: absoluteUrl(`/hizmetler/${s.slug}`) })),
     ...scenarios.map((s) => ({ url: absoluteUrl(`/cozumler/${s.slug}`) })),
-    ...articles.map((a) => ({
-      url: absoluteUrl(`/kaynaklar/${a.slug}`),
-      ...(a.publishedAt ? { lastModified: a.publishedAt } : {}),
+    ...blogTopics
+      .filter((t) => postsByTopic(t).length > 0)
+      .map((t) => ({ url: absoluteUrl(`/blog/konu/${t}`) })),
+    ...posts.map((p) => ({
+      url: absoluteUrl(`/blog/${p.slug}`),
+      lastModified: p.updatedAt ?? p.publishedAt,
     })),
   ];
 }

@@ -1,0 +1,119 @@
+{
+  "slug": "hangi-isler-otomasyona-uygundur",
+  "title": "Hangi işler otomasyona uygundur?",
+  "summary": "Bir işin otomasyona uygun olup olmadığını anlamak için dört soru: ne sıklıkla tekrar ediyor, kuralı yazılabiliyor mu, girdisi nereden geliyor ve hata olursa ne kaybedilir?",
+  "topic": "otomasyon",
+  "author": "Orkeflow Ekibi",
+  "publishedAt": "2026-10-04",
+  "body": [
+    {
+      "type": "p",
+      "text": "Otomasyon konuşmaları genellikle araçlarla başlar: hangi yazılım, hangi bağlantı, hangi yapay zekâ modeli. Oysa ilk soru daha basittir: bu iş, bir makinenin her seferinde aynı biçimde yapabileceği kadar net mi? Bu yazıda bir işi otomasyona aday yapan özellikleri ve aday olmaktan çıkaran işaretleri somut örneklerle ele alıyoruz."
+    },
+    {
+      "type": "h2",
+      "id": "tekrar",
+      "text": "1. İş ne sıklıkla tekrar ediyor?"
+    },
+    {
+      "type": "p",
+      "text": "Ayda bir kez yapılan ve her seferinde farklı ilerleyen bir iş için otomasyon kurmak, çoğu zaman işi elle yapmaktan daha fazla emek ister. Buna karşılık her gün onlarca kez yapılan küçük bir iş, tek tek bakıldığında önemsiz görünse de toplamda ekibin haftasından ciddi bir pay alabilir."
+    },
+    {
+      "type": "p",
+      "text": "Örneğin destek kutusuna gelen her e-postayı okuyup “teslimat”, “iade” veya “ürün sorusu” diye etiketlemek tek seferde bir dakika sürebilir. Ama günde yüz e-posta geliyorsa bu, her gün yaklaşık bir buçuk saatlik bir iştir. Tekrar sıklığı yüksek ve her seferinde benzer biçimde yapılan işler iyi bir başlangıç noktasıdır."
+    },
+    {
+      "type": "h2",
+      "id": "kural",
+      "text": "2. Kuralı yazılabiliyor mu?"
+    },
+    {
+      "type": "p",
+      "text": "İşi yapan kişiye “bunu nasıl yapıyorsun?” diye sorduğunuzda alacağınız yanıt, otomasyonun ne kadar kolay olacağını büyük ölçüde belirler. “Formda şirket adı boşsa kaydı ayırıyorum, doluysa CRM'de arıyorum” gibi bir yanıt, doğrudan kurala çevrilebilir."
+    },
+    {
+      "type": "p",
+      "text": "“Duruma göre karar veriyorum” yanıtı ise iki şeyden birini gösterir: ya kurallar henüz yazılmamıştır ya da iş gerçekten deneyime dayalı bir yargı gerektiriyordur. İlk durumda süreç önce netleştirilir. İkinci durumda yapay zekâ ajanı bir öneri hazırlayabilir, ancak son karar insanda kalmalıdır."
+    },
+    {
+      "type": "note",
+      "title": "Pratik bir test",
+      "text": "İşi yeni başlayan bir çalışana yazılı bir talimatla devredebiliyor musunuz? Devredebiliyorsanız, büyük olasılıkla bir akışa da devredebilirsiniz."
+    },
+    {
+      "type": "h2",
+      "id": "girdi",
+      "text": "3. Girdisi nereden geliyor?"
+    },
+    {
+      "type": "p",
+      "text": "Otomasyonun başlayabilmesi için işin girdisinin dijital ve erişilebilir olması gerekir. Bir formdan, e-postadan, bir tablodan veya bir yazılımın kaydından gelen bilgi akışa alınabilir. Telefonda konuşulup bir kâğıda not edilen bilgi ise önce dijital bir kanala taşınmalıdır."
+    },
+    {
+      "type": "p",
+      "text": "Girdinin yapısı da önemlidir. Alanları belli bir form, serbest metinli bir e-postaya göre daha kolay işlenir. Serbest metin işlenemez demek değildir; burada yapay zekâ ajanları devreye girer ve metni okuyup anlamlı alanlara ayırabilir. Ancak bu adımın hata payı olduğu için sonucun bir kontrol noktasından geçmesi gerekir."
+    },
+    {
+      "type": "h2",
+      "id": "risk",
+      "text": "4. Hata olursa ne kaybedilir?"
+    },
+    {
+      "type": "p",
+      "text": "Her otomasyon zaman zaman hata yapar: beklenmedik bir veri biçimi, eksik bir alan, bağlı bir aracın geçici olarak yanıt vermemesi. Önemli olan, hatanın sonucunun ne olduğudur."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Yanlış etiketlenen bir destek talebi, doğru ekibe birkaç dakika geç ulaşır. Bu hata kolayca düzeltilir.",
+        "Yanlış tutarla kesilen bir fatura veya müşteriye yanlışlıkla gönderilen bir e-posta geri alınması zor sonuçlar doğurur.",
+        "Silinen bir kayıt, yedek yoksa hiç geri gelmeyebilir."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Hatanın maliyeti düştükçe otomasyon daha bağımsız çalışabilir. Maliyet yükseldikçe akışa insan onayı eklenir. Bu, otomasyonun değerini azaltmaz: işin hazırlık kısmı otomatik yapılır, karar kısmı insanda kalır."
+    },
+    {
+      "type": "h2",
+      "id": "aday-olmayanlar",
+      "text": "Otomasyona henüz hazır olmayan işler"
+    },
+    {
+      "type": "p",
+      "text": "Bazı işler otomasyon için iyi bir aday gibi görünür ama önce başka bir adım gerektirir. Aşağıdaki işaretlerden biri varsa, otomasyondan önce süreci netleştirmek daha doğru olur:"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Aynı iş farklı kişiler tarafından farklı biçimlerde yapılıyor.",
+        "İşin sahibi belli değil; sorun çıktığında kimin ilgileneceği bilinmiyor.",
+        "Süreç yakın zamanda değişecek, örneğin yeni bir yazılıma geçiliyor.",
+        "Girdiler büyük ölçüde kâğıt üzerinde veya kişisel hesaplarda tutuluyor."
+      ]
+    },
+    {
+      "type": "h2",
+      "id": "sonuc",
+      "text": "Nereden başlamalı?"
+    },
+    {
+      "type": "p",
+      "text": "Ekibinizden haftalık işlerini listelemesini isteyin ve her işin yanına dört soruya kısa yanıt yazın: ne sıklıkla, kuralı yazılı mı, girdisi nereden, hata olursa ne olur. Sık tekrar eden, kuralı net, girdisi dijital ve hata maliyeti düşük işler ilk pilot için en uygun adaylardır."
+    },
+    {
+      "type": "p",
+      "text": "Bu liste aynı zamanda bir otomasyon projesine başlarken elinizdeki en değerli belgedir. Bir ajansla veya kendi ekibinizle çalışın, konuşmayı araçlardan değil bu listeden başlatmak hem kapsamı hem de beklentiyi netleştirir."
+    }
+  ],
+  "sources": [],
+  "related": [
+    "yapay-zeka-ajani-ve-kural-tabanli-otomasyon",
+    "otomasyondan-once-neyi-netlestirmelisiniz"
+  ],
+  "relatedServices": [
+    "surec-danismanligi",
+    "is-akisi-otomasyonu"
+  ]
+}

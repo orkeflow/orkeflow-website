@@ -1,0 +1,120 @@
+{
+  "slug": "otomasyondan-once-neyi-netlestirmelisiniz",
+  "title": "Bir iş akışını otomatikleştirmeden önce neyi netleştirmelisiniz?",
+  "summary": "Otomasyon projeleri çoğu zaman teknik nedenlerle değil, belirsiz kalan sahiplik, istisna ve başarı tanımları yüzünden yavaşlar. Başlamadan önce yazılı hâle getirilmesi gereken yedi konu.",
+  "topic": "otomasyon",
+  "author": "Orkeflow Ekibi",
+  "publishedAt": "2026-10-04",
+  "body": [
+    {
+      "type": "p",
+      "text": "Bir süreci otomatikleştirmeye karar verdiğinizde ilk iş, sürecin bugün nasıl işlediğini yazılı hâle getirmektir. Bu adım çoğu zaman atlanır; çünkü süreç ekip tarafından “zaten bilinir”. Oysa otomasyon, ekibin kafasındaki örtük bilgiyi açık kurallara çevirmeyi gerektirir. Aşağıdaki yedi konu netleşmeden başlayan projeler genellikle yolun ortasında bu sorulara geri döner."
+    },
+    {
+      "type": "h2",
+      "id": "baslangic-bitis",
+      "text": "1. Akış nerede başlıyor, nerede bitiyor?"
+    },
+    {
+      "type": "p",
+      "text": "“Satış sürecini otomatikleştirelim” bir hedef değil, bir alan adıdır. Akışın başlangıcını bir olay olarak tanımlayın: “web formu gönderildiğinde”. Bitişini de bir sonuç olarak tanımlayın: “CRM'de kayıt açılmış ve bir temsilciye görev atanmış olduğunda”. Bu iki nokta arasındaki her şey kapsamdır; dışında kalan her şey sonraki aşamadır."
+    },
+    {
+      "type": "h2",
+      "id": "sahiplik",
+      "text": "2. Akışın sahibi kim?"
+    },
+    {
+      "type": "p",
+      "text": "Akış bir hata verdiğinde kim haberdar olacak? Bir kural değişmesi gerektiğinde kim karar verecek? Akışın sahibi teknik bir kişi olmak zorunda değildir, ama süreci tanıyan ve karar verebilen biri olmalıdır. Sahibi olmayan otomasyonlar, ilk sorunla birlikte sessizce kullanılmaz hâle gelir."
+    },
+    {
+      "type": "h2",
+      "id": "girdiler",
+      "text": "3. Girdiler hangi biçimde geliyor?"
+    },
+    {
+      "type": "p",
+      "text": "Akışa giren her bilginin kaynağını ve biçimini listeleyin. Form alanları mı, e-posta metni mi, bir tablodaki satırlar mı? Zorunlu olan ve isteğe bağlı olan alanlar hangileri? Eksik bilgiyle gelen bir kayıt ne olacak? Bu liste, akışın kontrol adımlarının temelini oluşturur."
+    },
+    {
+      "type": "h2",
+      "id": "istisnalar",
+      "text": "4. İstisnalar neler?"
+    },
+    {
+      "type": "p",
+      "text": "Ekibinize “bu işte en çok neyle uğraşıyorsunuz?” diye sorun. Yanıt genellikle istisnalardır: iki kez gönderilen form, yanlış e-posta adresi, sistemde zaten bulunan müşteri, iki farklı ekibi ilgilendiren talep. Her istisna için üç seçenekten birini belirleyin:"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Akış istisnayı kendi çözer (örneğin tekrar eden kaydı birleştirir).",
+        "Akış kaydı durdurur ve bir kişiye bildirir.",
+        "İstisna bu aşamada kapsam dışıdır ve elle ele alınmaya devam eder."
+      ]
+    },
+    {
+      "type": "h2",
+      "id": "onay",
+      "text": "5. İnsan onayı nerede gerekli?"
+    },
+    {
+      "type": "p",
+      "text": "Müşteriye giden mesajlar, para ile ilgili işlemler ve geri alınması zor değişiklikler için onay noktası belirleyin. Onay adımı akışı yavaşlatmaz; hazırlık işini otomatik yaptığı için karar veren kişinin önüne yalnızca kontrol edilecek bilgi gelir. Pilot süresince onay noktalarını fazla tutmak, sonradan azaltmaktan daha güvenlidir."
+    },
+    {
+      "type": "h2",
+      "id": "erisim",
+      "text": "6. Hangi araçlara, hangi yetkiyle erişilecek?"
+    },
+    {
+      "type": "p",
+      "text": "Akışın bağlanacağı her araç için erişim yöntemini ve gereken en dar yetkiyi belirleyin. Bir rapor akışının yalnızca okuma yetkisine ihtiyacı varsa yazma yetkisi verilmemelidir. Erişim bilgileri hiçbir zaman e-postayla veya bir formla paylaşılmamalı, güvenli bir yöntemle tanımlanmalıdır."
+    },
+    {
+      "type": "note",
+      "title": "Keşifte doğrulanacak konu",
+      "text": "Bir aracın akışa bağlanıp bağlanamayacağı, aracın sunduğu erişim seçeneklerine bağlıdır. Bunu proje başlamadan önce doğrulamak, ilerleyen haftalarda sürpriz yaşamamanın en kolay yoludur."
+    },
+    {
+      "type": "h2",
+      "id": "basari",
+      "text": "7. Başarıyı nasıl anlayacaksınız?"
+    },
+    {
+      "type": "p",
+      "text": "Pilot bittiğinde akışın işe yarayıp yaramadığına nasıl karar vereceksiniz? Ölçütü baştan belirleyin ve bugünkü durumu kaydedin: haftada kaç talep geliyor, bir talebin CRM'e girmesi ne kadar sürüyor, ayda kaç talep takipsiz kalıyor? Başlangıç değeri olmadan sonradan yapılan karşılaştırma bir tahminden öteye geçmez."
+    },
+    {
+      "type": "h2",
+      "id": "ozet",
+      "text": "Kısa kontrol listesi"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Akışın başlangıç olayı ve bitiş sonucu yazılı.",
+        "Akışın sahibi ve hata durumunda haberdar olacak kişi belli.",
+        "Girdilerin kaynağı, biçimi ve zorunlu alanları listelenmiş.",
+        "Sık görülen istisnalar ve her biri için yapılacak şey belirlenmiş.",
+        "İnsan onayı gereken adımlar işaretlenmiş.",
+        "Bağlanılacak araçlar ve gereken yetkiler listelenmiş.",
+        "Başarı ölçütü ve bugünkü başlangıç değeri kaydedilmiş."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Bu listeyi doldurmak birkaç saatlik bir çalışmadır. Ama bir otomasyon projesinin en çok zaman kaybettiği yer genellikle tam olarak bu sorulardır."
+    }
+  ],
+  "sources": [],
+  "related": [
+    "hangi-isler-otomasyona-uygundur",
+    "yapay-zeka-ajani-ve-kural-tabanli-otomasyon"
+  ],
+  "relatedServices": [
+    "surec-danismanligi",
+    "entegrasyonlar"
+  ]
+}

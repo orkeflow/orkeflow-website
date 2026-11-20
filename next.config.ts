@@ -28,6 +28,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/iletisim", destination: "/#iletisim", permanent: true },
       { source: "/admin", destination: "/", permanent: true },
+      // "Kaynaklar" became the blog on 2026-11-20; keep old links and rankings.
+      { source: "/kaynaklar", destination: "/blog", permanent: true },
+      { source: "/kaynaklar/:slug", destination: "/blog/:slug", permanent: true },
     ];
   },
   async headers() {

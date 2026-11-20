@@ -21,7 +21,7 @@ export const footerCompanyLinks = [
   { href: "/cozumler", label: "Çözüm senaryoları" },
   { href: "/yaklasimimiz", label: "Yaklaşımımız" },
   { href: "/hakkimizda", label: "Hakkımızda" },
-  { href: "/kaynaklar", label: "Kaynaklar" },
+  { href: "/blog", label: "Blog" },
   { href: "/#iletisim", label: "İletişim" },
 ] as const;
 

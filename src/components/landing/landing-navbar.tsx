@@ -89,6 +89,14 @@ export function LandingNavbar() {
             >
               Hakkımızda
             </Link>
+            <Link
+              href="/blog"
+              className={`text-sm font-medium transition-colors hover:text-[#E6531D] ${
+                scrolled ? "text-[#111111]/75" : "text-white/80 hover:text-white"
+              }`}
+            >
+              Blog
+            </Link>
           </div>
 
           {/* CTA + Mobile toggle */}
@@ -148,6 +156,13 @@ export function LandingNavbar() {
             className="text-2xl font-semibold tracking-tight hover:text-[#E6531D] transition-colors"
           >
             Hakkımızda
+          </Link>
+          <Link
+            href="/blog"
+            onClick={closeMenu}
+            className="text-2xl font-semibold tracking-tight hover:text-[#E6531D] transition-colors"
+          >
+            Blog
           </Link>
           <Link
             href="/#iletisim"
