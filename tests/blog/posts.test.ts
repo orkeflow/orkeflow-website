@@ -43,6 +43,15 @@ describe("loadPosts", () => {
   });
 });
 
+describe("loadPosts with broken JSON", () => {
+  it("names the file when the JSON is malformed", () => {
+    const d = dir({});
+    writeFileSync(join(d, "a.json"), '{"slug":');
+    expect(() => loadPosts(d)).toThrow(/a\.json/);
+    expect(() => loadPosts(d)).toThrow(/invalid JSON/);
+  });
+});
+
 describe("site content", () => {
   it("loads the migrated posts and finds them by slug and topic", () => {
     expect(posts.length).toBeGreaterThanOrEqual(3);

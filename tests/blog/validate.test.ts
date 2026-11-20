@@ -55,6 +55,10 @@ describe("parsePost", () => {
     expect(() => parsePost(raw, file, services)).toThrow(message);
   });
 
+  it("accepts a Windows-style file path", () => {
+    expect(parsePost(valid(), "C:\\x\\ornek-yazi.json", services).slug).toBe("ornek-yazi");
+  });
+
   it("names the file in the error", () => {
     expect(() => parsePost(valid({ topic: "x" }), "ornek-yazi.json", services)).toThrow(/ornek-yazi\.json/);
   });

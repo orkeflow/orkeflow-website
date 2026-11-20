@@ -104,7 +104,7 @@ export function parsePost(raw: unknown, file: string, serviceSlugs: readonly str
 
   for (const key of Object.keys(r)) if (!KEYS.has(key)) fail(`unknown field "${key}"`);
 
-  const expectedSlug = file.replace(/^.*[\/]/, "").replace(/\.json$/, "");
+  const expectedSlug = file.replace(/^.*[\\/]/, "").replace(/\.json$/, "");
   if (typeof r.slug !== "string" || !SLUG.test(r.slug)) fail("slug must be lowercase ASCII words joined by -");
   if (r.slug !== expectedSlug) fail(`slug "${String(r.slug)}" must match the file name "${expectedSlug}"`);
   if (!text(r.title)) fail("title is empty");
