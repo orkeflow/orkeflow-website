@@ -8,8 +8,8 @@ import { JsonLd } from "@/components/json-ld";
 import { getPost, posts } from "@/lib/blog/posts";
 import { getService } from "@/content/services";
 import type { Article } from "@/content/types";
+import { blogPostingJsonLd, trimDescription } from "@/lib/blog/seo";
 import { pageMetadata } from "@/lib/seo";
-import { absoluteUrl, siteConfig } from "@/lib/site-config";
 
 // Only published articles get a route; drafts and unknown slugs return 404.
 export const dynamicParams = false;
@@ -20,9 +20,25 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const article = getPost(slug);
-  if (!article) return {};
-  return pageMetadata({ title: article.title, description: article.summary, path: `/blog/${slug}`, type: "article" });
+  const post = getPost(slug);
+  if (!post) return {};
+  const base = pageMetadata({
+    title: post.title,
+    description: trimDescription(post.summary),
+    path: `/blog/${slug}`,
+    type: "article",
+  });
+  return {
+    ...base,
+    authors: [{ name: post.author }],
+    openGraph: {
+      ...base.openGraph,
+      type: "article",
+      images: [{ url: `/blog/${slug}/opengraph-image`, width: 1200, height: 630, alt: post.title }],
+      publishedTime: post.publishedAt,
+      modifiedTime: post.updatedAt ?? post.publishedAt,
+    },
+  };
 }
 
 export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">) {
@@ -35,21 +51,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
     .filter((a): a is Article => Boolean(a));
   const services = article.relatedServices.map((s) => getService(s)!).filter(Boolean);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: article.title,
-    description: article.summary,
-    mainEntityOfPage: absoluteUrl(`/blog/${article.slug}`),
-    inLanguage: "tr-TR",
-    publisher: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      logo: { "@type": "ImageObject", url: absoluteUrl("/brand/orkeflow-emblem-512.png") },
-    },
-    ...(article.author ? { author: { "@type": "Person", name: article.author } } : {}),
-    ...(article.publishedAt ? { datePublished: article.publishedAt } : {}),
-  };
+  const jsonLd = blogPostingJsonLd(article);
 
   return (
     <>
