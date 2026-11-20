@@ -49,11 +49,13 @@ salı/perşembe 04:00
 
 ### İçerik biçimi
 - Her yazı tek dosya: `src/content/blog/<slug>.json`. Şema mevcut `Article` tipinin genişlemesi:
-  `slug, title, summary, topic, status, author, publishedAt, updatedAt, readingMinutes, body,
-  sources, related, relatedServices`.
+  `slug, title, summary, topic, author, publishedAt, updatedAt?, body, sources, related,
+  relatedServices`. Klasördeki her dosya yayındadır (taslaklar yalnız taslak dalında yaşar), bu
+  yüzden `status` alanı yoktur. `readingMinutes` dosyada tutulmaz, kelime sayısından hesaplanır.
+  `publishedAt` zorunludur; taşınan 3 yazıda git geçmişindeki ilk görünme tarihi kullanılır.
 - `topic`: `toptanci-siparis | otomasyon | yapay-zeka` (blog listesindeki üç düğme).
 - `body` blokları mevcut türler (`p, h2, ul, ol, note, compare`). Yazar `h2`'yi soru olarak yazar.
-- `sources`: `{ ad, url, tarih }[]`, yazı sonunda "Kaynaklar" olarak listelenir.
+- `sources`: `{ name, url, date }[]`, yazı sonunda "Kaynaklar" olarak listelenir.
 - Mevcut 3 yazı aynı biçime taşınır; `articles.ts` blog yükleyicisine dönüşür.
 - Yükleyici her dosyayı şemayla doğrular. Bozuk dosya **derlemeyi durdurur**; bu sayede bozuk yazı
   deneme kopyasında yakalanır ve main'e hiç girmez. Aynı doğrulama vitest testinde de koşar.
@@ -79,8 +81,8 @@ salı/perşembe 04:00
   amblem.
 - RSS: `/blog/rss.xml` route handler, son 20 yazı. LinkedIn cuma postu buradan okur.
 - IndexNow: anahtar dosyası `public/<anahtar>.txt`; yazar yayından sonra yeni adresi bildirir
-  (Bing, Yandex; ChatGPT araması Bing'den beslenir). Google'da site haritası yeterli; Search
-  Console erişimi varsa yazar site haritasını ayrıca gönderir, yoksa bu adım atlanır.
+  (Bing, Yandex; ChatGPT araması Bing'den beslenir). Google site haritasından bulur. Search
+  Console erişim anahtarı bugün yok; bu yüzden bu sürümde Search Console'a gönderim yapılmaz.
 - `robots.ts` değişmez: alıntı botları açık (kit `06-ai-bot-politikasi.md`). `llms.txt` yok.
 - `isIndexable` mantığı korunur: deneme kopyaları indekslenmez.
 
@@ -95,8 +97,8 @@ yalnız yazarın Railway değişkeninde ve kullanıcının Telegram sohbetinde d
 ### Dosyalar
 - `sunucu.py`: zamanlama ve durum makinesi.
 - `yazar.py`: konu seçimi, araştırma, yazım, kalite kontrolü. `--deneme [--konu <id>]` yerelde
-  üretir, `cikti/`'ya yazar; GitHub ve Telegram'a dokunmaz.
-- `yayin.py`: GitHub (dal, dosya, birleştirme, dal silme), Vercel deneme kopyası durumu, canlı
+  üretir, `cikti/`'ya yazar; GitHub'dan yalnız mevcut yazıları okur, Telegram'a ve siteye yazmaz.
+- `yayin.py`: GitHub (dal, dosya, birleştirme, dal silme, deneme kopyası durumu), canlı
   kontrol, IndexNow.
 - `telegram.py`: mesaj, düğme, komutlar (`getUpdates`, yalnız `BLOG_TG_CHAT_ID`).
 - `prompts/arastirma.md`, `prompts/yazar.md` (prompt-master ile), `prompts/duzelt.md`.
@@ -151,14 +153,14 @@ Ek: `onay_sayisi` (4'e ulaşınca `onay_modu = false`), `duraklatildi`, `bekleye
 - Taslak mesajı: başlık, 2 cümlelik özet, kelime sayısı, kaynak sayısı, deneme linki,
   düğmeler [Yayınla] [Reddet]. Düğme verisi taslağın slug'ını taşır; eski düğme "Bu taslak eski"
   cevabı alır.
-- Komutlar: `dur`, `devam`, `onayli` (onay modunu yeniden açar), `durum`.
+- Komutlar: `dur`, `devam`, `onayli` (her yazıyı kalıcı olarak onaya sunar), `otomatik` (onaysız moda döner), `durum`.
 - Yalnız `BLOG_TG_CHAT_ID` sohbeti dinlenir. Chat ID, kullanıcı bota "merhaba" yazınca alınır.
 
 ### Hesap bilgileri (Railway değişkenleri; değerler yazılmaz)
 `OPENAI_API_KEY`, `PERPLEXITY_API_KEY` (LinkedIn .env'inden), `BLOG_TG_BOT_TOKEN`,
 `BLOG_TG_CHAT_ID`, `GITHUB_TOKEN` (orkeflow hesabı, repo üzerinde push yetkisi doğrulandı),
-`VERCEL_TOKEN` + `VERCEL_PROJECT_ID` (deneme kopyası durumu), `VERCEL_BYPASS_SECRET`,
-`INDEXNOW_KEY`. Hiçbiri kayda ya da Telegram hatasına yazılmaz.
+`VERCEL_BYPASS_SECRET`, `INDEXNOW_KEY`. Deneme kopyasının durumu ve adresi Vercel anahtarı
+olmadan GitHub'ın "deployments" kayıtlarından okunur (Vercel bu kayıtları GitHub'a yazar). Hiçbiri kayda ya da Telegram hatasına yazılmaz.
 
 ## LinkedIn eki (bu oturum LinkedIn dosyalarına dokunmaz)
 
