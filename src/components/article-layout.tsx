@@ -13,16 +13,16 @@ function Block({ block }: { block: ArticleBlock }) {
     case "ul":
       return (
         <ul>
-          {block.items.map((item) => (
-            <li key={item}>{item}</li>
+          {block.items.map((item, i) => (
+            <li key={i}>{item}</li>
           ))}
         </ul>
       );
     case "ol":
       return (
         <ol>
-          {block.items.map((item) => (
-            <li key={item}>{item}</li>
+          {block.items.map((item, i) => (
+            <li key={i}>{item}</li>
           ))}
         </ol>
       );
@@ -47,8 +47,8 @@ function Block({ block }: { block: ArticleBlock }) {
               </tr>
             </thead>
             <tbody>
-              {block.rows.map(([label, a, b]) => (
-                <tr key={label}>
+              {block.rows.map(([label, a, b], i) => (
+                <tr key={i}>
                   <th scope="row">{label}</th>
                   <td>{a}</td>
                   <td>{b}</td>
@@ -132,8 +132,8 @@ export function ArticleLayout({ article, aside }: { article: Article; aside?: Re
           <div className="grid gap-4 border-t border-rule pt-8 lg:grid-cols-12 lg:gap-8">
             <h2 id="kaynaklar" className="t-label lg:col-span-3">Kaynaklar</h2>
             <ol className="grid gap-2 text-[0.95rem] text-mute lg:col-span-8 lg:col-start-5">
-              {article.sources.map((s) => (
-                <li key={s.url}>
+              {article.sources.map((s, i) => (
+                <li key={i}>
                   <a href={s.url} rel="noopener" className="link-quiet">{s.name}</a>
                   <span className="ml-2">({s.date})</span>
                 </li>

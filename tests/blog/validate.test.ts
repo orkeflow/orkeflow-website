@@ -63,3 +63,61 @@ describe("parsePost", () => {
     expect(() => parsePost(valid({ topic: "x" }), "ornek-yazi.json", services)).toThrow(/ornek-yazi\.json/);
   });
 });
+
+describe("parsePost: reserved heading ids", () => {
+  it.each(["kaynaklar", "ilgili-yazilar", "icerik", "cta-ust", "cta-1"])("rejects h2.id %s", (id) => {
+    const raw = valid({ body: [{ type: "p", text: "x" }, { type: "h2", id, text: "A" }] });
+    expect(() => parsePost(raw, "ornek-yazi.json", services)).toThrow(`body[1]: h2.id "${id}" is reserved`);
+  });
+  it("still accepts ordinary ids", () => {
+    const raw = valid({ body: [{ type: "h2", id: "ilgili", text: "A" }] });
+    expect(parsePost(raw, "ornek-yazi.json", services).body).toHaveLength(1);
+  });
+});
+
+describe("parsePost: XML-illegal control characters", () => {
+  const bad = "metin\u0008sonu";
+  it.each([
+    ["title", { title: bad }, /title contains a control character/],
+    ["summary", { summary: bad }, /summary contains a control character/],
+    ["p text", { body: [{ type: "p", text: bad }] }, /body\[0\]\.p\.text contains/],
+    ["h2 text", { body: [{ type: "h2", id: "a", text: bad }] }, /body\[0\]\.h2\.text contains/],
+    ["list item", { body: [{ type: "ul", items: ["ok", bad] }] }, /body\[0\]\.ul\.items\[1\] contains/],
+    ["note", { body: [{ type: "note", title: "t", text: "a\u000Bb" }] }, /body\[0\]\.note\.text contains/],
+    ["compare cell", { body: [{ type: "compare", columns: ["a", "b"], rows: [["x", "y", "a\u001Fb"]] }] }, /compare\.rows\[0\]\[2\] contains/],
+    ["source name", { sources: [{ name: "a￾b", url: "https://x.com", date: "2026" }] }, /sources\[0\]\.name contains/],
+  ])("rejects in %s and names the file", (_n, override, message) => {
+    expect(() => parsePost(valid(override), "ornek-yazi.json", services)).toThrow(BlogPostError);
+    expect(() => parsePost(valid(override), "ornek-yazi.json", services)).toThrow(message);
+    expect(() => parsePost(valid(override), "ornek-yazi.json", services)).toThrow(/ornek-yazi\.json/);
+  });
+  it("allows tab, newline and normal Turkish text", () => {
+    const raw = valid({ body: [{ type: "p", text: "satır\n\tşğüöçı İ" }] });
+    expect(() => parsePost(raw, "ornek-yazi.json", services)).not.toThrow();
+  });
+});
+
+describe("parsePost: dates and lengths", () => {
+  it.each(["2026-02-31", "2026-13-01", "2026-00-10", "2026-04-31"])("rejects the impossible date %s", (d) => {
+    expect(() => parsePost(valid({ publishedAt: d }), "ornek-yazi.json", services)).toThrow(/publishedAt/);
+    expect(() => parsePost(valid({ updatedAt: d }), "ornek-yazi.json", services)).toThrow(/updatedAt/);
+  });
+  it("accepts a real leap day", () => {
+    expect(parsePost(valid({ publishedAt: "2028-02-29" }), "ornek-yazi.json", services).publishedAt).toBe("2028-02-29");
+  });
+  it("caps the title at 110 characters", () => {
+    expect(parsePost(valid({ title: "a".repeat(110) }), "ornek-yazi.json", services).title).toHaveLength(110);
+    expect(() => parsePost(valid({ title: "a".repeat(111) }), "ornek-yazi.json", services)).toThrow(/title is longer than 110/);
+  });
+  it("caps the summary at 400 characters", () => {
+    expect(parsePost(valid({ summary: "a".repeat(400) }), "ornek-yazi.json", services).summary).toHaveLength(400);
+    expect(() => parsePost(valid({ summary: "a".repeat(401) }), "ornek-yazi.json", services)).toThrow(/summary is longer than 400/);
+  });
+});
+
+describe("parsePost: duplicates", () => {
+  it("dedupes relatedServices", () => {
+    const raw = valid({ relatedServices: ["is-akisi-otomasyonu", "yapay-zeka-ajanlari", "is-akisi-otomasyonu"] });
+    expect(parsePost(raw, "ornek-yazi.json", services).relatedServices).toEqual(["is-akisi-otomasyonu", "yapay-zeka-ajanlari"]);
+  });
+});

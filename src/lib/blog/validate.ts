@@ -11,6 +11,11 @@ export class BlogPostError extends Error {
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const SOURCE_DATE = /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/;
+const RESERVED_IDS = new Set(["kaynaklar", "ilgili-yazilar", "icerik"]);
+/** Characters XML 1.0 cannot carry; one of them breaks the whole RSS feed. */
+const XML_ILLEGAL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/;
+const TITLE_MAX = 110;
+const SUMMARY_MAX = 400;
 const KEYS = new Set([
   "slug", "title", "summary", "topic", "author", "publishedAt", "updatedAt",
   "body", "sources", "related", "relatedServices",
@@ -27,7 +32,9 @@ function strings(value: unknown): value is string[] {
 }
 
 function isoDate(value: unknown): value is string {
-  return typeof value === "string" && ISO_DATE.test(value) && !Number.isNaN(Date.parse(value));
+  if (typeof value !== "string" || !ISO_DATE.test(value)) return false;
+  const d = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value;
 }
 
 function block(raw: unknown, ids: Set<string>): ArticleBlock | string {
@@ -39,6 +46,7 @@ function block(raw: unknown, ids: Set<string>): ArticleBlock | string {
     case "h2":
       if (!text(b.text)) return "h2.text is empty";
       if (typeof b.id !== "string" || !SLUG.test(b.id)) return "h2.id must be a slug";
+      if (RESERVED_IDS.has(b.id) || b.id.startsWith("cta-")) return `h2.id "${b.id}" is reserved`;
       if (ids.has(b.id)) return `h2.id "${b.id}" is used twice`;
       ids.add(b.id);
       return { type: "h2", id: b.id, text: b.text };
@@ -94,6 +102,33 @@ function wordCount(body: ArticleBlock[]): number {
   return parts.join(" ").split(/\s+/).filter(Boolean).length;
 }
 
+/** Every text field a reader or the RSS feed can see, with its field name for error messages. */
+function textFields(r: Raw, body: ArticleBlock[], sources: ArticleSource[]): [string, string][] {
+  const out: [string, string][] = [["title", r.title as string], ["summary", r.summary as string]];
+  body.forEach((b, i) => {
+    const at = `body[${i}]`;
+    switch (b.type) {
+      case "p":
+      case "h2":
+        out.push([`${at}.${b.type}.text`, b.text]);
+        break;
+      case "ul":
+      case "ol":
+        b.items.forEach((item, j) => out.push([`${at}.${b.type}.items[${j}]`, item]));
+        break;
+      case "note":
+        out.push([`${at}.note.title`, b.title], [`${at}.note.text`, b.text]);
+        break;
+      case "compare":
+        b.columns.forEach((c, j) => out.push([`${at}.compare.columns[${j}]`, c]));
+        b.rows.forEach((row, j) => row.forEach((c, k) => out.push([`${at}.compare.rows[${j}][${k}]`, c])));
+        break;
+    }
+  });
+  sources.forEach((s, i) => out.push([`sources[${i}].name`, s.name]));
+  return out;
+}
+
 /** Validates one blog file. Throws BlogPostError naming the file and the field. */
 export function parsePost(raw: unknown, file: string, serviceSlugs: readonly string[]): Article {
   const fail = (message: string): never => {
@@ -108,7 +143,9 @@ export function parsePost(raw: unknown, file: string, serviceSlugs: readonly str
   if (typeof r.slug !== "string" || !SLUG.test(r.slug)) fail("slug must be lowercase ASCII words joined by -");
   if (r.slug !== expectedSlug) fail(`slug "${String(r.slug)}" must match the file name "${expectedSlug}"`);
   if (!text(r.title)) fail("title is empty");
+  if ((r.title as string).length > TITLE_MAX) fail(`title is longer than ${TITLE_MAX} characters`);
   if (!text(r.summary)) fail("summary is empty");
+  if ((r.summary as string).length > SUMMARY_MAX) fail(`summary is longer than ${SUMMARY_MAX} characters`);
   if (typeof r.topic !== "string" || !isBlogTopic(r.topic)) fail(`topic "${String(r.topic)}" is unknown`);
   if (!text(r.author)) fail("author is empty");
   if (!isoDate(r.publishedAt)) fail("publishedAt must be YYYY-MM-DD");
@@ -130,6 +167,10 @@ export function parsePost(raw: unknown, file: string, serviceSlugs: readonly str
     return typeof result === "string" ? fail(`sources[${i}]: ${result}`) : result;
   });
 
+  for (const [field, value] of textFields(r, body, sources)) {
+    if (XML_ILLEGAL.test(value)) fail(`${field} contains a control character that is not allowed`);
+  }
+
   if (!Array.isArray(r.related) || !r.related.every((s) => typeof s === "string")) fail("related must be a list of slugs");
   if (!strings(r.relatedServices)) fail("relatedServices must be a list");
   for (const s of r.relatedServices as string[]) {
@@ -148,6 +189,6 @@ export function parsePost(raw: unknown, file: string, serviceSlugs: readonly str
     body,
     sources,
     related: r.related as string[],
-    relatedServices: r.relatedServices as ServiceSlug[],
+    relatedServices: [...new Set(r.relatedServices as string[])] as ServiceSlug[],
   };
 }

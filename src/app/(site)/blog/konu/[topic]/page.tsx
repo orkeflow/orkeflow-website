@@ -17,11 +17,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/blog/konu/[topic]">): Promise<Metadata> {
   const { topic } = await params;
   if (!isBlogTopic(topic)) return {};
-  return pageMetadata({
+  const meta = pageMetadata({
     title: `${topicLabels[topic]} yazıları`,
     description: `Orkeflow blogunda ${topicLabels[topic].toLocaleLowerCase("tr")} konusundaki yazılar: sorulan soruların sade ve kaynaklı cevapları.`,
     path: `/blog/konu/${topic}`,
   });
+  // A topic with no posts is a thin page: keep it out of the index but let crawlers follow its links.
+  return postsByTopic(topic).length === 0 ? { ...meta, robots: { index: false, follow: true } } : meta;
 }
 
 export default async function TopicPage({ params }: PageProps<"/blog/konu/[topic]">) {

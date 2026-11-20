@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { Article } from "@/content/types";
-import { blogPostingJsonLd, rssXml, trimDescription } from "@/lib/blog/seo";
+import { posts } from "@/lib/blog/posts";
+import { absoluteUrl } from "@/lib/site-config";
+import { assertFeedOrigin, blogPostingJsonLd, rssXml, trimDescription } from "@/lib/blog/seo";
 
 const post: Article = {
   slug: "ornek", title: "Sipariş & stok: <ne> değişir?", summary: "Özet & ayrıntı.", topic: "toptanci-siparis",
@@ -46,5 +48,44 @@ describe("rssXml", () => {
     expect(xml.match(/<item>/g)).toHaveLength(20);
     expect(xml).toMatch(/^<\?xml version="1.0" encoding="UTF-8"\?>/);
     expect(xml).toContain("<pubDate>Tue, 24 Nov 2026");
+  });
+
+  it("strips XML-illegal control characters instead of breaking the feed", () => {
+    const xml = rssXml([{ ...post, title: "a\u0008b\u000Bc￾d", summary: "x\u0000y" }]);
+    expect(xml).toContain("<title>abcd</title>");
+    expect(xml).toContain("<description>xy</description>");
+    expect(xml).not.toMatch(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/);
+  });
+
+  // The caller passes `posts`, which the loader sorts newest first; rssXml keeps the order it is given.
+  it("keeps the input order and uses one canonical URL for link and guid", () => {
+    const input = ["c", "a", "b"].map((slug) => ({ ...post, slug }));
+    const items = rssXml(input).match(/<item>.*?<\/item>/g)!;
+    expect(items).toHaveLength(3);
+    items.forEach((item, i) => {
+      const url = absoluteUrl(`/blog/${input[i].slug}`);
+      expect(item).toContain(`<link>${url}</link>`);
+      expect(item).toContain(`<guid isPermaLink="true">${url}</guid>`);
+      expect(item.match(/<link>(.*?)<\/link>/)![1]).toBe(item.match(/<guid[^>]*>(.*?)<\/guid>/)![1]);
+    });
+  });
+
+  it("lists the real posts newest first (pubDate never increases)", () => {
+    const dates = [...rssXml(posts).matchAll(/<pubDate>(.*?)<\/pubDate>/g)].map((m) => Date.parse(m[1]));
+    expect(dates.length).toBeGreaterThan(0);
+    for (let i = 1; i < dates.length; i++) expect(dates[i]).toBeLessThanOrEqual(dates[i - 1]);
+  });
+});
+
+describe("assertFeedOrigin", () => {
+  it("throws in production without a configured site URL", () => {
+    expect(() => assertFeedOrigin({ environment: "production", hasProductionUrl: false })).toThrow(
+      "NEXT_PUBLIC_SITE_URL is required for the RSS feed in production",
+    );
+  });
+  it("passes in production with a URL and in other environments without one", () => {
+    expect(() => assertFeedOrigin({ environment: "production", hasProductionUrl: true })).not.toThrow();
+    expect(() => assertFeedOrigin({ environment: "development", hasProductionUrl: false })).not.toThrow();
+    expect(() => assertFeedOrigin({ environment: "preview", hasProductionUrl: false })).not.toThrow();
   });
 });

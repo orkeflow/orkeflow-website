@@ -32,11 +32,24 @@ export function blogPostingJsonLd(post: Article): Record<string, unknown> {
   };
 }
 
+/** Escapes text for XML and drops characters XML 1.0 forbids, so one bad character cannot break the feed. */
 function xml(text: string): string {
-  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  return text
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-/** RSS 2.0 feed of the 20 newest posts. The LinkedIn company line reads this on Thursdays. */
+/** The feed's absolute links need a real origin; a production build without one would publish preview URLs. */
+export function assertFeedOrigin(config: { environment: string; hasProductionUrl: boolean }): void {
+  if (config.environment === "production" && !config.hasProductionUrl) {
+    throw new Error("NEXT_PUBLIC_SITE_URL is required for the RSS feed in production");
+  }
+}
+
+/**
+ * RSS 2.0 feed of the first 20 items, in the order given. Callers pass `posts`, which the loader
+ * sorts newest first. The LinkedIn company line reads this on Thursdays.
+ */
 export function rssXml(items: Article[]): string {
   const entries = items.slice(0, 20).map((p) => {
     const url = absoluteUrl(`/blog/${p.slug}`);

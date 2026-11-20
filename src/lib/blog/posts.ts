@@ -24,7 +24,7 @@ export function loadPosts(dir: string): Article[] {
     .map((f) => parsePost(readJson(dir, f), f, serviceSlugs));
   const known = new Set(loaded.map((p) => p.slug));
   return loaded
-    .map((p) => ({ ...p, related: p.related.filter((s) => s !== p.slug && known.has(s)) }))
+    .map((p) => ({ ...p, related: [...new Set(p.related)].filter((s) => s !== p.slug && known.has(s)) }))
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.slug.localeCompare(b.slug));
 }
 

@@ -32,6 +32,15 @@ describe("loadPosts", () => {
     expect(loadPosts(d).find((p) => p.slug === "a")!.related).toEqual(["b"]);
   });
 
+  it("dedupes related slugs, keeping the first occurrence", () => {
+    const d = dir({
+      "a.json": post("a", "2026-11-24", { related: ["c", "b", "c", "b"] }),
+      "b.json": post("b", "2026-11-20"),
+      "c.json": post("c", "2026-11-19"),
+    });
+    expect(loadPosts(d).find((p) => p.slug === "a")!.related).toEqual(["c", "b"]);
+  });
+
   it("ignores files that are not .json", () => {
     const d = dir({ "a.json": post("a", "2026-11-24"), "README.md": "x" });
     expect(loadPosts(d)).toHaveLength(1);
