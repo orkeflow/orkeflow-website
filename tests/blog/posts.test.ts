@@ -1,4 +1,4 @@
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -49,6 +49,17 @@ describe("loadPosts", () => {
   it("fails on an invalid file", () => {
     const d = dir({ "a.json": post("a", "dün") });
     expect(() => loadPosts(d)).toThrow(/a\.json/);
+  });
+});
+
+describe("loadPosts covers", () => {
+  it("needs the cover file in the public folder", () => {
+    const d = dir({ "a.json": post("a", "2026-11-01", { cover: "/media/blog/a.jpg" }) });
+    const pub = mkdtempSync(join(tmpdir(), "pub-"));
+    expect(() => loadPosts(d, pub)).toThrow(/cover file/);
+    mkdirSync(join(pub, "media/blog"), { recursive: true });
+    writeFileSync(join(pub, "media/blog/a.jpg"), "jpg");
+    expect(loadPosts(d, pub)[0].cover).toBe("/media/blog/a.jpg");
   });
 });
 
