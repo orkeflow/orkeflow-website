@@ -19,7 +19,9 @@ export function blogPostingJsonLd(post: Article): Record<string, unknown> {
     description: post.summary,
     mainEntityOfPage: url,
     url,
-    image: absoluteUrl(`/blog/${post.slug}/opengraph-image`),
+    image: post.cover
+      ? [absoluteUrl(post.cover), absoluteUrl(`/blog/${post.slug}/opengraph-image`)]
+      : absoluteUrl(`/blog/${post.slug}/opengraph-image`),
     inLanguage: "tr-TR",
     datePublished: post.publishedAt,
     dateModified: post.updatedAt ?? post.publishedAt,

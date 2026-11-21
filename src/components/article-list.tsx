@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { topicLabels } from "@/content/blog-topics";
 import type { Article } from "@/content/types";
@@ -23,11 +24,24 @@ export function ArticleList({ items, headingLevel = 2 }: { items: Article[]; hea
               </Heading>
               <p className="measure mt-3 text-soft">{article.summary}</p>
             </div>
-            <div aria-hidden="true" className="hidden justify-end lg:col-span-2 lg:flex lg:pt-1.5">
-              <span className="inline-flex size-12 items-center justify-center rounded-full border border-field text-ink transition-colors group-hover:border-cyan group-hover:text-cyan">
-                <ArrowRight size={20} />
-              </span>
-            </div>
+            {article.cover ? (
+              <div aria-hidden="true" className="lg:col-span-2 lg:pt-1.5">
+                <Image
+                  src={article.cover}
+                  alt=""
+                  width={1536}
+                  height={1024}
+                  sizes="(min-width: 1024px) 16vw, 100vw"
+                  className="h-auto w-full max-w-md rounded-md border border-rule"
+                />
+              </div>
+            ) : (
+              <div aria-hidden="true" className="hidden justify-end lg:col-span-2 lg:flex lg:pt-1.5">
+                <span className="inline-flex size-12 items-center justify-center rounded-full border border-field text-ink transition-colors group-hover:border-cyan group-hover:text-cyan">
+                  <ArrowRight size={20} />
+                </span>
+              </div>
+            )}
           </Link>
         </li>
       ))}

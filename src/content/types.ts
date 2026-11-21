@@ -100,6 +100,8 @@ export type Article = {
   /** ISO date (YYYY-MM-DD). Every file in src/content/blog is published. */
   publishedAt: string;
   updatedAt?: string;
+  /** Cover image under public/, always `/media/blog/<slug>.jpg` (1536x1024). Optional. */
+  cover?: string;
   /** Computed from the word count by the loader, never stored in the file. */
   readingMinutes: number;
   body: ArticleBlock[];

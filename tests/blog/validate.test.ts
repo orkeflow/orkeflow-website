@@ -50,9 +50,17 @@ describe("parsePost", () => {
     ["source without https", valid({ sources: [{ name: "X", url: "ftp://x", date: "2026" }] }), "ornek-yazi.json", /sources\[0\]/],
     ["source with bad date", valid({ sources: [{ name: "X", url: "https://x.com", date: "dün" }] }), "ornek-yazi.json", /sources\[0\]/],
     ["status field is not allowed", valid({ status: "draft" }), "ornek-yazi.json", /status/],
+    ["cover outside /media/blog", valid({ cover: "/brand/x.jpg" }), "ornek-yazi.json", /cover/],
+    ["cover named after another post", valid({ cover: "/media/blog/baska.jpg" }), "ornek-yazi.json", /cover/],
   ])("rejects: %s", (_name, raw, file, message) => {
     expect(() => parsePost(raw, file, services)).toThrow(BlogPostError);
     expect(() => parsePost(raw, file, services)).toThrow(message);
+  });
+
+  it("keeps a cover at /media/blog/<slug>.jpg", () => {
+    expect(parsePost(valid({ cover: "/media/blog/ornek-yazi.jpg" }), "ornek-yazi.json", services).cover)
+      .toBe("/media/blog/ornek-yazi.jpg");
+    expect(parsePost(valid(), "ornek-yazi.json", services).cover).toBeUndefined();
   });
 
   it("accepts a Windows-style file path", () => {

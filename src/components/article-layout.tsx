@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Article, ArticleBlock } from "@/content/types";
@@ -103,6 +104,20 @@ export function ArticleLayout({ article, aside }: { article: Article; aside?: Re
           </div>
         </div>
       </header>
+
+      {article.cover ? (
+        <div className="shell">
+          <Image
+            src={article.cover}
+            alt={`${article.title}: yazının özet görseli`}
+            width={1536}
+            height={1024}
+            priority
+            sizes="(min-width: 1024px) 75vw, 100vw"
+            className="h-auto w-full rounded-lg border border-rule lg:w-9/12"
+          />
+        </div>
+      ) : null}
 
       <div className="shell section grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
         {toc.length > 1 ? (

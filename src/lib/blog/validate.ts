@@ -17,11 +17,16 @@ const XML_ILLEGAL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/;
 const TITLE_MAX = 110;
 const SUMMARY_MAX = 400;
 const KEYS = new Set([
-  "slug", "title", "summary", "topic", "author", "publishedAt", "updatedAt",
+  "slug", "title", "summary", "topic", "author", "publishedAt", "updatedAt", "cover",
   "body", "sources", "related", "relatedServices",
 ]);
 
 type Raw = Record<string, unknown>;
+
+/** The only place a post's cover may live; the blog writer commits it there before the post. */
+export function coverPath(slug: string): string {
+  return `/media/blog/${slug}.jpg`;
+}
 
 function text(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
@@ -154,6 +159,10 @@ export function parsePost(raw: unknown, file: string, serviceSlugs: readonly str
     if ((r.updatedAt as string) < (r.publishedAt as string)) fail("updatedAt is before publishedAt");
   }
 
+  if (r.cover !== undefined && r.cover !== coverPath(r.slug as string)) {
+    fail(`cover must be "${coverPath(r.slug as string)}"`);
+  }
+
   if (!Array.isArray(r.body) || r.body.length === 0) fail("body is empty");
   const ids = new Set<string>();
   const body = (r.body as unknown[]).map((b, i) => {
@@ -185,6 +194,7 @@ export function parsePost(raw: unknown, file: string, serviceSlugs: readonly str
     author: r.author as string,
     publishedAt: r.publishedAt as string,
     ...(r.updatedAt ? { updatedAt: r.updatedAt as string } : {}),
+    ...(r.cover ? { cover: r.cover as string } : {}),
     readingMinutes: Math.max(1, Math.ceil(wordCount(body) / 200)),
     body,
     sources,

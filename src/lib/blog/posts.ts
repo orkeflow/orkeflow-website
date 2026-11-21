@@ -1,5 +1,5 @@
 import "server-only";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import type { BlogTopic } from "@/content/blog-topics";
 import { services } from "@/content/services";
@@ -17,11 +17,18 @@ function readJson(dir: string, file: string): unknown {
   }
 }
 
-/** Reads and validates every post in `dir`. Any invalid file stops the build. */
-export function loadPosts(dir: string): Article[] {
+/** Reads and validates every post in `dir`. Any invalid file, or a cover that is not in
+ * `publicDir`, stops the build. */
+export function loadPosts(dir: string, publicDir = join(process.cwd(), "public")): Article[] {
   const loaded = readdirSync(dir)
     .filter((f) => f.endsWith(".json"))
-    .map((f) => parsePost(readJson(dir, f), f, serviceSlugs));
+    .map((f) => {
+      const post = parsePost(readJson(dir, f), f, serviceSlugs);
+      if (post.cover && !existsSync(join(publicDir, post.cover))) {
+        throw new BlogPostError(f, `cover file ${post.cover} is missing`);
+      }
+      return post;
+    });
   const known = new Set(loaded.map((p) => p.slug));
   return loaded
     .map((p) => ({ ...p, related: [...new Set(p.related)].filter((s) => s !== p.slug && known.has(s)) }))
