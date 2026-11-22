@@ -52,6 +52,7 @@ export const aiGuideBlocks: QuestionBlock[] = [
       "Maliyeti iki yöntemle düşük tutuyoruz. Birincisi, her işe en büyük modeli koymamak: sipariş asistanında bayinin mesajını anlamak için küçük ve hızlı bir model yeterli. İkincisi, modelin işini daraltmak: fiyat, stok ve onay kuralla yapıldığı için model yalnızca anlamakla uğraşır. Her yapay zekâ çağrısı, harcadığı metin miktarıyla birlikte kaydedilir; böylece maliyet tahmin edilmez, ölçülür.",
       "Kurulum maliyeti ise bağlanacak araçların sayısına, istisnalara ve onay adımlarına bağlıdır. Bunu kapsamı görmeden söylemek doğru olmaz; keşif aşamasından sonra yazılı olarak paylaşırız.",
     ],
+    link: { href: "/chatgpt-openai-entegrasyonu", label: "OpenAI önbelleği maliyeti nasıl düşürür?" },
     source: "Kaynak: OpenAI ve Anthropic fiyatlandırma sayfaları (erişim: Kasım 2026).",
   },
   {

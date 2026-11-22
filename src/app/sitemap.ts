@@ -11,6 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     "/whatsapp-siparis-asistani",
     "/isletmeler-icin-yapay-zeka",
+    "/claude-ile-is-otomasyonu",
+    "/chatgpt-openai-entegrasyonu",
     "/hizmetler",
     "/cozumler",
     "/yaklasimimiz",

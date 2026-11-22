@@ -58,6 +58,16 @@ export function LandingFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/claude-ile-is-otomasyonu" className="hover:text-[#E6531D] transition-colors">
+                  Claude ile Otomasyon
+                </Link>
+              </li>
+              <li>
+                <Link href="/chatgpt-openai-entegrasyonu" className="hover:text-[#E6531D] transition-colors">
+                  ChatGPT ve OpenAI Entegrasyonu
+                </Link>
+              </li>
+              <li>
                 <Link href="/#iletisim" className="hover:text-[#E6531D] transition-colors">
                   İletişim & Teklif
                 </Link>
