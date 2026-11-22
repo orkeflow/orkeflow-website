@@ -2,7 +2,7 @@
 // public/brand/orkeflow-emblem.png (the orange/graphite triadic emblem, transparent).
 // The old ring logo (brand/output/orkeflow-logo-*, orkeflow-mark, favicon.svg) is retired and
 // must not be copied back. Run with `npm run sync:brand` after the emblem file changes.
-import { copyFile, mkdir, stat, writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -78,21 +78,3 @@ await write(
 const icon = ico(await Promise.all([16, 32, 48].map(async (s) => ({ size: s, data: await sized(square, s, s >= 32 ? 1 : 0) }))));
 await write("public/favicon.ico", icon);
 await write("src/app/favicon.ico", icon);
-
-// The hero film is still produced by the brand kit.
-const media = [
-  ["orkeflow-hero-1080p.mp4", "media/orkeflow-hero-1080p.mp4"],
-  ["orkeflow-hero-poster.jpg", "media/orkeflow-hero-poster.jpg"],
-];
-for (const [from, to] of media) {
-  const src = join(root, "brand", "output", from);
-  try {
-    await stat(src);
-  } catch {
-    console.warn(`EKSİK: ${from} bulunamadı; yerine başka bir dosya konulmadı.`);
-    process.exitCode = 1;
-    continue;
-  }
-  await copyFile(src, join(root, "public", to));
-  console.log(`kopyalandı: ${from} -> public/${to}`);
-}

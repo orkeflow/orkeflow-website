@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHead } from "@/components/page-head";
 import { CtaBand } from "@/components/cta-band";
-import { ScenarioFilm } from "@/components/scenario-film";
 import { WorkflowExample } from "@/components/workflow-example";
 import { TrackView } from "@/components/track-view";
 import { ArrowRight } from "@/components/icons";
@@ -98,12 +97,6 @@ export default async function ScenarioPage({ params }: PageProps<"/cozumler/[slu
           <span className="sr-only">: gerçek bir müşteri çalışması değildir.</span>
         </p>
       </PageHead>
-
-      <section aria-label={`${scenario.title} senaryo filmi`} className="section pb-0 pt-12 lg:pt-16">
-        <div className="shell">
-          <ScenarioFilm slug={scenario.slug} title={scenario.title} description={scenario.filmDescription} />
-        </div>
-      </section>
 
       <section aria-label="Senaryonun akışı" className="section pt-12 lg:pt-16">
         <div className="shell">

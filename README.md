@@ -1,6 +1,6 @@
 # Orkeflow web sitesi
 
-Orkeflow yapay zekâ ve otomasyon ajansının çok sayfalı Türkçe web sitesi. `prd.md` içindeki P0 ve P1 kapsamını uygular. Uygulama proje kökündedir; marka kiti (logo, film, önizleme sayfası ve üretim betikleri) değiştirilmeden `brand/` klasöründe durur.
+Orkeflow yapay zekâ ve otomasyon ajansının çok sayfalı Türkçe web sitesi. `prd.md` içindeki P0 ve P1 kapsamını uygular. Uygulama proje kökündedir; eski marka kiti (logo, önizleme sayfası ve üretim betikleri) değiştirilmeden `brand/` klasöründe durur.
 
 - **Altyapı:** Next.js 16.3.8 (App Router, Turbopack), React 19.2, TypeScript, Tailwind CSS 4
 - **Node:** 22.12 veya üzeri (geliştirme Node 25.8 ile yapıldı)
@@ -37,7 +37,7 @@ QA betikleri `playwright-core` ile bilgisayarda kurulu Microsoft Edge'i kullanı
 
 | Rota | İçerik |
 |---|---|
-| `/` | Değer önerisi, tanıtım filmi, iş yükü defteri, hizmetler, etkileşimli örnek, örnek senaryolar, süreç, kontrol, zaman hesaplayıcısı, SSS, iletişim çağrısı |
+| `/` | Değer önerisi, iş yükü defteri, hizmetler, etkileşimli örnek, örnek senaryolar, süreç, kontrol, zaman hesaplayıcısı, SSS, iletişim çağrısı |
 | `/hizmetler` | Hizmet listesi ve “Hangisiyle başlamalı?” yönlendirmesi |
 | `/hizmetler/yapay-zeka-ajanlari` | Hizmet detayı |
 | `/hizmetler/is-akisi-otomasyonu` | Hizmet detayı |
@@ -70,15 +70,15 @@ Orkeflow website/
 │  └─ lib/            Site yapılandırması, SEO, ölçüm, form doğrulama ve teslimat
 ├─ public/
 │  ├─ brand/          Logo SVG'leri ve amblem (brand/output'tan birebir kopya)
-│  ├─ media/          Tanıtım filmi MP4 ve posteri (birebir kopya)
+│  ├─ media/          Blog kapak görselleri
 │  └─ favicon.*       Favicon dosyaları
 ├─ scripts/           sync-brand, qa-screens, qa-flows (Node)
 ├─ brand/             Marka kiti: değiştirilmeden korunur
 │  ├─ index.html      Marka önizleme sayfası (tarayıcıda doğrudan açılır)
-│  ├─ output/         Kaynak logo, amblem, favicon, film ve poster dosyaları
+│  ├─ output/         Eski halka logo ve favicon dosyaları (emekli)
 │  ├─ scripts/        build_brand.py, package_brand.py (Python)
 │  ├─ README.md       Marka kimliği ve yeniden üretim rehberi
-│  ├─ PROMPTLAR.md    Logo ve film üretim promptları
+│  ├─ PROMPTLAR.md    Eski logo üretim promptları
 │  ├─ requirements.txt
 │  └─ orkeflow-brand-kit.zip
 ├─ .claude/          Claude Code proje ayarları
@@ -108,7 +108,7 @@ npm run sync:brand
 
 ## Marka varlıkları
 
-Tek marka işareti turuncu-grafit üçlü amblemdir: `public/brand/orkeflow-emblem.png` (şeffaf, yazısız). Eski halka logo (`brand/output/orkeflow-logo-*`, `orkeflow-mark`, `favicon.svg`) emekliye ayrıldı ve sitede kullanılmaz. `npm run sync:brand` amblemden bütün boyutları üretir ve ana sayfa filmini marka kitinden kopyalar.
+Tek marka işareti turuncu-grafit üçlü amblemdir: `public/brand/orkeflow-emblem.png` (şeffaf, yazısız). Eski halka logo (`brand/output/orkeflow-logo-*`, `orkeflow-mark`, `favicon.svg`) emekliye ayrıldı ve sitede kullanılmaz. `npm run sync:brand` amblemden bütün boyutları üretir (2026-11-22'den beri film kopyalamaz).
 
 | Dosya | Web yolu | Kullanım |
 |---|---|---|
@@ -116,13 +116,9 @@ Tek marka işareti turuncu-grafit üçlü amblemdir: `public/brand/orkeflow-embl
 | `orkeflow-emblem-128.png` (üretilir) | `/brand/orkeflow-emblem-128.png` | `BrandLogo` (amblem + "Orkeflow" yazısı) ve `BrandMark`: header, footer, mobil menü, panel, giriş, hakkımızda |
 | `orkeflow-emblem-512.png` (üretilir) | `/brand/orkeflow-emblem-512.png` | Yapılandırılmış veri logosu, paylaşım görseli |
 | `favicon.ico`, `favicon.png`, `apple-touch-icon.png` (üretilir) | `/favicon.ico`, `/favicon.png`, `/apple-touch-icon.png` | Tarayıcı ve ana ekran ikonları |
-| `brand/output/orkeflow-hero-1080p.mp4` | `/media/orkeflow-hero-1080p.mp4` | Ana sayfa filmi |
-| `brand/output/orkeflow-hero-poster.jpg` | `/media/orkeflow-hero-poster.jpg` | Film posteri ve hata durumu |
 
 Paylaşım görseli (`/opengraph-image`) derleme sırasında `src/app/opengraph-image.tsx` koduyla amblem PNG'si ve marka renklerinden üretilir.
-Film kuralları: ayrı 16:9 çerçeve, `object-fit: contain`, üzerine yazı veya düğme yok; film sessiz ve döngülü olarak otomatik oynar. Görünür alandan veya sekmeden çıkınca durur. Yüklenemezse poster kalır, “Tekrar dene” ve “Video dosyasını aç” seçenekleri çıkar.
-
-4 Ekim 2026 video kalite güncellemesi: `brand/output/orkeflow-hero-4k-60fps.mp4` kaynak çizimlerden yeniden üretilmiş 4K/60 fps ana dosyadır. Siteye sunulan `public/media/orkeflow-hero-1080p.mp4`, bu kaynaktan türetilmiş 1080p/60 fps sürümdür. İnce çizgiler ve yazılar supersampling ile temizlenir; kareler doğal 60 fps olarak hesaplanır. Logo, sahne içeriği ve 12 saniyelik döngü korunur. Önceki video `brand/output/previous/` altında yedeklidir. Yalnızca film için `brand/.venv/Scripts/python.exe brand/scripts/render_video_hq.py`, ardından `npm run sync:brand` çalıştırın. Film ve poster URL'leri eski önbellek kopyalarını atlamak için birlikte sürümlenir. İki MP4'ün decode/kare kontrolleri `brand/output/video-hq-validation.json` içindedir.
+Eski lacivert tasarımdaki ana sayfa filmi ve dört çözüm senaryosu filmi 2026-11-22'de siteden ve marka kitinden kaldırıldı; sitede video yoktur.
 
 Tipografi: Barlow (OFL, Türkçe destekli, Bahnschrift'e yakın DIN ailesi) `next/font` ile sitenin kendi sunucusundan yüklenir; Bahnschrift yedek olarak tanımlıdır. Font dosyası projeye elle eklenmedi.
 

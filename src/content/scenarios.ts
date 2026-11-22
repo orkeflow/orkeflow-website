@@ -37,8 +37,6 @@ export const scenarios: Scenario[] = [
       "Eksik bilgili talepler ayrı bir listede görünür.",
       "Takip görevleri son tarihleriyle tek yerde izlenir.",
     ],
-    filmDescription:
-      "Yeni şirket talebi alınır. Zorunlu alanlar kontrol edilir ve ihtiyaç yeni proje olarak sınıflandırılır. Satış ekibi kaydı onayladıktan sonra CRM kaydı ve takip görevi oluşturulur.",
     isExample: true,
   },
   {
@@ -70,8 +68,6 @@ export const scenarios: Scenario[] = [
       "Acil işaretli talepler kuyruğun başında görünür.",
       "Bilgi kaynağında yanıtı olmayan sorular ayrıca listelenir; bu liste dokümanın güncellenmesine yardımcı olur.",
     ],
-    filmDescription:
-      "Siparişin teslimat durumu sorulur. Talep teslimat olarak etiketlenir. Sipariş durumu kaynaktan kontrol edilir ve kaynaklı bir yanıt taslağı hazırlanır. Destek temsilcisinin onayından sonra yanıt gönderilir.",
     isExample: true,
   },
   {
@@ -103,8 +99,6 @@ export const scenarios: Scenario[] = [
       "Depo ekibi hazırlık listesini tek yerden görür.",
       "Müşteri bilgilendirmeleri sipariş durumuyla tutarlı olur.",
     ],
-    filmDescription:
-      "Örnek bir siparişin stok ve ödeme kontrolleri geçer, adresinde eksik alan bulunur. Sipariş kontrol listesine ayrılır ve düzeltme görevi açılır. Operasyon ekibi adres düzeltme mesajını onayladıktan sonra müşteri bilgilendirilir.",
     isExample: true,
   },
   {
@@ -136,8 +130,6 @@ export const scenarios: Scenario[] = [
       "Veri hataları rapor paylaşılmadan önce görünür olur.",
       "Ekip, raporu hazırlamak yerine okumaya zaman ayırır.",
     ],
-    filmDescription:
-      "Pazartesi tetikleyicisi satış, destek ve sipariş verilerini birleştirir. Kurallı doğrulama eksik satırı işaretler. Ajan, hesaplanmış değerler için açıklama taslağı hazırlar. Operasyon sorumlusu onayından sonra rapor paylaşılır ve eksik satır için düzeltme görevi açılır.",
     isExample: true,
   },
 ];

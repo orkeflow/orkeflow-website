@@ -17,10 +17,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     // Next 16 blocks query strings on local images unless listed exactly.
-    // Keep `search` in step with POSTER_SRC in src/components/hero-film.tsx.
     localPatterns: [
       { pathname: "/**", search: "" },
-      { pathname: "/media/orkeflow-hero-poster.jpg", search: "?v=20261004-hq" },
     ],
   },
   // Retired public addresses lead to the home page or its contact section.

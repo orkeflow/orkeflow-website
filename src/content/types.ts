@@ -71,7 +71,6 @@ export type Scenario = {
   action: string;
   expected: string[];
   /** Scene description of the scenario film, read to screen readers. */
-  filmDescription: string;
   /** Always true: there are no real case studies yet. */
   isExample: true;
 };
