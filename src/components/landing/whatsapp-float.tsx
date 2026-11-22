@@ -3,7 +3,7 @@
 export function WhatsAppFloat() {
   return (
     <a
-      href="https://wa.me/90XXXXXXXXXX?text=Merhaba%2C%20Orkeflow%20web%20sitesinden%20yaz%C4%B1yorum.%20Bilgi%20almak%20istiyorum."
+      href="https://wa.me/905441089676?text=Merhaba%2C%20Orkeflow%20web%20sitesinden%20yaz%C4%B1yorum.%20Bilgi%20almak%20istiyorum."
       target="_blank"
       rel="noopener noreferrer"
       aria-label="WhatsApp üzerinden yazın"

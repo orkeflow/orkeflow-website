@@ -118,7 +118,7 @@ export function LandingFooter() {
               </li>
               <li>
                 <a
-                  href="https://wa.me/90XXXXXXXXXX"
+                  href="https://wa.me/905441089676"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 hover:text-[#E6531D] transition-colors"
