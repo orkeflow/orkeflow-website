@@ -12,7 +12,6 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  // The repository root holds the brand kit; this app is self-contained.
   turbopack: { root },
   poweredByHeader: false,
   images: {

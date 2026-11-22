@@ -1,7 +1,6 @@
 // Builds every logo and icon file the site serves from the one binding brand source:
 // public/brand/orkeflow-emblem.png (the orange/graphite triadic emblem, transparent).
-// The old ring logo (brand/output/orkeflow-logo-*, orkeflow-mark, favicon.svg) is retired and
-// must not be copied back. Run with `npm run sync:brand` after the emblem file changes.
+// The old ring logo and its brand kit were deleted on 2026-11-22. Run with `npm run sync:brand` after the emblem file changes.
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";

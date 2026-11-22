@@ -1,6 +1,6 @@
 # Orkeflow web sitesi
 
-Orkeflow yapay zekâ ve otomasyon ajansının çok sayfalı Türkçe web sitesi. `prd.md` içindeki P0 ve P1 kapsamını uygular. Uygulama proje kökündedir; eski marka kiti (logo, önizleme sayfası ve üretim betikleri) değiştirilmeden `brand/` klasöründe durur.
+Orkeflow yapay zekâ ve otomasyon ajansının çok sayfalı Türkçe web sitesi. `prd.md` içindeki P0 ve P1 kapsamını uygular. Uygulama proje kökündedir.
 
 - **Altyapı:** Next.js 16.3.8 (App Router, Turbopack), React 19.2, TypeScript, Tailwind CSS 4
 - **Node:** 22.12 veya üzeri (geliştirme Node 25.8 ile yapıldı)
@@ -65,22 +65,14 @@ QA betikleri `playwright-core` ile bilgisayarda kurulu Microsoft Edge'i kullanı
 Orkeflow website/
 ├─ src/
 │  ├─ app/            Rotalar, API uç noktası, globals.css (tokenlar), components.css
-│  ├─ components/     Bileşenler (BrandLogo, SiteHeader, MobileMenu, HeroFilm, WorkflowExample, TimeEstimator, Faq, LeadForm, ArticleLayout…)
+│  ├─ components/     Bileşenler (BrandLogo, SiteHeader, MobileMenu, WorkflowExample, TimeEstimator, Faq, LeadForm, ArticleLayout…)
 │  ├─ content/        Tipli içerik: hizmetler, senaryolar, yazılar, ana sayfa, hakkımızda
 │  └─ lib/            Site yapılandırması, SEO, ölçüm, form doğrulama ve teslimat
 ├─ public/
-│  ├─ brand/          Logo SVG'leri ve amblem (brand/output'tan birebir kopya)
+│  ├─ brand/          Turuncu-grafit amblem ve üretilen boyutları
 │  ├─ media/          Blog kapak görselleri
 │  └─ favicon.*       Favicon dosyaları
 ├─ scripts/           sync-brand, qa-screens, qa-flows (Node)
-├─ brand/             Marka kiti: değiştirilmeden korunur
-│  ├─ index.html      Marka önizleme sayfası (tarayıcıda doğrudan açılır)
-│  ├─ output/         Eski halka logo ve favicon dosyaları (emekli)
-│  ├─ scripts/        build_brand.py, package_brand.py (Python)
-│  ├─ README.md       Marka kimliği ve yeniden üretim rehberi
-│  ├─ PROMPTLAR.md    Eski logo üretim promptları
-│  ├─ requirements.txt
-│  └─ orkeflow-brand-kit.zip
 ├─ .claude/          Claude Code proje ayarları
 │  ├─ CLAUDE.md       Proje talimatları (AGENTS.md'yi içe alır)
 │  ├─ AGENTS.md       Next.js 16 ajan kuralları
@@ -96,19 +88,9 @@ Orkeflow website/
 
 `.claude/skills/` altındaki skill'ler kişisel kurulumdan kopyalanmıştır; projeyi açan herkes aynı tasarım kurallarıyla çalışır. Aynı adlı kişisel skill'ler de kuruluysa Claude Code listesinde iki kez görünebilirler. Next.js 16, bir AI ajanı `next dev` çalıştırdığında kökte `AGENTS.md`/`CLAUDE.md` bulamazsa bunları yeniden oluşturur; böyle bir durumda kökte oluşan kopyalar silinebilir, güncel talimatlar `.claude/` altındadır.
 
-Marka kitinin Python ortamı `brand/.venv` altındadır. Marka dosyalarını yeniden üretmek için `brand/` klasöründen çalıştırın:
-
-```powershell
-cd brand
-.\.venv\Scripts\python.exe scripts\build_brand.py
-.\.venv\Scripts\python.exe scripts\package_brand.py
-cd ..
-npm run sync:brand
-```
-
 ## Marka varlıkları
 
-Tek marka işareti turuncu-grafit üçlü amblemdir: `public/brand/orkeflow-emblem.png` (şeffaf, yazısız). Eski halka logo (`brand/output/orkeflow-logo-*`, `orkeflow-mark`, `favicon.svg`) emekliye ayrıldı ve sitede kullanılmaz. `npm run sync:brand` amblemden bütün boyutları üretir (2026-11-22'den beri film kopyalamaz).
+Tek marka işareti turuncu-grafit üçlü amblemdir: `public/brand/orkeflow-emblem.png` (şeffaf, yazısız). Eski halka logo ve marka kiti 2026-11-22'de projeden silindi. `npm run sync:brand` amblemden bütün boyutları üretir (2026-11-22'den beri film kopyalamaz).
 
 | Dosya | Web yolu | Kullanım |
 |---|---|---|
