@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = [
     "/",
     "/whatsapp-siparis-asistani",
+    "/isletmeler-icin-yapay-zeka",
     "/hizmetler",
     "/cozumler",
     "/yaklasimimiz",

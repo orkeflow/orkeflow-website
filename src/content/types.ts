@@ -44,6 +44,8 @@ export type Service = {
   deliverables: { title: string; text: string }[];
   relatedScenarios: ScenarioSlug[];
   faqs: Faq[];
+  /** Optional GEO blocks shown before the FAQ. */
+  guide?: QuestionBlock[];
 };
 
 export type ScenarioTeam = "satis" | "destek" | "e-ticaret" | "operasyon";
@@ -122,4 +124,18 @@ export type TeamMember = {
   name: string;
   role: string;
   bio?: string;
+};
+
+/** A GEO block: a question heading whose first paragraph answers it directly. */
+export type QuestionBlock = {
+  id: string;
+  question: string;
+  paragraphs: string[];
+  list?: string[];
+  /** Numbered list when the order matters. */
+  ordered?: boolean;
+  /** Rendered after the list, when there is one. */
+  after?: string[];
+  link?: { href: string; label: string };
+  source?: string;
 };

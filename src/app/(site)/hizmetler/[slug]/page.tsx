@@ -4,6 +4,7 @@ import { PageHead } from "@/components/page-head";
 import { CtaBand } from "@/components/cta-band";
 import { CtaLink } from "@/components/cta-link";
 import { Faq } from "@/components/faq";
+import { QuestionBlocks } from "@/components/question-blocks";
 import { ScenarioRoutes } from "@/components/scenario-routes";
 import { SampleSites } from "@/components/landing/sample-sites";
 import { TrackView } from "@/components/track-view";
@@ -217,6 +218,8 @@ export default async function ServicePage({ params }: PageProps<"/hizmetler/[slu
           </div>
         </section>
       ) : null}
+
+      {service.guide ? <QuestionBlocks blocks={service.guide} firstBorder /> : null}
 
       <section aria-labelledby="hizmet-sss" className="section border-t border-rule">
         <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-8">

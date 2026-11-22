@@ -2,18 +2,9 @@
 // product behaves (Projeler/Whatsapp_Siparis_Asistani/README.md). No customer
 // counts, setup durations or prices: the owner has not given any.
 
-export type ProductBlock = {
-  id: string;
-  question: string;
-  /** First paragraph answers the question directly. */
-  paragraphs: string[];
-  list?: string[];
-  /** Rendered after the list, when there is one. */
-  after?: string[];
-  source?: string;
-};
+import type { QuestionBlock } from "./types";
 
-export const productBlocks: ProductBlock[] = [
+export const productBlocks: QuestionBlock[] = [
   {
     id: "nedir",
     question: "WhatsApp sipariş otomasyonu nedir?",
@@ -25,6 +16,7 @@ export const productBlocks: ProductBlock[] = [
   },
   {
     id: "adim-adim",
+    ordered: true,
     question: "Bir sipariş adım adım nasıl ilerler?",
     paragraphs: [
       "Bir sipariş, bayinin ilk mesajından toptancının gün sonu özetine kadar altı adımda ilerler. Asistan emin olmadığı hiçbir yerde tahmin yürütmez; soruyu bayiye geri sorar.",

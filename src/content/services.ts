@@ -73,6 +73,38 @@ export const services: Service[] = [
         topic: "yapay-zeka-ajanlari",
       },
     ],
+    guide: [
+      {
+        id: "ajan-kurulumu",
+        question: "Yapay zekâ ajanı kurulumu nasıl yapılır?",
+        paragraphs: [
+          "Bir yapay zekâ ajanının kurulumu altı adımda ilerler: işi seçmek, ajanın kullanacağı bilgi kaynaklarını belirlemek, karar sınırlarını yazmak, taslak modunda denemek, kayıt ve uyarıları açmak, sonuçlara bakarak otomatik moda geçmek. Teknik kurulum bu adımların yalnızca bir kısmıdır; asıl zamanı işin kurallarını netleştirmek alır.",
+        ],
+        ordered: true,
+        list: [
+          "İş seçimi: Ajanın hangi talebi alacağı ve sonunda ne üreteceği tek cümleyle yazılır.",
+          "Bilgi kaynakları: Ajanın bakacağı ürün listesi, sık sorulan sorular dokümanı ya da sipariş geçmişi belirlenir. Ajan bu listenin dışına çıkmaz.",
+          "Karar sınırları: Ajanın kendi başına yapabilecekleri ve yapamayacakları yazılır. Fiyat, iade ve geri alınamayan işlemler insanda kalır.",
+          "Taslak modunda deneme: Ajanın hazırladığı her cevap bir kişinin onayından geçer.",
+          "Kayıt ve uyarı: Her yapay zekâ çağrısı ve her hata kaydedilir; bir şey ters giderse sorumlu kişiye bildirim gider.",
+          "Otomatik mod: Düzeltme ihtiyacı azaldığında, hangi durumların onaysız ilerleyeceğine birlikte karar verilir.",
+        ],
+        after: [
+          "Yapay zekâ servisi hata verdiğinde ajanın tamamen durmaması da kurulumun parçasıdır. Kurduğumuz sistemlerde böyle bir durumda kural tabanlı yol çalışmaya devam eder; yalnızca serbest cümleleri anlama yeteneği geçici olarak azalır.",
+        ],
+      },
+      {
+        id: "canli-ornek",
+        question: "Canlıda çalışan bir yapay zekâ ajanı nasıl görünür?",
+        paragraphs: [
+          "Kendi ürünümüz olan WhatsApp Sipariş Asistanı, toptancılar için canlıda çalışan bir yapay zekâ ajanıdır. Bayilerin WhatsApp'tan serbest yazdığı siparişi okur, ürünü listede bulur, belirsiz kalemi numaralı seçenekle sorar ve onaylanan siparişi numaralı olarak kaydeder.",
+          "Ajan tasarımının üç ilkesi bu üründe açıkça görülür. Birincisi, yapay zekâ yalnızca anlar: ürünü seçmek, fiyat, stok ve onay kuralla yapılır. İkincisi, rakam içeren serbest cevap müşteriye gitmez; asistan fiyat ya da teslim sözü veremez. Üçüncüsü, son kontrol personelde kalır: onaylanan sipariş “Kontrol bekliyor” durumuna düşer, personel düzeltir, onaylar ya da reddeder.",
+          "Ajan tahmin yerine soru sorar. Bir bayi daha önce aldığı en büyük miktarın 3 katından fazlasını yazarsa, sipariş özetinden önce teyit istenir. “Geçen seferki gibi” yazılan bir siparişte bayinin son siparişlerine bakılır ve eklenen ürün, hangi siparişten geldiğini gösteren numarayla görünür.",
+          "Sizin işinizdeki ajan farklı bir talebi okuyacaktır: bir e-posta, bir form ya da bir destek mesajı. Ama bu üç ilke aynı kalır.",
+        ],
+        link: { href: "/whatsapp-siparis-asistani", label: "WhatsApp Sipariş Asistanı'nın tüm ayrıntıları" },
+      },
+    ],
   },
   {
     slug: "is-akisi-otomasyonu",

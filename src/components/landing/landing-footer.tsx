@@ -53,6 +53,11 @@ export function LandingFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/isletmeler-icin-yapay-zeka" className="hover:text-[#E6531D] transition-colors">
+                  İşletmeler için Yapay Zekâ
+                </Link>
+              </li>
+              <li>
                 <Link href="/#iletisim" className="hover:text-[#E6531D] transition-colors">
                   İletişim & Teklif
                 </Link>
