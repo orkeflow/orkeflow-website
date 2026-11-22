@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { LIMITS, validateLead } from "@/lib/lead/schema";
 
 export function LandingLeadForm() {
   const [name, setName] = useState("");
@@ -9,9 +10,23 @@ export function LandingLeadForm() {
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [waUrl, setWaUrl] = useState("");
+  const [pending, setPending] = useState(false);
+  const [failure, setFailure] = useState("");
+  const startedAt = useRef(0);
+  const submissionId = useRef("");
+  const busy = useRef(false);
+  const honeypot = useRef<HTMLInputElement>(null);
+  const touch = () => { if (!startedAt.current) startedAt.current = Date.now(); };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (busy.current) return;
+    const errors = validateLead({ name, email, site: "", need: message });
+    if (Object.keys(errors).length) { setFailure(Object.values(errors)[0] ?? "Bilgileri kontrol edin."); return; }
+    busy.current = true;
+    setPending(true);
+    setFailure("");
+    if (!submissionId.current) submissionId.current = crypto.randomUUID();
 
     const formattedMsg = encodeURIComponent(
       `Yeni Danışmanlık Talebi\n` +
@@ -20,25 +35,38 @@ export function LandingLeadForm() {
         (email ? `E-posta: ${email}\n` : "") +
         (message ? `Mesaj: ${message}` : "")
     );
-    const link = `https://wa.me/90XXXXXXXXXX?text=${formattedMsg}`;
-    setWaUrl(link);
-    setSubmitted(true);
+    const number = process.env.NEXT_PUBLIC_CONTACT_WHATSAPP?.replace(/\D/g, "") ?? "";
+    const link = /^\d{10,15}$/.test(number) ? `https://wa.me/${number}?text=${formattedMsg}` : "";
 
     // Optionally submit to internal API
     try {
-      await fetch("/api/lead", {
+      const response = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name,
-          email: email || `${phone}@placeholder.test`,
-          need: `Telefon: ${phone}\nMesaj: ${message}`,
+          email,
+          phone,
+          site: "",
+          need: message,
           source: "/landing",
-          submissionId: crypto.randomUUID(),
+          submissionId: submissionId.current,
+          startedAt: startedAt.current,
+          website: honeypot.current?.value ?? "",
         }),
       });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !result?.ok || !result?.requestId) {
+        setFailure(result?.message || "Talebiniz kaydedilemedi. Bilgilerinizi koruduk; tekrar deneyin.");
+        return;
+      }
+      setWaUrl(link);
+      setSubmitted(true);
     } catch {
-      // Offline or error safe
+      setFailure("Bağlantı kurulamadı. Bilgilerinizi koruduk; tekrar deneyin.");
+    } finally {
+      busy.current = false;
+      setPending(false);
     }
   };
 
@@ -58,9 +86,9 @@ export function LandingLeadForm() {
         </div>
         <h3 className="mb-2 font-semibold text-xl text-white">Talebiniz Alındı!</h3>
         <p className="mb-6 max-w-sm text-sm text-white/60">
-          En geç 48 saat içinde sizinle iletişime geçeceğiz. Dilerseniz hemen WhatsApp üzerinden de yazabilirsiniz:
+          Talebiniz kaydedildi. Sizinle e-posta adresiniz üzerinden iletişime geçeceğiz.
         </p>
-        <a
+        {waUrl && <a
           href={waUrl}
           target="_blank"
           rel="noopener noreferrer"
@@ -75,16 +103,21 @@ export function LandingLeadForm() {
               d="M14 5l7 7m0 0l-7 7m7-7H3"
             />
           </svg>
-        </a>
+        </a>}
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} onFocusCapture={touch} onChangeCapture={() => { touch(); submissionId.current = ""; }} className="space-y-4" aria-busy={pending}>
+      <div hidden aria-hidden="true"><input ref={honeypot} name="website" tabIndex={-1} autoComplete="off" /></div>
+      {failure && <p role="alert" className="text-sm text-orange-200">{failure}</p>}
       <div>
         <input
           type="text"
+          aria-label="Adınız Soyadınız"
+          autoComplete="name"
+          maxLength={LIMITS.name}
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Adınız Soyadınız"
@@ -95,6 +128,9 @@ export function LandingLeadForm() {
       <div>
         <input
           type="tel"
+          aria-label="Telefon Numaranız"
+          autoComplete="tel"
+          maxLength={32}
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
           placeholder="Telefon Numaranız"
@@ -105,14 +141,22 @@ export function LandingLeadForm() {
       <div>
         <input
           type="email"
+          aria-label="E-posta Adresiniz"
+          autoComplete="email"
+          required
+          maxLength={LIMITS.email}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="E-posta Adresiniz (İsteğe bağlı)"
+          placeholder="E-posta Adresiniz"
           className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-sm text-white placeholder:text-white/30 focus:border-[#E6531D] focus:outline-hidden transition-colors"
         />
       </div>
       <div>
         <textarea
+          aria-label="Projeniz veya ihtiyacınız"
+          required
+          minLength={LIMITS.needMin}
+          maxLength={LIMITS.need}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Projenizi veya otomatikleştirmek istediğiniz işi kısaca anlatın..."
@@ -122,9 +166,10 @@ export function LandingLeadForm() {
       </div>
       <button
         type="submit"
+        disabled={pending}
         className="w-full rounded-xl bg-[#E6531D] py-4 font-semibold text-sm text-white shadow-lg transition-transform hover:scale-[1.02]"
       >
-        Ücretsiz Danışmanlık Al →
+        {pending ? "Talebiniz kaydediliyor…" : "Ücretsiz Danışmanlık Al →"}
       </button>
       <p className="mt-3 text-center font-medium text-xs text-white/30">
         Bilgileriniz güvende. Spam yapmıyoruz.

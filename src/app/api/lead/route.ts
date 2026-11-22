@@ -61,6 +61,7 @@ async function handle(payload: Record<string, unknown>): Promise<ApiResult> {
     email: input.email.trim(),
     site: normalizeSite(input.site) ?? "",
     need: input.need.trim(),
+    phone: str(payload.phone, 32).trim(),
   };
 
   const result = await deliverLead(record);

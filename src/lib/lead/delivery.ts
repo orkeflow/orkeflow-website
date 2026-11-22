@@ -18,6 +18,7 @@ export type LeadRecord = {
   email: string;
   site: string; // empty when not given
   need: string;
+  phone?: string;
 };
 
 export type DeliveryMode = "file" | "webhook" | "resend" | "pipeline" | "none";
@@ -69,6 +70,7 @@ function asText(lead: LeadRecord) {
     "",
     `Ad soyad: ${lead.name}`,
     `E-posta: ${lead.email}`,
+    ...(lead.phone ? [`Telefon: ${lead.phone}`] : []),
     ...(lead.site ? [`Web sitesi: ${lead.site}`] : []),
     ...(lead.service ? [`Geldiği hizmet sayfası: ${serviceLabel(lead.service)}`] : []),
     "",
