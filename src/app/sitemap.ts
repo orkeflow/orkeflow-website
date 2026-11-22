@@ -9,6 +9,7 @@ import { absoluteUrl } from "@/lib/site-config";
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = [
     "/",
+    "/whatsapp-siparis-asistani",
     "/hizmetler",
     "/cozumler",
     "/yaklasimimiz",

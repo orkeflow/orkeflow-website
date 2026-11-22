@@ -67,6 +67,11 @@ export function LandingFooter() {
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
+                <Link href="/whatsapp-siparis-asistani" className="hover:text-[#E6531D] transition-colors">
+                  WhatsApp Sipariş Asistanı
+                </Link>
+              </li>
+              <li>
                 <Link href="/#hizmetler" className="hover:text-[#E6531D] transition-colors">
                   Yapay Zekâ Ajanları
                 </Link>

@@ -19,8 +19,8 @@ export function LiveSystem() {
             <p className="mt-2 text-sm md:text-base leading-relaxed text-[#111111]/70">
               Bayilerin WhatsApp&apos;tan yazdığı siparişi anlar, stoğu kontrol eder, panele düşürür.
             </p>
-            <a href="#iletisim" className="mt-4 inline-block font-semibold text-sm text-[#E6531D] hover:underline">
-              Benzerini işinize kuralım <span aria-hidden="true">→</span>
+            <a href="/whatsapp-siparis-asistani" className="mt-4 inline-block font-semibold text-sm text-[#E6531D] hover:underline">
+              Nasıl çalıştığını görün <span aria-hidden="true">→</span>
             </a>
           </div>
           <div className="md:w-72 md:shrink-0 [&_.mini-flow]:mb-0">
