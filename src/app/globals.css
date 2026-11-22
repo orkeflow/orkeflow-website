@@ -4,24 +4,25 @@
 @import "./site-theme.css";
 
 /* ------------------------------------------------------------------
-   Orkeflow design tokens (prd.md §5). Every colour on the site comes
-   from this block; neon is reserved for flow, connection and state.
+   Orkeflow design tokens: graphite, cream and orange (the home page
+   look). The old navy and cyan palette is retired and must not return.
+   --color-cyan keeps its name but holds the orange accent.
    ------------------------------------------------------------------ */
 @theme static {
-  --color-night: #070c18;
-  --color-deep: #0b1222;
-  --color-surface: #101a2d;
-  --color-cyan: #4ff0db;
-  --color-cyan-soft: #8af6e8;
-  --color-blue: #4f8cff;
-  --color-violet: #a078ff;
-  --color-ink: #f1f7ff;
-  --color-mute: #91a2b9;
-  --color-rule: #253247;
-  --color-field: #52647f;
+  --color-night: #0e0e12;
+  --color-deep: #131318;
+  --color-surface: #18181e;
+  --color-cyan: #e6531d;
+  --color-cyan-soft: #f0703f;
+  --color-blue: #f29a72;
+  --color-violet: #c9c2b8;
+  --color-ink: #f5f3ee;
+  --color-mute: #a19d96;
+  --color-rule: #2a2a31;
+  --color-field: #57555c;
   --color-danger: #ff8f8f;
-  --color-soft: #c4d0e0;
-  --color-prose: #c9d4e3;
+  --color-soft: #d4d0c8;
+  --color-prose: #d4d0c8;
 
   --font-sans: 'Barlow', "Bahnschrift", "Segoe UI", system-ui, sans-serif;
   --font-cond: 'Barlow', "Bahnschrift SemiCondensed", 'Barlow', sans-serif;
@@ -30,12 +31,12 @@
 }
 
 :root {
-  --scrollbar-thumb: #2e3d55;
-  --tag-border: #3a2f66;
-  --tag-text: #c8b3ff;
-  --tag-bg: #120f2a;
-  --field-hover: #6d7f9b;
-  --error-bg: #1c1220;
+  --scrollbar-thumb: #34343b;
+  --tag-border: rgb(230 83 29 / 0.35);
+  --tag-text: #f29a72;
+  --tag-bg: rgb(230 83 29 / 0.08);
+  --field-hover: #807d84;
+  --error-bg: #1f1414;
   --gutter: 20px;
   --section-space: clamp(4.5rem, 2.75rem + 5.5vw, 8.5rem);
   --header-h: 68px;

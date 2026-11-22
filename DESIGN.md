@@ -2,18 +2,18 @@
 name: Orkeflow
 description: Yapay zekâ ajanları ve otomasyon ajansı; tekrar eden işi bağlı akışlara dönüştüren süreç defteri.
 colors:
-  night: "#070c18"
-  deep: "#0b1222"
-  surface: "#101a2d"
-  flow-cyan: "#4ff0db"
-  flow-cyan-soft: "#8af6e8"
-  process-blue: "#4f8cff"
-  agent-violet: "#a078ff"
-  digital-white: "#f1f7ff"
-  body-mist: "#c4d0e0"
-  secondary-gray: "#91a2b9"
-  ledger-rule: "#253247"
-  field-stroke: "#52647f"
+  night: "#0e0e12"
+  deep: "#131318"
+  surface: "#18181e"
+  flow-cyan: "#e6531d"
+  flow-cyan-soft: "#f0703f"
+  process-blue: "#f29a72"
+  agent-violet: "#c9c2b8"
+  digital-white: "#f5f3ee"
+  body-mist: "#d4d0c8"
+  secondary-gray: "#a19d96"
+  ledger-rule: "#2a2a31"
+  field-stroke: "#57555c"
   alert-coral: "#ff8f8f"
 typography:
   display:
@@ -97,8 +97,8 @@ components:
     backgroundColor: "{colors.flow-cyan}"
     textColor: "{colors.night}"
   tag-example:
-    backgroundColor: "#120f2a"
-    textColor: "#c8b3ff"
+    backgroundColor: "#1e1410"
+    textColor: "#f29a72"
     rounded: "{rounded.pill}"
     padding: "3px 10px"
   status-cell:
@@ -110,6 +110,9 @@ components:
     backgroundColor: "transparent"
     textColor: "{colors.digital-white}"
 ---
+
+> **2026-11-22:** Renkler grafit, krem ve turuncuya geçti (ana sayfa görünümü). Eski koyu lacivert ve turkuaz görünüm sitenin hiçbir yerinde kullanılmaz. Aşağıdaki "Flow Cyan" gibi adlar eski; değerleri yenidir ve vurgu rengi turuncudur (#e6531d). Kaynak: `src/app/globals.css`.
+
 
 # Design System: Orkeflow
 
@@ -124,7 +127,7 @@ The ground is flat night navy with a single raised band colour; depth comes from
 The system refuses the category default: glowing orbs, three equal feature cards, client-logo strips, stat bands and gradient washes. Trust is built from visible mechanism (input, classification, agent, human approval, action) and explicit scope.
 
 **Key Characteristics:**
-- Ruled ledger rows (1px `#253247`) instead of cards
+- Ruled ledger rows (1px `#2a2a31`) instead of cards
 - One connector geometry: cyan ring, line, blue node or agent mark, line, violet ring
 - Neon encodes stage: cyan input, blue processing, violet agent/outcome
 - Flat colour fields only; no gradient washes, no glow
@@ -136,24 +139,24 @@ The system refuses the category default: glowing orbs, three equal feature cards
 A night-navy ground with three stage colours that only ever mark flow, connection or active state.
 
 ### Primary
-- **Flow Cyan** (#4ff0db): primary actions (filled button), input stage rings, selected filter chips, focus rings, and the hover/focus state of text links. At rest, the filled primary button is the only cyan a visitor clicks.
-- **Flow Cyan Soft** (#8af6e8): hover state of the primary button only.
+- **Flow Cyan** (#e6531d): primary actions (filled button), input stage rings, selected filter chips, focus rings, and the hover/focus state of text links. At rest, the filled primary button is the only cyan a visitor clicks.
+- **Flow Cyan Soft** (#f0703f): hover state of the primary button only.
 
 ### Secondary
-- **Process Blue** (#4f8cff): the processing node in connectors, the active (in-progress) status cell, connector fills while the example runs.
+- **Process Blue** (#f29a72): the processing node in connectors, the active (in-progress) status cell, connector fills while the example runs.
 
 ### Tertiary
-- **Agent Violet** (#a078ff): outcome rings, the completed result cell of the status board, control/approval list markers.
+- **Agent Violet** (#c9c2b8): outcome rings, the completed result cell of the status board, control/approval list markers.
 
 ### Neutral
-- **Night** (#070c18): page ground, header, footer.
-- **Deep** (#0b1222): input and status-cell fill, inline code.
-- **Surface** (#101a2d): the one raised band (interactive example section, control diptych, estimator panel, notes).
-- **Digital White** (#f1f7ff): headings and primary text.
-- **Body Mist** (#c4d0e0): long-form body and lead copy on night.
-- **Secondary Gray** (#91a2b9): secondary copy, labels, inactive nav (7.5:1 on night, 6.7:1 on surface).
-- **Ledger Rule** (#253247): every structural hairline, column separator and table rule.
-- **Field Stroke** (#52647f): input, ghost-button and chip outlines (3.2:1 on night, meets non-text contrast).
+- **Night** (#0e0e12): page ground, header, footer.
+- **Deep** (#131318): input and status-cell fill, inline code.
+- **Surface** (#18181e): the one raised band (interactive example section, control diptych, estimator panel, notes).
+- **Digital White** (#f5f3ee): headings and primary text.
+- **Body Mist** (#d4d0c8): long-form body and lead copy on night.
+- **Secondary Gray** (#a19d96): secondary copy, labels, inactive nav (7.5:1 on night, 6.7:1 on surface).
+- **Ledger Rule** (#2a2a31): every structural hairline, column separator and table rule.
+- **Field Stroke** (#57555c): input, ghost-button and chip outlines (3.2:1 on night, meets non-text contrast).
 - **Alert Coral** (#ff8f8f): validation and delivery errors only.
 
 ### Named Rules
@@ -238,7 +241,7 @@ Scenarios are ledger rows too, never a card grid: title, a "Tetikleyici:" captio
 ## Do's and Don'ts
 
 ### Do:
-- **Do** separate content with 1px Ledger Rule (#253247) hairlines and spacing before reaching for a container.
+- **Do** separate content with 1px Ledger Rule (#2a2a31) hairlines and spacing before reaching for a container.
 - **Do** use the connector (cyan ring → line → node → line → violet ring) wherever a flow is described, with the text stating the same information.
 - **Do** label every example flow, scenario and simulation as an example ("Örnek senaryo", "Etkileşimli örnek — gerçek sistemlere veri göndermez").
 - **Do** use the dark-ground logo SVG unaltered on Night, at 32px+ height, linked to the home page.

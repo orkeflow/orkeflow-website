@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+// Login and panel wear the same graphite, cream and orange theme as the public site.
 export default function PanelGroupLayout({ children }: { children: ReactNode }) {
-  return children;
+  return <div className="site-theme">{children}</div>;
 }

@@ -1,7 +1,7 @@
 /* ------------------------------------------------------------------
-   Public site theme: graphite, cream and orange, same as the home page.
-   Imported from globals.css. Only the (site) layout and the root
-   not-found page wear .site-theme; the panel keeps the base tokens.
+   Site theme: graphite, cream and orange, same as the home page.
+   Imported from globals.css. Worn by the (site) and (panel) layouts,
+   the /auth pages and the root not-found page.
    Deliberately unlayered so it wins over the base component rules.
    ------------------------------------------------------------------ */
 .site-theme {
