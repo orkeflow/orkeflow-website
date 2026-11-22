@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PageHead } from "@/components/page-head";
 import { ArticleList } from "@/components/article-list";
 import { CtaBand } from "@/components/cta-band";
@@ -28,6 +29,22 @@ export default function BlogPage() {
           <TopicNav />
           <div className="mt-10">
             <ArticleList items={posts} />
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="blog-kimin-icin" className="section pt-0">
+        <div className="shell">
+          <div className="prose-flow [&>*]:max-w-[68ch]">
+            <h2 id="blog-kimin-icin">Bu blog kimin için?</h2>
+            <p>
+              Yazılar; siparişlerini WhatsApp, telefon ya da e-postayla alan toptancılar, tekrar eden işlere zaman
+              ayıran küçük ve orta ölçekli işletmeler ve yapay zekâyı işine nasıl katacağını merak eden işletme
+              sahipleri için yazılır. Okumak için teknik bilgi gerekmez.
+            </p>
+            <p>
+              Her yazı tek bir soruyu cevaplar. Bir sayı ya da iddia kullanıldığında kaynağı yazının sonunda
+              gösterilir. Yeni yazıları <Link href="/blog/rss.xml">RSS akışından</Link> da takip edebilirsiniz.
+            </p>
           </div>
         </div>
       </section>

@@ -20,12 +20,12 @@ import { ProcessTimeline } from "@/components/landing/process-timeline";
 import { MiniFlow } from "@/components/landing/mini-flow";
 
 export const metadata: Metadata = {
-  title: "Orkeflow — Yapay Zekâ ile İş Otomasyonu ve Ajan Sistemleri",
+  title: "Yapay Zekâ ile İş Otomasyonu ve Ajan Sistemleri",
   description:
     "Orkeflow, yapay zekâ ajanları ve akıllı otomasyon ile iş süreçlerinizi dönüştürür. Sistem kurulumu, entegrasyon ve süreç danışmanlığı.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Orkeflow — Yapay Zekâ ile İş Otomasyonu ve Ajan Sistemleri",
+    title: "Yapay Zekâ ile İş Otomasyonu ve Ajan Sistemleri | Orkeflow",
     description: siteConfig.description,
     url: "/",
   },

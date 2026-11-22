@@ -22,7 +22,7 @@ export function SitePreview() {
             className="site-preview-slide absolute inset-0"
             style={{ "--i": i, "--n": sampleSites.length } as CSSProperties}
           >
-            <Image src={sampleSiteCover(site.slug)} alt="" fill sizes="(min-width: 768px) 520px, 100vw" className="object-cover object-top" />
+            <Image src={sampleSiteCover(site.slug)} alt={`${site.name} örnek web sitesi`} fill sizes="(min-width: 768px) 520px, 100vw" className="object-cover object-top" />
           </span>
         ))}
       </div>

@@ -28,7 +28,7 @@ export function ArticleList({ items, headingLevel = 2 }: { items: Article[]; hea
               <div aria-hidden="true" className="lg:col-span-2 lg:pt-1.5">
                 <Image
                   src={article.cover}
-                  alt=""
+                  alt={`${article.title} kapak görseli`}
                   width={1536}
                   height={1024}
                   sizes="(min-width: 1024px) 16vw, 100vw"

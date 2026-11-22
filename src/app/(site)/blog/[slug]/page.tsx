@@ -28,8 +28,11 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
     path: `/blog/${slug}`,
     type: "article",
   });
+  // Search results cut titles past ~65 characters; long post titles drop the " | Orkeflow" suffix.
+  const title = `${post.title} | Orkeflow`.length > 65 ? { absolute: post.title } : post.title;
   return {
     ...base,
+    title,
     authors: [{ name: post.author }],
     openGraph: {
       ...base.openGraph,

@@ -4,7 +4,7 @@ import { ArticleList } from "@/components/article-list";
 import { CtaBand } from "@/components/cta-band";
 import { PageHead } from "@/components/page-head";
 import { TopicNav } from "@/components/topic-nav";
-import { blogTopics, isBlogTopic, topicLabels } from "@/content/blog-topics";
+import { blogTopics, isBlogTopic, topicIntros, topicLabels } from "@/content/blog-topics";
 import { postsByTopic } from "@/lib/blog/posts";
 import { pageMetadata } from "@/lib/seo";
 
@@ -30,6 +30,7 @@ export default async function TopicPage({ params }: PageProps<"/blog/konu/[topic
   const { topic } = await params;
   if (!isBlogTopic(topic)) notFound();
   const items = postsByTopic(topic);
+  const intro = topicIntros[topic];
   return (
     <>
       <PageHead
@@ -48,6 +49,16 @@ export default async function TopicPage({ params }: PageProps<"/blog/konu/[topic
             ) : (
               <p className="t-h3 border-y border-rule py-14">Bu konuda henüz yazı yok.</p>
             )}
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="konu-tanitim" className="section pt-0">
+        <div className="shell">
+          <div className="prose-flow [&>*]:max-w-[68ch]">
+            <h2 id="konu-tanitim">{intro.question}</h2>
+            {intro.paragraphs.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
           </div>
         </div>
       </section>

@@ -9,6 +9,31 @@ export const topicLabels: Record<BlogTopic, string> = {
   "yapay-zeka": "Yapay Zekâ",
 };
 
+// Short intro under each topic page's list: says what the topic covers so the page answers a question on its own.
+export const topicIntros: Record<BlogTopic, { question: string; paragraphs: string[] }> = {
+  "toptanci-siparis": {
+    question: "Toptancı ve sipariş yazılarında neyi anlatıyoruz?",
+    paragraphs: [
+      "Bu başlık altındaki yazılar, siparişlerini WhatsApp, telefon ya da e-postayla alan toptancıların ve bayileriyle çalışan işletmelerin karşılaştığı sorunları ele alır: dağınık gelen siparişler, yanlış yazılan ürün adları ve adetler, stok ve sevkiyat bilgisini müşteriye zamanında iletmek.",
+      "Yazılar, siparişi alan kişinin işini kolaylaştıran ve hatayı azaltan pratik adımlara odaklanır. Sipariş anında hangi bilginin mutlaka sorulması gerektiği, siparişin kim tarafından ve hangi noktada onaylandığı gibi konular, herhangi bir yazılım seçiminden önce netleşmesi gereken sorulardır. Her yazının sonunda başvurulan kaynaklar listelenir.",
+    ],
+  },
+  otomasyon: {
+    question: "Otomasyon yazılarında hangi sorulara cevap veriyoruz?",
+    paragraphs: [
+      "Bu başlık altındaki yazılar, bir işletmenin tekrar eden işlerini otomatikleştirmeden önce sorduğu soruları ele alır: hangi iş otomasyona uygundur, başlamadan önce neyin yazılı hâle gelmesi gerekir, istisnalar ve hatalar nasıl yönetilir.",
+      "Yazılar belirli bir araca bağlı değildir. Amaç, kendi sürecinize bakıp doğru soruyu sorabilmenizdir. Bir akışın sahibi kim, hangi adımda insan onayı gerekir, akış durduğunda kim haberdar olur gibi konular teknik seçimden önce gelir. Bu sorular netleşmeden kurulan bir otomasyon, işi hızlandırmak yerine hatayı daha hızlı çoğaltabilir. Her yazının sonunda başvurulan kaynaklar listelenir.",
+    ],
+  },
+  "yapay-zeka": {
+    question: "Yapay zekâ yazılarında neyi anlatıyoruz?",
+    paragraphs: [
+      "Bu başlık altındaki yazılar, yapay zekânın bir işletmenin günlük işinde nerede işe yaradığını ve nerede yaramadığını sade bir dille anlatır. Yapay zekâ ajanı ile kural tabanlı otomasyon arasındaki fark, bir modelin hangi kararları tek başına verebileceği ve hangi adımda bir insanın onayına ihtiyaç duyulduğu bu yazıların ana konularıdır.",
+      "Yapay zekâ her işe uygun değildir. Kuralı net olan bir iş için klasik otomasyon çoğu zaman daha ucuz ve daha öngörülebilirdir. Serbest yazılmış bir talebi anlamak ya da belirsiz bir durumu sınıflandırmak gereken yerde ise yapay zekâ fark yaratır. Modelin yanılabileceğini baştan kabul eden bir akış, hatayı müşteriye ulaşmadan yakalar. Yazılar bu ayrımı örneklerle yapar ve her yazının sonunda kaynaklarını gösterir.",
+    ],
+  },
+};
+
 export function isBlogTopic(value: string): value is BlogTopic {
   return (blogTopics as readonly string[]).includes(value);
 }

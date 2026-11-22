@@ -58,12 +58,20 @@ export function BrandLogo({
   );
 }
 
-export function BrandMark({ size = 40, className }: { size?: number; className?: string }) {
+export function BrandMark({
+  size = 40,
+  className,
+  alt = "Orkeflow amblemi",
+}: {
+  size?: number;
+  className?: string;
+  alt?: string;
+}) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src="/brand/orkeflow-emblem-128.png"
-      alt=""
+      alt={alt}
       width={size}
       height={size}
       className={className}

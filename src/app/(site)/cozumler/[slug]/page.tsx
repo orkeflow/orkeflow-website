@@ -112,13 +112,13 @@ export default async function ScenarioPage({ params }: PageProps<"/cozumler/[slu
             adımlar, araçlar ve onay noktaları keşif aşamasında birlikte belirlenir.
           </p>
           <ol className="scenario-stages">
-            <Stage name="Mevcut problem" tone="in">
+            <Stage name="Bugün nerede sorun yaşanıyor?" tone="in">
               <p className="measure text-soft">{scenario.problem}</p>
             </Stage>
-            <Stage name="Tetikleyici" tone="in">
+            <Stage name="Akışı ne başlatır?" tone="in">
               <p className="measure text-soft">{scenario.trigger}</p>
             </Stage>
-            <Stage name="Veri akışı" tone="process">
+            <Stage name="Veri hangi adımlardan geçer?" tone="process">
               <ol className="border-t border-rule">
                 {scenario.dataFlow.map((step, index) => (
                   <li key={step.name} className="grid gap-1 border-b border-rule py-4 sm:grid-cols-[12rem_1fr] sm:gap-6">
@@ -133,16 +133,16 @@ export default async function ScenarioPage({ params }: PageProps<"/cozumler/[slu
                 ))}
               </ol>
             </Stage>
-            <Stage name="Ajan değerlendirmesi" tone="agent">
+            <Stage name="Yapay zekâ ajanı neyi değerlendirir?" tone="agent">
               <p className="measure text-soft">{scenario.agentEvaluation}</p>
             </Stage>
-            <Stage name="İnsan onayı" tone="agent">
+            <Stage name="İnsan onayı nerede devreye girer?" tone="agent">
               <p className="measure text-soft">{scenario.humanApproval}</p>
             </Stage>
-            <Stage name="Aksiyon" tone="agent">
+            <Stage name="Onaydan sonra ne yapılır?" tone="agent">
               <p className="measure text-soft">{scenario.action}</p>
             </Stage>
-            <Stage name="Beklenen işleyiş" tone="agent">
+            <Stage name="Akış neyi değiştirmeyi hedefler?" tone="agent">
               <ul className="prose-flow measure">
                 {scenario.expected.map((item) => (
                   <li key={item}>{item}</li>

@@ -40,6 +40,18 @@ export default function CookiesPage() {
               sunucusundan yüklenir. Bir ölçüm aracı eklenirse adı, amacı ve sakladığı çerezler bu sayfada listelenecek
               ve ancak onayınızdan sonra çalışacaktır.
             </p>
+
+            <h2 id="silme">Çerezleri tarayıcınızdan nasıl silebilirsiniz?</h2>
+            <p>
+              Tarayıcınızda saklanan bilgileri istediğiniz zaman silebilirsiniz. Chrome, Edge, Firefox ve Safari&apos;de
+              bu ayar gizlilik ya da site verileri bölümündedir; orkeflow.com için kayıtlı verileri tek başına ya da
+              diğer sitelerle birlikte temizleyebilirsiniz. Bir ölçüm aracı etkinse, silme işleminden sonra site
+              tercihinizi bir sonraki ziyaretinizde yeniden sorar.
+            </p>
+            <p>
+              Tarayıcınızı çerezleri tamamen reddedecek şekilde de ayarlayabilirsiniz. Sitenin herkese açık sayfaları
+              çerez olmadan da eksiksiz çalışır; yalnızca ölçüm tercihiniz hatırlanmaz.
+            </p>
           </div>
         </div>
       </section>
