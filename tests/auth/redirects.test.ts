@@ -18,7 +18,7 @@ describe("safeNext", () => {
 
 describe("panelHomeFor", () => {
   it("routes by role", () => {
-    expect(panelHomeFor("owner")).toBe("/panel/talepler");
+    expect(panelHomeFor("owner")).toBe("/panel/yonetim");
     expect(panelHomeFor("team")).toBe("/panel/talepler");
     expect(panelHomeFor("client")).toBe("/panel/musteri");
   });

@@ -32,7 +32,8 @@ const LEADS: NavItem = { href: "/panel/talepler", label: "Talepler" };
 
 // Built on the server per role; links a role may not open are never sent to the browser.
 const NAV: Record<Role, NavItem[]> = {
-  owner: [{ href: "/panel/yonetim", label: "Yönetim" }, LEADS, GRAPHIFY, { href: "/panel/ekip", label: "Ekip" }, PASSWORD],
+  // The owner works from Yönetim; leads open from there, the older tabs are left out of the menu.
+  owner: [{ href: "/panel/yonetim", label: "Yönetim" }, PASSWORD],
   team: [LEADS, GRAPHIFY, PASSWORD],
   client: [{ href: "/panel/musteri", label: "Projelerim" }, PASSWORD],
 };

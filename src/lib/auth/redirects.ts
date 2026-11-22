@@ -8,5 +8,6 @@ export function safeNext(next: unknown, fallback = "/panel"): string {
 }
 
 export function panelHomeFor(role: Role): string {
+  if (role === "owner") return "/panel/yonetim";
   return role === "client" ? "/panel/musteri" : "/panel/talepler";
 }

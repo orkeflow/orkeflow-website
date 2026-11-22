@@ -4,6 +4,7 @@ import { requireRole } from "@/lib/auth/dal";
 import { INTERNAL_ROLES } from "@/lib/auth/access";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { isUuid } from "@/lib/pipeline/ids";
+import { pipelineConfigured } from "@/lib/pipeline/start";
 import { PIPELINE_AGENT_LABEL, PIPELINE_STATUS_LABEL, STEP_STATUS_LABEL } from "@/lib/panel/labels";
 import { RestartRunForm, RunRefresher } from "@/components/panel/lead-pipeline";
 
@@ -13,12 +14,14 @@ const seconds = (from: string, to: string | null) => (to ? Math.max(0, Math.roun
 
 export default async function LeadPage({ params }: PageProps<"/panel/talepler/[id]">) {
   const { id } = await params;
-  await requireRole(INTERNAL_ROLES, `/panel/talepler/${encodeURIComponent(id)}`);
+  const user = await requireRole(INTERNAL_ROLES, `/panel/talepler/${encodeURIComponent(id)}`);
+  // The owner reaches leads from Yönetim, so the way back leads there.
+  const back = user.role === "owner" ? { href: "/panel/yonetim/talepler", label: "Tüm talepler" } : { href: "/panel/talepler", label: "Talepler" };
   if (!isUuid(id)) notFound();
 
   const supabase = await createSupabaseServerClient();
   const [{ data: lead }, { data: runs }] = await Promise.all([
-    supabase.from("leads").select("id, name, email, site, need, service, created_at").eq("id", id).maybeSingle(),
+    supabase.from("leads").select("id, name, email, phone, site, need, service, created_at").eq("id", id).maybeSingle(),
     supabase
       .from("pipeline_runs")
       .select("id, status, error, created_at, started_at, finished_at")
@@ -41,13 +44,17 @@ export default async function LeadPage({ params }: PageProps<"/panel/talepler/[i
       <RunRefresher active={run?.status === "running"} />
       <section aria-labelledby="talep-baslik">
         <p>
-          <Link href="/panel/talepler" className="text-mute underline decoration-rule underline-offset-4 hover:text-cyan">← Talepler</Link>
+          <Link href={back.href} className="text-mute underline decoration-rule underline-offset-4 hover:text-cyan">← {back.label}</Link>
         </p>
         <h1 id="talep-baslik" className="t-h2 mt-4">{lead.name}</h1>
         <dl className="mt-6 grid gap-4 sm:grid-cols-2">
           <div>
             <dt className="text-mute">E-posta</dt>
             <dd className="break-all text-ink">{lead.email}</dd>
+          </div>
+          <div>
+            <dt className="text-mute">Telefon</dt>
+            <dd className="break-all text-ink">{lead.phone || "Belirtilmedi"}</dd>
           </div>
           <div>
             <dt className="text-mute">Web sitesi</dt>
@@ -58,6 +65,8 @@ export default async function LeadPage({ params }: PageProps<"/panel/talepler/[i
         <p className="mt-3 whitespace-pre-line">{lead.need}</p>
       </section>
 
+      {/* Without the agent engine and with no earlier run there is nothing to show or start. */}
+      {(run || pipelineConfigured()) && (
       <section aria-labelledby="calisma-baslik">
         <h2 id="calisma-baslik" className="t-h3">Ajan çalışması</h2>
         <p className="mt-2 text-mute">
@@ -83,6 +92,7 @@ export default async function LeadPage({ params }: PageProps<"/panel/talepler/[i
           <RestartRunForm leadId={lead.id} label={restartLabel} />
         </div>
       </section>
+      )}
 
       {pages.length > 0 && (
         <section aria-labelledby="sayfalar-baslik">

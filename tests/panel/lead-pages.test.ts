@@ -98,10 +98,29 @@ describe("Talep detail", () => {
     expect(html).toContain("Yeniden çalıştır");
   });
 
-  it("offers to start when the lead has no run", async () => {
+  it("offers to start when the lead has no run and the engine is configured", async () => {
+    vi.stubEnv("PIPELINE_START_URL", "https://engine.example/start");
+    vi.stubEnv("PIPELINE_WEBHOOK_SECRET", "secret");
     s.single.leads = LEAD;
     const html = renderToStaticMarkup(await detail(ID));
+    vi.unstubAllEnvs();
     expect(html).toContain("Çalışma yok");
     expect(html).toContain("Başlat");
+  });
+
+  it("hides the agent section when there is no engine and no run, and shows the phone", async () => {
+    s.single.leads = { ...LEAD, phone: "+90 532 000 00 00" };
+    const html = renderToStaticMarkup(await detail(ID));
+    expect(html).not.toContain("Ajan çalışması");
+    expect(html).not.toContain("Başlat");
+    expect(html).toContain("+90 532 000 00 00");
+  });
+
+  it("leads the owner back to Yönetim", async () => {
+    s.requireRole.mockResolvedValueOnce({ id: "o1", role: "owner" });
+    s.single.leads = LEAD;
+    const html = renderToStaticMarkup(await detail(ID));
+    expect(html).toContain('href="/panel/yonetim/talepler"');
+    expect(html).not.toContain('href="/panel/talepler"');
   });
 });
