@@ -26,11 +26,16 @@ export default function CookiesPage() {
             <CookiePreferences />
 
             <h2 id="kullanilanlar">Şu anda kullanılanlar</h2>
-            <p>Site, varsayılan olarak çerez kullanmaz. Tarayıcıda yalnızca şunlar saklanabilir:</p>
+            <p>Site reklam veya takip çerezi kullanmaz. Tarayıcıda yalnızca şunlar saklanabilir:</p>
             <ul>
               <li>
-                <strong className="font-medium text-ink">Ölçüm tercihi çerezi:</strong> Yalnızca bir ölçüm aracı
-                etkinleştirildiğinde ve bir seçim yaptığınızda, seçiminizi hatırlamak için 180 gün saklanır.
+                <strong className="font-medium text-ink">Çerez tercihi (zorunlu):</strong> Çerez penceresinde bir
+                seçim yaptığınızda, seçiminizi hatırlamak için 180 gün saklanır. Böylece pencere her ziyarette
+                yeniden açılmaz.
+              </li>
+              <li>
+                <strong className="font-medium text-ink">Ölçüm çerezleri (isteğe bağlı):</strong> Şu anda sitede
+                çalışan bir ölçüm aracı yok. Bir araç eklendiğinde yalnızca izin verdiyseniz çalışır.
               </li>
             </ul>
 
@@ -45,12 +50,13 @@ export default function CookiesPage() {
             <p>
               Tarayıcınızda saklanan bilgileri istediğiniz zaman silebilirsiniz. Chrome, Edge, Firefox ve Safari&apos;de
               bu ayar gizlilik ya da site verileri bölümündedir; orkeflow.com için kayıtlı verileri tek başına ya da
-              diğer sitelerle birlikte temizleyebilirsiniz. Bir ölçüm aracı etkinse, silme işleminden sonra site
-              tercihinizi bir sonraki ziyaretinizde yeniden sorar.
+              diğer sitelerle birlikte temizleyebilirsiniz. Silme işleminden sonra site, çerez tercihinizi bir sonraki
+              ziyaretinizde yeniden sorar.
             </p>
             <p>
               Tarayıcınızı çerezleri tamamen reddedecek şekilde de ayarlayabilirsiniz. Sitenin herkese açık sayfaları
-              çerez olmadan da eksiksiz çalışır; yalnızca ölçüm tercihiniz hatırlanmaz.
+              çerez olmadan da eksiksiz çalışır; yalnızca çerez tercihiniz hatırlanmaz ve pencere her ziyarette yeniden
+              açılır.
             </p>
           </div>
         </div>

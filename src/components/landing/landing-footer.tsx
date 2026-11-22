@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FooterLegal } from "./footer-legal";
 
 export function LandingFooter() {
   return (
@@ -135,6 +136,7 @@ export function LandingFooter() {
         {/* Bottom bar */}
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 md:flex-row text-xs font-medium text-white/40">
           <p>© {new Date().getFullYear()} Orkeflow. Tüm hakları saklıdır.</p>
+          <FooterLegal />
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
             <span>Sistem Aktif</span>

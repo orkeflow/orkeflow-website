@@ -1,23 +1,11 @@
 "use client";
 
 import { analyticsEnabled, writeConsent } from "@/lib/analytics";
-import { useConsent } from "./consent-banner";
+import { openConsentSettings, useConsent } from "./consent-banner";
 
 /** Lets visitors grant, refuse or change measurement consent at any time. */
 export function CookiePreferences() {
   const consent = useConsent();
-
-  if (!analyticsEnabled) {
-    return (
-      <div className="note text-[0.98rem] text-soft">
-        <p className="font-medium text-ink">Ölçüm: kapalı</p>
-        <p className="mt-2">
-          Sitede şu anda bir ölçüm aracı etkin değil, bu yüzden verilecek bir tercih yok. Bir ölçüm aracı
-          etkinleştirildiğinde burada kabul etme, reddetme ve tercihinizi değiştirme seçenekleri görünecek.
-        </p>
-      </div>
-    );
-  }
 
   const label =
     consent === "granted" ? "Kabul ettiniz" : consent === "denied" ? "Reddettiniz" : "Henüz bir seçim yapmadınız";
@@ -28,6 +16,11 @@ export function CookiePreferences() {
       <p className="mt-2" role="status" aria-live="polite">
         Mevcut tercihiniz: {consent === undefined ? "yükleniyor" : label}.
       </p>
+      {analyticsEnabled ? null : (
+        <p className="mt-2">
+          Sitede şu anda çalışan bir ölçüm aracı yok. Tercihiniz saklanır ve bir araç eklendiğinde ona uygulanır.
+        </p>
+      )}
       <div className="mt-4 flex flex-wrap gap-3">
         <button
           type="button"
@@ -44,6 +37,9 @@ export function CookiePreferences() {
           onClick={() => writeConsent("granted")}
         >
           Kabul et
+        </button>
+        <button type="button" className="btn btn-ghost btn-sm" onClick={openConsentSettings}>
+          Tercih penceresini aç
         </button>
       </div>
     </div>
