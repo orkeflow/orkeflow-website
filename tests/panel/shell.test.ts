@@ -70,10 +70,16 @@ describe("panel layout", () => {
     expect(html).not.toContain("/panel/musteri");
   });
 
-  it("gives the owner Talepler and Ekip", async () => {
+  it("gives the owner Yönetim, Talepler and Ekip", async () => {
     const { html } = await shell("owner");
+    expect(html).toContain('href="/panel/yonetim"');
     expect(html).toContain('href="/panel/talepler"');
     expect(html).toContain('href="/panel/ekip"');
+  });
+
+  it("never sends the Yönetim link to team or clients", async () => {
+    expect((await shell("team")).html).not.toContain("/panel/yonetim");
+    expect((await shell("client", { orgId: "o1" })).html).not.toContain("/panel/yonetim");
   });
 
   it("marks the current page and shows who is signed in, in Turkish", async () => {

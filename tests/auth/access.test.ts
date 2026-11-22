@@ -40,7 +40,7 @@ describe("panelNavFor", () => {
   it("gives team Talepler and Graphify but not team management", () => {
     expect(hrefs("team")).toEqual(["/panel/talepler", "/panel/graphify", "/panel/sifre"]);
   });
-  it("gives owner team management", () => {
-    expect(hrefs("owner")).toEqual(["/panel/talepler", "/panel/graphify", "/panel/ekip", "/panel/sifre"]);
+  it("gives owner the admin overview and team management", () => {
+    expect(hrefs("owner")).toEqual(["/panel/yonetim", "/panel/talepler", "/panel/graphify", "/panel/ekip", "/panel/sifre"]);
   });
 });

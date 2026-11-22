@@ -165,6 +165,7 @@ async function deliverToPipeline(lead: LeadRecord): Promise<DeliveryResult> {
     p_need: lead.need,
     p_service: lead.service,
     p_source_page: lead.sourcePage ?? undefined,
+    p_phone: lead.phone || undefined,
   });
   if (error || typeof runId !== "string")
     return { ok: false, code: "delivery_failed", detail: `pipeline_store_${error?.code ?? "no_run"}` };

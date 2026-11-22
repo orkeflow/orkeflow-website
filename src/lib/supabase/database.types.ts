@@ -139,6 +139,7 @@ export type Database = {
           id: string
           name: string
           need: string
+          phone: string | null
           request_id: string
           service: string
           site: string
@@ -151,6 +152,7 @@ export type Database = {
           id?: string
           name: string
           need: string
+          phone?: string | null
           request_id: string
           service?: string
           site?: string
@@ -163,6 +165,7 @@ export type Database = {
           id?: string
           name?: string
           need?: string
+          phone?: string | null
           request_id?: string
           service?: string
           site?: string
@@ -350,6 +353,7 @@ export type Database = {
           p_email: string
           p_name: string
           p_need: string
+          p_phone?: string
           p_request_id: string
           p_service: string
           p_site: string

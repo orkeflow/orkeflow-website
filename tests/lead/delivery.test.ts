@@ -82,6 +82,15 @@ describe("pipeline delivery", () => {
     expect(init.headers["X-Orkeflow-Signature"]).toBe(signBody(init.body, "test-secret"));
   });
 
+  it("stores the phone when the visitor gave one, and sends none when the field was empty", async () => {
+    pipelineEnv();
+    await deliverLead({ ...lead, phone: "+90 532 000 00 00" });
+    await deliverLead({ ...lead, phone: "" });
+    const [withPhone, withoutPhone] = s.rpcCalls.map(([, args]) => args as Record<string, unknown>);
+    expect(withPhone.p_phone).toBe("+90 532 000 00 00");
+    expect("p_phone" in withoutPhone && withoutPhone.p_phone !== undefined).toBe(false);
+  });
+
   it.each([
     ["unreachable", () => fetchMock.mockRejectedValue(new TypeError("fetch failed"))],
     ["answering 500", () => fetchMock.mockResolvedValue(new Response(null, { status: 500 }))],
