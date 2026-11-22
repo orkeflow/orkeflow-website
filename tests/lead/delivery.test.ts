@@ -5,6 +5,8 @@ const s = vi.hoisted(() => ({
   stored: null as null | { request_id: string },
   rpcCalls: [] as unknown[][],
   filters: [] as unknown[][],
+  inserts: [] as unknown[][],
+  insertResult: { error: null } as { error: null | { code: string } },
 }));
 vi.mock("@/lib/supabase/admin", () => ({
   createSupabaseAdminClient: () => ({
@@ -14,6 +16,7 @@ vi.mock("@/lib/supabase/admin", () => ({
         select: () => b,
         eq: (...args: unknown[]) => { s.filters.push([table, ...args]); return b; },
         maybeSingle: async () => ({ data: s.stored, error: null }),
+        insert: async (row: unknown) => { s.inserts.push([table, row]); return s.insertResult; },
       };
       return b;
     },
@@ -51,6 +54,8 @@ beforeEach(() => {
   s.stored = null;
   s.rpcCalls = [];
   s.filters = [];
+  s.inserts = [];
+  s.insertResult = { error: null };
   fetchMock.mockReset().mockResolvedValue(new Response(null, { status: 202 }));
   vi.stubGlobal("fetch", fetchMock);
   vi.spyOn(console, "info").mockImplementation(() => {});
@@ -128,5 +133,61 @@ describe("webhook delivery", () => {
     expect(await deliverLead(lead)).toEqual({ ok: true, status: "delivered" });
     const [, init] = fetchMock.mock.calls[0];
     expect(init.headers["X-Orkeflow-Signature"]).toBe(signBody(init.body, "hook-secret"));
+  });
+});
+
+describe("resend delivery", () => {
+  function resendEnv() {
+    vi.stubEnv("LEAD_DELIVERY", "resend");
+    vi.stubEnv("RESEND_API_KEY", "re_test");
+    vi.stubEnv("LEAD_EMAIL_TO", "info@orkeflow.test");
+    vi.stubEnv("LEAD_EMAIL_FROM", "site@orkeflow.test");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://ref.supabase.co");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "anon");
+    vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "service");
+  }
+  const sent = () => fetchMock.mockResolvedValue(new Response(JSON.stringify({ id: "msg_1" }), { status: 200 }));
+
+  it("e-mails the lead, then keeps a copy with the phone for the panel", async () => {
+    resendEnv();
+    sent();
+    expect(await deliverLead({ ...lead, phone: "+90 532 000 00 00" })).toEqual({ ok: true, status: "delivered", reference: "msg_1" });
+    expect(s.inserts).toEqual([["leads", {
+      request_id: "OF-TEST-1", submission_id: lead.submissionId, name: "Ayşe Yılmaz", email: "ayse@ornek.com",
+      site: "https://ornek.com/", need: lead.need, service: "", source_page: "/iletisim", phone: "+90 532 000 00 00",
+    }]]);
+    expect(s.rpcCalls).toEqual([]);
+  });
+
+  it("stores no phone when the field was empty", async () => {
+    resendEnv();
+    sent();
+    await deliverLead({ ...lead, phone: "" });
+    expect((s.inserts[0][1] as { phone: unknown }).phone).toBeNull();
+  });
+
+  it("still reports the e-mail as delivered when the copy cannot be stored, and logs no personal data", async () => {
+    resendEnv();
+    sent();
+    s.insertResult = { error: { code: "PGRST301" } };
+    expect(await deliverLead(lead)).toEqual({ ok: true, status: "delivered", reference: "msg_1" });
+    const logged = vi.mocked(console.info).mock.calls.flat().join(" ");
+    expect(logged).toContain("OF-TEST-1");
+    expect(logged).not.toContain("ayse@ornek.com");
+  });
+
+  it("keeps no copy without the Supabase service role", async () => {
+    resendEnv();
+    vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "");
+    sent();
+    expect(await deliverLead(lead)).toEqual({ ok: true, status: "delivered", reference: "msg_1" });
+    expect(s.inserts).toEqual([]);
+  });
+
+  it("keeps no copy when the e-mail was not sent", async () => {
+    resendEnv();
+    fetchMock.mockResolvedValue(new Response(null, { status: 500 }));
+    expect(await deliverLead(lead)).toEqual({ ok: false, code: "delivery_failed", detail: "resend_status_500" });
+    expect(s.inserts).toEqual([]);
   });
 });

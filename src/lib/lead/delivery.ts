@@ -150,7 +150,32 @@ async function deliverWithResend(lead: LeadRecord): Promise<DeliveryResult> {
   // Provider acceptance is only confirmed when it returns a message id.
   const data = (await response.json().catch(() => null)) as { id?: string } | null;
   if (!data?.id) return { ok: false, code: "delivery_failed", detail: "resend_missing_id" };
+  await storeLeadCopy(lead);
   return { ok: true, status: "delivered", reference: data.id };
+}
+
+// The e-mail is the delivery; this copy only feeds /panel/yonetim. A failure is logged by request
+// id and never turns a sent e-mail into an error. No run is opened: nothing processes it.
+async function storeLeadCopy(lead: LeadRecord): Promise<void> {
+  if (!isSupabaseConfigured() || !process.env.SUPABASE_SERVICE_ROLE_KEY) return;
+  try {
+    const { error } = await createSupabaseAdminClient().from("leads").insert({
+      request_id: lead.requestId,
+      submission_id: lead.submissionId,
+      name: lead.name,
+      email: lead.email,
+      site: lead.site,
+      need: lead.need,
+      service: lead.service,
+      source_page: lead.sourcePage,
+      phone: lead.phone || null,
+    });
+    // 23505: the same submission was already stored by an earlier attempt.
+    if (error && error.code !== "23505")
+      console.info(JSON.stringify({ event: "lead_copy_failed", requestId: lead.requestId, code: error.code }));
+  } catch (error) {
+    console.info(JSON.stringify({ event: "lead_copy_failed", requestId: lead.requestId, code: error instanceof Error ? error.name : "unknown" }));
+  }
 }
 
 // The lead counts as received once it is stored with its queued run. Starting the engine is best
