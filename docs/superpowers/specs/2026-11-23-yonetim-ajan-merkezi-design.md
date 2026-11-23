@@ -1,6 +1,6 @@
 # Yönetim: ajan merkezi, hafıza, onaylar, ön görüşme ve Jarvis: tasarım
 
-Tarih: 2026-11-23 · Durum: kullanıcıyla konuşuldu, yazılı onay bekliyor
+Tarih: 2026-11-23 · Durum: onaylandı; 1. aşama canlıda (2026-11-23, site 65d0c57, Railway orkeflow-ajan-merkezi)
 
 ## Amaç
 
@@ -78,11 +78,11 @@ Akış:
 1. Form gönderilir. `/api/lead` talebi kaydeder (sahibe giden talep bildirimi artık Resend'den değil, merkezden Gmail ile gider; Resend kaldırılır), `arama_izni`ni kaydeder, `ajan_isleri`ne `on_gorusme` işi bırakır.
 2. Merkez işi birkaç saniye içinde alır. Kalıp e-posta (onaysız, tek istisna) müşteriye gider: "Talebiniz alındı. 5 dakika içinde yapay zeka müşteri asistanımız sizi arayıp kısa bir ön görüşme yapacak. Uygun değilseniz şu bağlantıdan istediğiniz an görüşebilirsiniz." Saat 09.00-20.00 dışıysa "yarın sabah 09.00'dan sonra" der. İzin yoksa arama cümlesi çıkar, yalnız bağlantı kalır.
 3. İzin varsa ve saat uygunsa 2-3 dakika sonra arama başlar. Açılmazsa 2 saat sonra (pencere içindeyse) bir kez daha; sonra durur. Aynı telefona 30 gün içinde ikinci talep yeni arama başlatmaz.
-4. Bağlantı `/gorusme/[jeton]`: 32 bayt rastgele jeton, DB'de yalnız özeti, 7 gün geçerli, tamamlanmış görüşmeden sonra kapanır, `noindex`. Sayfa aynı asistanı tarayıcıda açar (Vapi web SDK ya da ElevenLabs widget; ElevenLabs için imzalı adres sunucudan alınır).
-5. Asistan (adı "Deniz", Türkçe, en çok ~5 dk): işletme ve sektör, bugünkü süreç, en büyük zaman kaybı, aciliyet. Sonra iki araç çağırır: `bos_saatler` (Google freebusy, hafta içi 10-18, 30 dk, 14 gün, en erken ertesi iş günü) ve `randevu_olustur` (events.insert, Meet, katılımcı müşteri, `sendUpdates=all`). Araçlar merkezin `/arama/vapi` ve `/arama/elevenlabs` uçlarına gelir, paylaşılan gizli anahtarla doğrulanır.
+4. Bağlantı `/gorusme/[jeton]`: jetonu merkez, ilk e-postayı gönderirken üretir; 32 bayt rastgele jeton, DB'de yalnız özeti, 7 gün geçerli, tamamlanmış görüşmeden sonra kapanır, `noindex`. Sayfa aynı asistanı tarayıcıda açar (Vapi web SDK ya da ElevenLabs widget; ElevenLabs için imzalı adres sunucudan alınır).
+5. Asistan (adı "Deniz", Türkçe, en çok ~5 dk): işletme ve sektör, bugünkü süreç, en büyük zaman kaybı, aciliyet. Sonra iki araç çağırır: `bos_saatler` (mevcut `calendar.events` izniyle takvimdeki etkinlikler listelenip dolu saatler çıkarılır, hafta içi 10-18, 30 dk, 14 gün, en erken ertesi iş günü) ve `randevu_olustur` (events.insert, Meet, katılımcı müşteri, `sendUpdates=all`). Araçlar merkezin `/arama/vapi` ve `/arama/elevenlabs` uçlarına gelir, paylaşılan gizli anahtarla doğrulanır.
 6. Görüşme sonu bildirimi → `gorusmeler` güncellenir, özet Onaylar'a "müşteri geçmişi" hafıza önerisi olarak düşer. Görüşmeler sayfası (Yönetim altında) listeyi, özeti, kaydı, randevuyu gösterir.
 
-Takvim izni: mevcut Google izni (`_knowledge/credentials/oauth/orkeflow-takvim-token.json`) yalnız `calendar.events` kapsamında. Boş saat sorgusu (freebusy) için izin `calendar.freebusy` ile genişletilir; sahip bir kez Google onay ekranından geçer.
+Takvim izni: mevcut Google izni (`_knowledge/credentials/oauth/orkeflow-takvim-token.json`, `calendar.events`). Boş saatler etkinlik listesinden hesaplanır; ek izin gerekirse sahip bir kez Google onay ekranından geçer.
 
 Telefon: Türkiye kuralları nedeniyle Vapi/ElevenLabs Türk arayan numarası veremiyor. Başlangıçta Twilio numarası (yurtdışı arayan numarası) iki hizmete de bağlanır; Türkiye arama izni açılır. Türk numarasına geçiş (aracı SIP hizmeti üzerinden) ayrı, sonraki iş.
 
@@ -97,7 +97,7 @@ Görüşme özeti + form + (varsa) site taraması (eski Scout mantığı, Apify)
 Sipariş Asistanı (ayrı Railway Postgres) için: o serviste anahtarlı, salt okunur bir durum ucu (son mesaj zamanı, hata sayısı, deneme bitişi, bağlantı durumu). Merkez 15 dakikada bir okur, eşik aşılınca Yönetim'de uyarı + e-posta. Sipariş Asistanı'nın canlıya alma kuralları (yedek, açık onay) aynen geçerli.
 
 ### 5. Pazarlama
-Blog yazarı (`yazar-production`) ve LinkedIn botunun durumu Yönetim'de görünür; blog taslağı onayı buradan verilir (yazarın mevcut yönetim ucu kullanılır). LinkedIn kodu ancak o projenin kendi kurallarıyla değişir.
+LinkedIn botunun durumu Yönetim'de görünür. LinkedIn kodu ancak o projenin kendi kurallarıyla değişir. Blog yazarı bu aşamanın dışında (sahip kararı 2026-11-23: kendi yönetim sayfasıyla zaten çalışıyor).
 
 ### 6. Jarvis
 Yönetim içinde yazılı sohbet. Okuma araçları: hafıza araması, bekleyen onaylar, iş kaydı, görüşmeler, harcama. Yazma araçları: yalnız `ajan_isleri`ne iş bırakmak ve hafıza önerisi yapmak. Dışarıya kendisi hiçbir şey göndermez. Bütçeye tabidir.
