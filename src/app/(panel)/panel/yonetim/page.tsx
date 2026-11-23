@@ -91,6 +91,7 @@ export default async function AdminPage() {
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <h2 id="merkez-baslik" className="t-h3">Ajan merkezi</h2>
           <div className="flex flex-wrap gap-4">
+            <Link href="/panel/yonetim/musteri-bulma" className="text-ink underline decoration-rule underline-offset-4">Müşteri Bulma</Link>
             <Link href="/panel/onaylar" className="text-ink underline decoration-rule underline-offset-4">Onaylar</Link>
             <Link href="/panel/ajanlar" className="text-ink underline decoration-rule underline-offset-4">Ajanlar</Link>
           </div>

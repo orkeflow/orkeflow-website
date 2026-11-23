@@ -13,7 +13,11 @@ const configured = Boolean(url && anonKey && password);
 const ORG_A = "00000000-0000-4000-8000-00000000000a";
 const INTERNAL = ["leads", "pipeline_runs", "pipeline_steps", "lead_pages"] as const;
 // The agent center: the owner only. Team, clients and visitors see none of it.
-const OWNER_ONLY = ["ajanlar", "ajan_isleri", "onaylar", "hafiza", "harcama", "merkez_nabiz"] as const;
+const OWNER_ONLY = [
+  "ajanlar", "ajan_isleri", "onaylar", "hafiza", "harcama", "merkez_nabiz",
+  // Müşteri Bulma.
+  "outbound_searches", "outbound_leads", "outbound_mails", "outbound_suppressions", "outbound_scanned_domains", "outbound_settings",
+] as const;
 const OWNER_ONLY_SET: ReadonlySet<string> = new Set(OWNER_ONLY);
 // Typed against the generated schema, so a mistyped table name here fails typecheck, and at runtime
 // PostgREST answers PGRST205, which the anonymous test below does not accept.

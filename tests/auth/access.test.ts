@@ -41,6 +41,6 @@ describe("panelNavFor", () => {
     expect(hrefs("team")).toEqual(["/panel/talepler", "/panel/graphify", "/panel/sifre"]);
   });
   it("gives owner Yönetim, the agent center pages and the password page", () => {
-    expect(hrefs("owner")).toEqual(["/panel/yonetim", "/panel/ajanlar", "/panel/onaylar", "/panel/hafiza", "/panel/sifre"]);
+    expect(hrefs("owner")).toEqual(["/panel/yonetim", "/panel/yonetim/musteri-bulma", "/panel/ajanlar", "/panel/onaylar", "/panel/hafiza", "/panel/sifre"]);
   });
 });
