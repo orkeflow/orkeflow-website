@@ -28,7 +28,7 @@ export function AjanCalistirForm({ ajan }: { ajan: string }) {
   );
 }
 
-export function OnayForm({ id, metin }: { id: string; metin: string }) {
+export function OnayForm({ id, metin, ders }: { id: string; metin: string; ders: boolean }) {
   const [state, action, pending] = useActionState<FormState, FormData>(onayKarar, {});
   return (
     <div className="grid gap-3">
@@ -49,7 +49,7 @@ export function OnayForm({ id, metin }: { id: string; metin: string }) {
           <label className="sr-only" htmlFor={`metin-${id}`}>Düzeltilmiş metin</label>
           <textarea id={`metin-${id}`} name="metin" defaultValue={metin} rows={5} maxLength={4000} className="field-input" />
           <label className="grid gap-1 text-sm text-mute">
-            Neden düzelttin? (ajan bundan ders çıkarır)
+            {ders ? "Neden düzelttin? (ajan bundan ders çıkarır)" : "Not (isteğe bağlı)"}
             <input name="not" className="field-input" maxLength={500} />
           </label>
           <button type="submit" className="btn btn-primary btn-sm w-fit" disabled={pending}>Kaydet ve onayla</button>

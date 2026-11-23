@@ -115,7 +115,7 @@ export default async function AdminPage() {
           ) : ozetMetni ? (
             <p className="mt-2 whitespace-pre-wrap text-sm text-mute">{ozetMetni}</p>
           ) : (
-            <p className="mt-2 text-mute">Henüz özet yok. İlki yarın 07.30&apos;da gelir.</p>
+            <p className="mt-2 text-mute">Henüz özet yok. Her sabah 07.30&apos;da gelir.</p>
           )}
         </div>
       </section>

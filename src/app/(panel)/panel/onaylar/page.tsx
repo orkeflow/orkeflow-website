@@ -61,7 +61,7 @@ export default async function OnaylarPage() {
                     <h2 className="mt-1 text-ink">{o.baslik}</h2>
                   </div>
                   <IcerikGoster tur={o.tur} icerik={icerik} />
-                  <OnayForm id={o.id} metin={metinOf(icerik[duzeltilecekAlan(o.tur)])} />
+                  <OnayForm id={o.id} metin={metinOf(icerik[duzeltilecekAlan(o.tur)])} ders={o.tur !== "hafiza"} />
                 </li>
               );
             })}

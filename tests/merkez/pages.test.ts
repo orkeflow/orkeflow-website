@@ -121,6 +121,14 @@ describe("/panel/onaylar", () => {
     expect(html).toContain("çok uzun");
   });
 
+  it("offers the learning prompt only for non-memory items", async () => {
+    const hafiza = { id: "o1", tur: "hafiza", ajan: "hafiza", baslik: "Ders", icerik: { tur: "tercih", konu: "K", icerik: "I" }, created_at: "2026-11-24T05:00:00Z" };
+    state.answer = (q) => has(q, "eq", "durum", "bekliyor") ? { data: [hafiza] } : { data: [] };
+    expect(renderToStaticMarkup(await OnaylarPage())).not.toContain("ajan bundan ders çıkarır");
+    state.answer = (q) => has(q, "eq", "durum", "bekliyor") ? { data: [{ ...hafiza, id: "o2", tur: "eposta", icerik: { metin: "Merhaba" } }] } : { data: [] };
+    expect(renderToStaticMarkup(await OnaylarPage())).toContain("ajan bundan ders çıkarır");
+  });
+
   it("says nothing is waiting", async () => {
     expect(renderToStaticMarkup(await OnaylarPage())).toContain("Onay bekleyen bir şey yok.");
   });
