@@ -23,6 +23,7 @@ Bu yapı 10 Ekim'de kaldırılan "ajan ofisi"nin (`20261011000100_drop_agents.sq
 | Ön görüşme yolu | Telefonla arama + e-postadaki bağlantıdan tarayıcıda görüşme, ikisi birden. |
 | Görüşmenin sonu | Asistan sahibin Google Takvimi'nden boş saat önerir, randevuyu koyar. |
 | Takvim | Google Takvim, info@orkeflow.com, Google Meet bağlantısıyla. |
+| E-posta | Resend kullanılmaz. Merkezin bütün e-postaları (sahibe özet ve uyarı, müşteriye ilk e-posta) info@orkeflow.com Gmail hesabından, mevcut Google izniyle (Gmail API) gider. Sitenin bugünkü Resend talep bildirimi 2. aşamada merkeze (Gmail) taşınır. |
 | Randevu saatleri | Hafta içi 10.00-18.00 (Europe/Istanbul), 30 dakika, takvimde dolu saatler atlanır. |
 
 Asistan kendi kararımızla: konuşmaya "Orkeflow'un yapay zeka asistanıyım, görüşme kayda alınıyor" diye başlar; yalnız her gün 09.00-20.00 arası arar, dışında gelen talep ertesi sabah 09.00'da aranır ve e-posta bunu söyler. Formda ayrı, önceden işaretsiz bir izin kutusu olur: "Yapay zeka asistanının beni aramasına izin veriyorum." İşaretsizse arama yapılmaz, yalnız bağlantılı e-posta gider.
@@ -43,8 +44,8 @@ orkeflow.com (Vercel, Next.js)                 Ajan merkezi (Railway, Python)
 Elenen yollar: her şeyi Vercel içinde yapmak (cron günde bir, uzun iş kesilir, "arka planda sürekli" isteğine uymaz); eski Modal motorunu büyütmek (ikinci platform, şu an devrede değil). Eski `engine/` içindeki Intake/Scout mantığı 3. aşamada merkeze taşınır, `engine/` sonra emekliye ayrılır.
 
 Merkez notları:
-- Python 3.12, tek Railway servisi, kalıcı süreç: FastAPI (webhook + sağlık) ve aynı süreçte iş döngüsü + zamanlayıcı.
-- Supabase'e REST (supabase-py, service role) ile bağlanır. İş alma atomik olmalı: `ajan_is_al()` SQL fonksiyonu `for update skip locked` kullanır, RPC ile çağrılır. (Windows'ta psycopg DLL'i engelli; doğrudan Postgres sürücüsü gerekirse pg8000.)
+- Python 3.12, tek Railway servisi, kalıcı süreç: stdlib HTTP sunucusu (webhook + sağlık; blog yazarıyla aynı yapı) ve aynı süreçte iş döngüsü + zamanlayıcı.
+- Supabase'e PostgREST (requests, service role) ile bağlanır. İş alma atomik olmalı: `ajan_is_al()` SQL fonksiyonu `for update skip locked` kullanır, RPC ile çağrılır. (Windows'ta psycopg DLL'i engelli; doğrudan Postgres sürücüsü gerekirse pg8000.)
 - `railway.json` 2026-12-01'de bitiyor: başlatma komutu ve yeniden başlatma ayarı servise doğrudan yazılır.
 - Merkez Supabase'i birkaç saniyede bir sorguladığı için ücretsiz planın 7 gün hareketsizlik duraklatması tetiklenmez.
 - Yapay zeka: OpenAI (hesap mevcut). Model ortam değişkeniyle seçilir (`MODEL_AJAN`, `MODEL_GOMME`); ad, sağlayıcının güncel listesinden doğrulanır, uydurulmaz. Hafıza araması için gömme + pgvector.
@@ -68,18 +69,20 @@ Her aşama ayrı plan, ayrı canlıya alma, sonunda sahibin gördüğü bir kap�
 ### 1. Temel
 - Göç dosyası (yukarıdaki tablolar), `ajanlar`a başlangıç satırları.
 - Ajan merkezi iskeleti: iş döngüsü, zamanlayıcı, bütçe koruyucu, `/saglik`, yapılandırılmış log (form içeriği loglanmaz).
-- **Sabah özeti ajanı** (her gün 07:30): dünkü talepler, bekleyen onaylar, hatalar, harcama. Yönetim'de gösterilir ve e-postayla (Resend, info@orkeflow.com) gönderilir. Bu sahibe giden iç e-postadır, onay kuralına girmez.
+- **Sabah özeti ajanı** (her gün 07:30): dünkü talepler, bekleyen onaylar, hatalar, harcama. Yönetim'de gösterilir ve e-postayla (Gmail API, info@orkeflow.com hesabından) gönderilir. Bu sahibe giden iç e-postadır, onay kuralına girmez.
 - Sayfalar: Genel bakış (mevcut `/panel/yonetim` genişler: özet, bekleyen onay sayısı, uyarılar), Ajanlar, Onaylar, Hafıza. Sahibin menüsüne eklenir (`src/lib/auth/access.ts`).
 - Kapı: sahip sayfaları görür, bir test hafıza önerisini onaylar, sabah özeti e-postası gelir.
 
 ### 2. Ön görüşme hattı
 Akış:
-1. Form gönderilir. `/api/lead` talebi kaydeder (mevcut Resend e-postası da sürer), `arama_izni`ni kaydeder, `ajan_isleri`ne `on_gorusme` işi bırakır.
+1. Form gönderilir. `/api/lead` talebi kaydeder (sahibe giden talep bildirimi artık Resend'den değil, merkezden Gmail ile gider; Resend kaldırılır), `arama_izni`ni kaydeder, `ajan_isleri`ne `on_gorusme` işi bırakır.
 2. Merkez işi birkaç saniye içinde alır. Kalıp e-posta (onaysız, tek istisna) müşteriye gider: "Talebiniz alındı. 5 dakika içinde yapay zeka müşteri asistanımız sizi arayıp kısa bir ön görüşme yapacak. Uygun değilseniz şu bağlantıdan istediğiniz an görüşebilirsiniz." Saat 09.00-20.00 dışıysa "yarın sabah 09.00'dan sonra" der. İzin yoksa arama cümlesi çıkar, yalnız bağlantı kalır.
 3. İzin varsa ve saat uygunsa 2-3 dakika sonra arama başlar. Açılmazsa 2 saat sonra (pencere içindeyse) bir kez daha; sonra durur. Aynı telefona 30 gün içinde ikinci talep yeni arama başlatmaz.
 4. Bağlantı `/gorusme/[jeton]`: 32 bayt rastgele jeton, DB'de yalnız özeti, 7 gün geçerli, tamamlanmış görüşmeden sonra kapanır, `noindex`. Sayfa aynı asistanı tarayıcıda açar (Vapi web SDK ya da ElevenLabs widget; ElevenLabs için imzalı adres sunucudan alınır).
 5. Asistan (adı "Deniz", Türkçe, en çok ~5 dk): işletme ve sektör, bugünkü süreç, en büyük zaman kaybı, aciliyet. Sonra iki araç çağırır: `bos_saatler` (Google freebusy, hafta içi 10-18, 30 dk, 14 gün, en erken ertesi iş günü) ve `randevu_olustur` (events.insert, Meet, katılımcı müşteri, `sendUpdates=all`). Araçlar merkezin `/arama/vapi` ve `/arama/elevenlabs` uçlarına gelir, paylaşılan gizli anahtarla doğrulanır.
 6. Görüşme sonu bildirimi → `gorusmeler` güncellenir, özet Onaylar'a "müşteri geçmişi" hafıza önerisi olarak düşer. Görüşmeler sayfası (Yönetim altında) listeyi, özeti, kaydı, randevuyu gösterir.
+
+Takvim izni: mevcut Google izni (`_knowledge/credentials/oauth/orkeflow-takvim-token.json`) yalnız `calendar.events` kapsamında. Boş saat sorgusu (freebusy) için izin `calendar.freebusy` ile genişletilir; sahip bir kez Google onay ekranından geçer.
 
 Telefon: Türkiye kuralları nedeniyle Vapi/ElevenLabs Türk arayan numarası veremiyor. Başlangıçta Twilio numarası (yurtdışı arayan numarası) iki hizmete de bağlanır; Türkiye arama izni açılır. Türk numarasına geçiş (aracı SIP hizmeti üzerinden) ayrı, sonraki iş.
 
@@ -110,7 +113,7 @@ Yönetim içinde yazılı sohbet. Okuma araçları: hafıza araması, bekleyen o
 ## Test
 
 - Site: Vitest (yeni sayfalar, form izin kutusu, `/api/lead` iş bırakma, jeton doğrulama).
-- Merkez: pytest; dış hizmetler (OpenAI, Resend, Vapi, ElevenLabs, Google) sahte; iş alma yarışı, bütçe sınırı, saat penceresi, tekrar arama, 30 gün kuralı.
+- Merkez: pytest; dış hizmetler (OpenAI, Gmail, Vapi, ElevenLabs, Google) sahte; iş alma yarışı, bütçe sınırı, saat penceresi, tekrar arama, 30 gün kuralı.
 - Gerçek arama, e-posta ve takvim yalnız aşama kapısında, sahibin kendi numarası ve e-postasıyla.
 
 ## Kapsam dışı
