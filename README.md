@@ -129,7 +129,7 @@ Tam liste ve açıklamalar `.env.example` dosyasındadır. Özet:
 | `NEXT_PUBLIC_ANALYTICS_ENABLED` | Çerez bandı ve ölçüm olayları | Ölçüm kapalı, çerez yazılmaz |
 | `LEAD_DELIVERY` ve ilgili anahtarlar | Form teslimatı | Geliştirmede yerel dosya, üretimde teslimat kapalı |
 
-`NEXT_PUBLIC_` ile başlayan değişkenler tarayıcı paketine girer. Form anahtarları (`LEAD_*`, `RESEND_API_KEY`) yalnızca sunucuda okunur; derlenmiş istemci paketinde bulunmadıkları kontrol edildi.
+`NEXT_PUBLIC_` ile başlayan değişkenler tarayıcı paketine girer. Form anahtarları (`LEAD_*`, `GMAIL_TOKEN_JSON`) yalnızca sunucuda okunur; derlenmiş istemci paketinde bulunmadıkları kontrol edildi.
 
 ## Proje formu ve veri akışı
 
@@ -139,7 +139,7 @@ Tam liste ve açıklamalar `.env.example` dosyasındadır. Özet:
 4. Başarı mesajı yalnızca adaptör kaydı veya teslimatı doğruladığında gösterilir:
    - `file`: `.data/leads.jsonl` dosyasına satır eklenir (geliştirme varsayılanı, dosya git dışında).
    - `webhook`: gövde HMAC-SHA256 ile imzalanır, `Idempotency-Key` gönderilir; yalnızca 2xx yanıt teslim sayılır.
-   - `resend`: e-posta gönderilir; sağlayıcı mesaj kimliği döndürmezse başarısız sayılır.
+   - `gmail`: e-posta Gmail API ile gönderilir; Gmail mesaj kimliği döndürmezse başarısız sayılır.
 5. Teslimat yapılandırılmamışsa (üretimde `LEAD_DELIVERY` boş) form üstünde uyarı görünür, gönderim 503 döner, girilen bilgiler sayfada kalır.
 6. Sağlayıcı hatasında 502 döner, bilgiler korunur, aynı idempotency anahtarıyla güvenle yeniden denenebilir.
 7. Sunucu logları yalnızca talep kimliği, adaptör ve sonuç kodu içerir; ad, e-posta, telefon veya ihtiyaç metni loglanmaz.

@@ -136,20 +136,23 @@ describe("webhook delivery", () => {
   });
 });
 
-describe("resend delivery", () => {
-  function resendEnv() {
-    vi.stubEnv("LEAD_DELIVERY", "resend");
-    vi.stubEnv("RESEND_API_KEY", "re_test");
+describe("gmail delivery", () => {
+  function gmailEnv() {
+    vi.stubEnv("LEAD_DELIVERY", "gmail");
+    vi.stubEnv("GMAIL_TOKEN_JSON", JSON.stringify({ client_id: "cid", client_secret: "sec", refresh_token: "rt" }));
     vi.stubEnv("LEAD_EMAIL_TO", "info@orkeflow.test");
     vi.stubEnv("LEAD_EMAIL_FROM", "site@orkeflow.test");
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://ref.supabase.co");
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "anon");
     vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "service");
   }
-  const sent = () => fetchMock.mockResolvedValue(new Response(JSON.stringify({ id: "msg_1" }), { status: 200 }));
+  const sent = () =>
+    fetchMock
+      .mockResolvedValueOnce(new Response(JSON.stringify({ access_token: "at" }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ id: "msg_1" }), { status: 200 }));
 
   it("e-mails the lead, then keeps a copy with the phone for the panel", async () => {
-    resendEnv();
+    gmailEnv();
     sent();
     expect(await deliverLead({ ...lead, phone: "+90 532 000 00 00" })).toEqual({ ok: true, status: "delivered", reference: "msg_1" });
     expect(s.inserts).toEqual([["leads", {
@@ -160,14 +163,14 @@ describe("resend delivery", () => {
   });
 
   it("stores no phone when the field was empty", async () => {
-    resendEnv();
+    gmailEnv();
     sent();
     await deliverLead({ ...lead, phone: "" });
     expect((s.inserts[0][1] as { phone: unknown }).phone).toBeNull();
   });
 
   it("still reports the e-mail as delivered when the copy cannot be stored, and logs no personal data", async () => {
-    resendEnv();
+    gmailEnv();
     sent();
     s.insertResult = { error: { code: "PGRST301" } };
     expect(await deliverLead(lead)).toEqual({ ok: true, status: "delivered", reference: "msg_1" });
@@ -177,17 +180,39 @@ describe("resend delivery", () => {
   });
 
   it("keeps no copy without the Supabase service role", async () => {
-    resendEnv();
+    gmailEnv();
     vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "");
     sent();
     expect(await deliverLead(lead)).toEqual({ ok: true, status: "delivered", reference: "msg_1" });
     expect(s.inserts).toEqual([]);
   });
 
+  it("sends a UTF-8 message from the Gmail account with the visitor as reply-to", async () => {
+    gmailEnv();
+    sent();
+    await deliverLead(lead);
+    const [url, init] = fetchMock.mock.calls[1];
+    expect(url).toBe("https://gmail.googleapis.com/gmail/v1/users/me/messages/send");
+    expect(init.headers.Authorization).toBe("Bearer at");
+    const mime = Buffer.from(JSON.parse(init.body).raw, "base64url").toString("utf8");
+    expect(mime).toContain("From: site@orkeflow.test");
+    expect(mime).toContain("To: info@orkeflow.test");
+    expect(mime).toContain("Reply-To: ayse@ornek.com");
+    expect(mime).toContain(`Subject: =?UTF-8?B?${Buffer.from("Yeni proje talebi OF-TEST-1: Ayşe Yılmaz").toString("base64")}?=`);
+  });
+
+  it("fails honestly when Google refuses the grant", async () => {
+    gmailEnv();
+    fetchMock.mockResolvedValue(new Response(null, { status: 400 }));
+    expect(await deliverLead(lead)).toEqual({ ok: false, code: "delivery_failed", detail: "gmail_token_400" });
+  });
+
   it("keeps no copy when the e-mail was not sent", async () => {
-    resendEnv();
-    fetchMock.mockResolvedValue(new Response(null, { status: 500 }));
-    expect(await deliverLead(lead)).toEqual({ ok: false, code: "delivery_failed", detail: "resend_status_500" });
+    gmailEnv();
+    fetchMock
+      .mockResolvedValueOnce(new Response(JSON.stringify({ access_token: "at" }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(null, { status: 500 }));
+    expect(await deliverLead(lead)).toEqual({ ok: false, code: "delivery_failed", detail: "gmail_status_500" });
     expect(s.inserts).toEqual([]);
   });
 });

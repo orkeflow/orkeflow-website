@@ -21,7 +21,7 @@ export type LeadRecord = {
   phone?: string;
 };
 
-export type DeliveryMode = "file" | "webhook" | "resend" | "pipeline" | "none";
+export type DeliveryMode = "file" | "webhook" | "gmail" | "pipeline" | "none";
 
 export type DeliveryResult =
   | { ok: true; status: "stored" | "delivered"; reference?: string }
@@ -35,8 +35,7 @@ export function resolveDeliveryMode(): DeliveryMode {
   if (explicit === "pipeline" && pipelineConfigured() && isSupabaseConfigured() && process.env.SUPABASE_SERVICE_ROLE_KEY)
     return "pipeline";
   if (explicit === "webhook" && process.env.LEAD_WEBHOOK_URL && process.env.LEAD_WEBHOOK_SECRET) return "webhook";
-  if (explicit === "resend" && process.env.RESEND_API_KEY && process.env.LEAD_EMAIL_TO && process.env.LEAD_EMAIL_FROM)
-    return "resend";
+  if (explicit === "gmail" && gmailToken() && process.env.LEAD_EMAIL_TO && process.env.LEAD_EMAIL_FROM) return "gmail";
   if (explicit === "file" && (!isProduction || process.env.LEAD_FILE_ALLOW_PRODUCTION === "true")) return "file";
   // Development default: a real local record so the success state is truthful.
   if (!explicit && !isProduction) return "file";
@@ -128,28 +127,65 @@ async function deliverToWebhook(lead: LeadRecord): Promise<DeliveryResult> {
   return { ok: true, status: "delivered" };
 }
 
-async function deliverWithResend(lead: LeadRecord): Promise<DeliveryResult> {
+type GmailToken = { client_id: string; client_secret: string; refresh_token: string; token_uri?: string };
+
+// GMAIL_TOKEN_JSON is the info@orkeflow.com Google grant (same shape as the agent centre's).
+function gmailToken(): GmailToken | null {
+  try {
+    const t = JSON.parse(process.env.GMAIL_TOKEN_JSON ?? "") as Partial<GmailToken>;
+    return t.client_id && t.client_secret && t.refresh_token ? (t as GmailToken) : null;
+  } catch {
+    return null;
+  }
+}
+
+const oneLine = (value: string) => value.replace(/[\r\n]+/g, " ").trim();
+const b64 = (value: string) => Buffer.from(value, "utf8").toString("base64");
+
+function gmailRaw(lead: LeadRecord, from: string, to: string[]) {
+  const subject = oneLine(`Yeni proje talebi ${lead.requestId}: ${lead.name}`);
+  const message = [
+    `From: ${oneLine(from)}`,
+    `To: ${to.map(oneLine).join(", ")}`,
+    `Reply-To: ${oneLine(lead.email)}`,
+    `Subject: =?UTF-8?B?${b64(subject)}?=`,
+    "MIME-Version: 1.0",
+    "Content-Type: text/plain; charset=UTF-8",
+    "Content-Transfer-Encoding: base64",
+    "",
+    b64(asText(lead)),
+  ].join("\r\n");
+  return Buffer.from(message, "utf8").toString("base64url");
+}
+
+async function deliverWithGmail(lead: LeadRecord): Promise<DeliveryResult> {
+  const token = gmailToken()!;
   const to = process.env.LEAD_EMAIL_TO!.split(",").map((s) => s.trim()).filter(Boolean);
-  const response = await fetch("https://api.resend.com/emails", {
+  const refreshed = await fetch(token.token_uri || "https://oauth2.googleapis.com/token", {
     method: "POST",
-    headers: {
-      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-      "Content-Type": "application/json",
-      "Idempotency-Key": lead.submissionId,
-    },
-    body: JSON.stringify({
-      from: process.env.LEAD_EMAIL_FROM,
-      to,
-      reply_to: lead.email,
-      subject: `Yeni proje talebi ${lead.requestId}: ${lead.name}`,
-      text: asText(lead),
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      client_id: token.client_id,
+      client_secret: token.client_secret,
+      refresh_token: token.refresh_token,
+      grant_type: "refresh_token",
     }),
     signal: AbortSignal.timeout(8000),
   });
-  if (!response.ok) return { ok: false, code: "delivery_failed", detail: `resend_status_${response.status}` };
+  if (!refreshed.ok) return { ok: false, code: "delivery_failed", detail: `gmail_token_${refreshed.status}` };
+  const access = ((await refreshed.json().catch(() => null)) as { access_token?: string } | null)?.access_token;
+  if (!access) return { ok: false, code: "delivery_failed", detail: "gmail_token_missing" };
+
+  const response = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${access}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ raw: gmailRaw(lead, process.env.LEAD_EMAIL_FROM!, to) }),
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) return { ok: false, code: "delivery_failed", detail: `gmail_status_${response.status}` };
   // Provider acceptance is only confirmed when it returns a message id.
   const data = (await response.json().catch(() => null)) as { id?: string } | null;
-  if (!data?.id) return { ok: false, code: "delivery_failed", detail: "resend_missing_id" };
+  if (!data?.id) return { ok: false, code: "delivery_failed", detail: "gmail_missing_id" };
   await storeLeadCopy(lead);
   return { ok: true, status: "delivered", reference: data.id };
 }
@@ -207,8 +243,8 @@ export async function deliverLead(lead: LeadRecord): Promise<DeliveryResult> {
         return await deliverToFile(lead);
       case "webhook":
         return await deliverToWebhook(lead);
-      case "resend":
-        return await deliverWithResend(lead);
+      case "gmail":
+        return await deliverWithGmail(lead);
       case "pipeline":
         return await deliverToPipeline(lead);
       default:
