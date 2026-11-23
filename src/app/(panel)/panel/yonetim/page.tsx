@@ -4,12 +4,17 @@ import { ROLES } from "@/lib/auth/access";
 import { posts } from "@/lib/blog/posts";
 import { topicLabels } from "@/content/blog-topics";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { usd } from "@/lib/merkez/etiketler";
 import { PIPELINE_STATUS_LABEL, ROLE_LABEL, type PipelineStatus } from "@/lib/panel/labels";
 import { RECENT_LEADS, dateTimeFormat, daysAgo, formatDay, latestRun, serviceLabel } from "@/lib/panel/yonetim";
 
 export const metadata = { title: "Yönetim" };
 
 const STATUSES = Object.keys(PIPELINE_STATUS_LABEL) as PipelineStatus[];
+
+// The center writes a heartbeat every few seconds; two minutes of silence means it is down.
+const NABIZ_ESIGI_MS = 2 * 60_000;
+const sinceMs = (t: number) => Date.now() - t;
 
 // A count that could not be read is said so, never shown as zero.
 const shown = (count: number | null | undefined) => (typeof count === "number" ? count.toLocaleString("tr-TR") : "Okunamadı");
@@ -44,17 +49,32 @@ export default async function AdminPage() {
       .limit(RECENT_LEADS),
     ...STATUSES.map((status) => supabase.from("pipeline_runs").select("id", { count: "exact", head: true }).eq("status", status)),
   ]);
+  const [nabiz, bekleyen, hatalar, ozet, harcama] = await Promise.all([
+    supabase.from("merkez_nabiz").select("zaman, butce_usd").eq("id", 1).maybeSingle(),
+    supabase.from("onaylar").select("id", { count: "exact", head: true }).eq("durum", "bekliyor"),
+    supabase.from("ajan_isleri").select("id", { count: "exact", head: true }).eq("durum", "hata").gte("finished_at", daysAgo(1)),
+    supabase.from("ajan_isleri").select("sonuc, finished_at").eq("ajan", "ozet").eq("durum", "bitti")
+      .order("finished_at", { ascending: false }).limit(1).maybeSingle(),
+    supabase.rpc("ay_harcamalari"),
+  ]);
 
   const people = profiles.data;
   const leads = recent.data ?? [];
   const newestPost = posts[0];
+  const butce = nabiz.data ? Number(nabiz.data.butce_usd) : null;
+  const zaman = nabiz.data?.zaman ? Date.parse(nabiz.data.zaman) : null;
+  const merkez = nabiz.error ? "Okunamadı" : zaman && sinceMs(zaman) < NABIZ_ESIGI_MS ? "Çalışıyor" : "Yanıt vermiyor";
+  const yzHarcama = harcama.error || !harcama.data ? null
+    : harcama.data.filter((h) => h.kalem === "yapay_zeka").reduce((t, h) => t + Number(h.toplam), 0);
+  const harcamaMetni = yzHarcama === null || butce === null ? "Okunamadı" : `${usd(yzHarcama)} / ${butce.toLocaleString("tr-TR")} $`;
+  const ozetMetni = (ozet.data?.sonuc as { metin?: string } | null)?.metin ?? null;
 
   return (
     <div className="grid gap-12">
       <section aria-labelledby="yonetim-baslik" className="grid gap-6">
         <div>
           <h1 id="yonetim-baslik" className="t-h2">Yönetim</h1>
-          <p className="mt-2 text-mute">Talepler, ajan çalışmaları, panel hesapları ve blog yazıları tek yerde.</p>
+          <p className="mt-2 text-mute">Talepler, ajanlar, onaylar, panel hesapları ve blog yazıları tek yerde.</p>
         </div>
         <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Stat label="Toplam talep" value={shown(total.count)} />
@@ -65,6 +85,39 @@ export default async function AdminPage() {
         {newestPost ? (
           <p className="text-mute">Son yayın: {formatDay(newestPost.publishedAt)}</p>
         ) : null}
+      </section>
+
+      <section aria-labelledby="merkez-baslik" className="grid gap-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 id="merkez-baslik" className="t-h3">Ajan merkezi</h2>
+          <div className="flex flex-wrap gap-4">
+            <Link href="/panel/onaylar" className="text-ink underline decoration-rule underline-offset-4">Onaylar</Link>
+            <Link href="/panel/ajanlar" className="text-ink underline decoration-rule underline-offset-4">Ajanlar</Link>
+          </div>
+        </div>
+        <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <Stat label="Merkez" value={merkez} />
+          <Stat label="Onay bekleyen" value={shown(bekleyen.count)} />
+          <Stat label="Son 24 saatte hata" value={shown(hatalar.count)} />
+          <Stat label="Bu ay yapay zeka" value={harcamaMetni} />
+        </dl>
+        {yzHarcama !== null && butce !== null && yzHarcama >= 0.8 * butce ? (
+          <p role="status" className="text-ink">
+            {yzHarcama >= butce
+              ? "Yapay zeka bütçesi doldu. Yapay zeka isteyen işler bekliyor."
+              : "Yapay zeka bütçesinin %80'i doldu."}
+          </p>
+        ) : null}
+        <div className="rounded-[6px] border border-rule bg-deep p-4">
+          <h3 className="text-ink">Sabah özeti</h3>
+          {ozet.error ? (
+            <p className="mt-2 text-mute">Özet okunamadı.</p>
+          ) : ozetMetni ? (
+            <p className="mt-2 whitespace-pre-wrap text-sm text-mute">{ozetMetni}</p>
+          ) : (
+            <p className="mt-2 text-mute">Henüz özet yok. İlki yarın 07.30&apos;da gelir.</p>
+          )}
+        </div>
       </section>
 
       <div className="grid gap-12 lg:grid-cols-2">

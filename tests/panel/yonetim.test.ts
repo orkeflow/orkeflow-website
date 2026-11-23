@@ -13,6 +13,8 @@ const state = vi.hoisted(() => {
     answer: (() => ({ data: [], count: 0, error: null })) as (q: Query) => Result,
     requireRole: null as unknown as ReturnType<typeof vi.fn>,
     createClient: null as unknown as ReturnType<typeof vi.fn>,
+    heartbeat: new Date().toISOString() as string | null,
+    rpcAnswer: ((_n: string) => ({ data: [], error: null })) as (n: string) => Result,
   };
   s.requireRole = vi.fn(async () => {
     if (s.deny) throw new Error(s.deny);
@@ -21,7 +23,7 @@ const state = vi.hoisted(() => {
   // A chainable, awaitable stand-in for the Supabase query builder that records every call.
   const builder = (q: Query) => {
     const b: Record<string, unknown> = {};
-    for (const name of ["select", "eq", "gte", "lte", "order", "limit", "range"]) {
+    for (const name of ["select", "eq", "gte", "lte", "order", "limit", "range", "maybeSingle"]) {
       b[name] = (...args: unknown[]) => { q.calls.push([name, ...args]); return b; };
     }
     b.then = (resolve: (r: Result) => unknown, reject: (e: unknown) => unknown) =>
@@ -34,6 +36,7 @@ const state = vi.hoisted(() => {
       s.queries.push(q);
       return builder(q);
     },
+    rpc: async (name: string) => s.rpcAnswer(name),
   }));
   return s;
 });
@@ -68,6 +71,10 @@ const LEADS = [
 ];
 
 function overviewAnswers(q: Query): Result {
+  if (q.table === "merkez_nabiz") return { data: { zaman: state.heartbeat, butce_usd: 20 }, error: null };
+  if (q.table === "onaylar") return { count: 4, data: null, error: null };
+  if (q.table === "ajan_isleri" && q.calls.some(([n, , v]) => n === "eq" && v === "hata")) return { count: 1, data: null, error: null };
+  if (q.table === "ajan_isleri") return { data: { sonuc: { metin: "Orkeflow sabah özeti, 24 Kasım 2026\n\nDün gelen talep: 2" }, finished_at: "2026-11-24T04:30:05Z" }, error: null };
   if (q.table === "profiles") return { data: [{ role: "owner" }, { role: "team" }, { role: "team" }, { role: "client" }], error: null };
   if (q.table === "pipeline_runs") {
     const status = q.calls.find(([n]) => n === "eq")?.[2];
@@ -87,6 +94,8 @@ describe("/panel/yonetim", () => {
     state.deny = null;
     state.queries = [];
     state.answer = overviewAnswers;
+    state.heartbeat = new Date().toISOString();
+    state.rpcAnswer = () => ({ data: [], error: null });
   });
 
   it("checks the owner role first, before the database is touched", async () => {
@@ -138,6 +147,39 @@ describe("/panel/yonetim", () => {
   });
 
   it("titles the page", () => expect(metadata).toEqual({ title: "Yönetim" }));
+});
+
+describe("/panel/yonetim agent center", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    state.deny = null;
+    state.queries = [];
+    state.answer = overviewAnswers;
+    state.heartbeat = new Date().toISOString();
+    state.rpcAnswer = () => ({ data: [{ ajan: "hafiza", kalem: "yapay_zeka", toplam: 5 }, { ajan: "x", kalem: "arama", toplam: 9 }], error: null });
+  });
+
+  it("shows the center as running, pending approvals, errors and AI spend", async () => {
+    const html = renderToStaticMarkup(await AdminPage());
+    for (const [label, value] of [["Merkez", "Çalışıyor"], ["Onay bekleyen", "4"], ["Son 24 saatte hata", "1"], ["Bu ay yapay zeka", "5,00 $ / 20 $"]])
+      expect(html).toMatch(new RegExp(`<dt[^>]*>${label}</dt><dd[^>]*>${value.replace(/\$/g, "\\$")}</dd>`));
+    expect(html).toContain("Dün gelen talep: 2");
+  });
+
+  it("says the center is not answering after two minutes without a heartbeat", async () => {
+    state.heartbeat = new Date(Date.now() - 3 * 60_000).toISOString();
+    expect(renderToStaticMarkup(await AdminPage())).toMatch(/<dt[^>]*>Merkez<\/dt><dd[^>]*>Yanıt vermiyor<\/dd>/);
+  });
+
+  it("warns at 80 % of the budget", async () => {
+    state.rpcAnswer = () => ({ data: [{ ajan: "hafiza", kalem: "yapay_zeka", toplam: 16 }], error: null });
+    expect(renderToStaticMarkup(await AdminPage())).toContain("Yapay zeka bütçesinin %80");
+  });
+
+  it("shows Okunamadı when the spend cannot be read", async () => {
+    state.rpcAnswer = () => ({ data: null, error: { message: "x" } });
+    expect(renderToStaticMarkup(await AdminPage())).toMatch(/<dt[^>]*>Bu ay yapay zeka<\/dt><dd[^>]*>Okunamadı<\/dd>/);
+  });
 });
 
 describe("/panel/yonetim/talepler", () => {
