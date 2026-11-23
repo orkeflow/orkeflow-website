@@ -78,6 +78,7 @@ describe("liste", () => {
         return { count: 3, error: null, data: [
           { ...LEAD, outbound_mails: [{ id: "m1", tur: "ilk", durum: "taslak", benzerlik_engeli: null }] },
           { ...LEAD, id: "l2", ad_soyad: "Engelli Taslak", outbound_mails: [{ id: "m2", tur: "ilk", durum: "taslak", benzerlik_engeli: "Konu aynı" }] },
+          { ...LEAD, id: "l4", ad_soyad: "Takip Bekleyen", durum: "gonderildi", outbound_mails: [{ id: "m5", tur: "ilk", durum: "gonderildi", benzerlik_engeli: null }, { id: "m4", tur: "takip", durum: "taslak", benzerlik_engeli: null }] },
           { ...LEAD, id: "l3", ad_soyad: "Riskli Adres", eposta_dogrulama: "risky", outbound_mails: [{ id: "m3", tur: "ilk", durum: "taslak", benzerlik_engeli: null }] },
         ] };
       }
@@ -86,6 +87,8 @@ describe("liste", () => {
     };
     const out = await html(ListePage(listeProps()));
     expect(out).toContain('value="m1"');
+    expect(out).toContain('value="m4"');
+    expect(out).toContain("takip taslağı");
     expect(out).not.toContain('value="m2"');
     expect(out).not.toContain('value="m3"');
     expect(out).toContain("Doğrulanamadı (Riskli)");

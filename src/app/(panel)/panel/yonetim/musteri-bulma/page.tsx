@@ -68,7 +68,7 @@ export default async function MusteriBulmaPage({ searchParams }: PageProps<"/pan
   const merkezGordu = servisZamani !== null && sinceMs(servisZamani) < SERVIS_ESIGI_MS;
   const suren = (aramalar.data ?? []).some((a) => a.durum === "bekliyor" || a.durum === "calisiyor");
   const onaylanabilir = (m: MailOzet[] | null | undefined) =>
-    (m ?? []).find((x) => x.tur === "ilk" && x.durum === "taslak" && !x.benzerlik_engeli) ?? null;
+    (m ?? []).find((x) => x.durum === "taslak" && !x.benzerlik_engeli) ?? null;
   const secilebilir = leads.filter((l) => l.eposta_dogrulama === "valid" && onaylanabilir(l.outbound_mails)).length;
 
   return (
@@ -195,7 +195,10 @@ export default async function MusteriBulmaPage({ searchParams }: PageProps<"/pan
                       <td className="py-2 pr-4 text-mute">{goster(l.sehir)}</td>
                       <td className="py-2 pr-4 text-ink">{epostaGoster(l.eposta, l.eposta_dogrulama)}</td>
                       <td className="py-2 pr-4 text-mute" title={l.tespit_ihtiyac ?? ""}>{goster(l.tespit_ihtiyac ? preview(l.tespit_ihtiyac) : null)}</td>
-                      <td className="py-2 text-mute">{LEAD_DURUM_ETIKETI[l.durum as LeadDurumu] ?? l.durum}</td>
+                      <td className="py-2 text-mute">
+                        {LEAD_DURUM_ETIKETI[l.durum as LeadDurumu] ?? l.durum}
+                        {mail?.tur === "takip" ? " · takip taslağı" : ""}
+                      </td>
                     </tr>
                   );
                 })}
