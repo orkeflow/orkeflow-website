@@ -40,7 +40,7 @@ describe("panelNavFor", () => {
   it("gives team Talepler and Graphify but not team management", () => {
     expect(hrefs("team")).toEqual(["/panel/talepler", "/panel/graphify", "/panel/sifre"]);
   });
-  it("gives owner only Yönetim and the password page", () => {
-    expect(hrefs("owner")).toEqual(["/panel/yonetim", "/panel/sifre"]);
+  it("gives owner Yönetim, the agent center pages and the password page", () => {
+    expect(hrefs("owner")).toEqual(["/panel/yonetim", "/panel/ajanlar", "/panel/onaylar", "/panel/hafiza", "/panel/sifre"]);
   });
 });
