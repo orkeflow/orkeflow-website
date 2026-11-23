@@ -14,6 +14,92 @@ export type Database = {
   }
   public: {
     Tables: {
+      ajan_isleri: {
+        Row: {
+          ajan: string
+          calisma_zamani: string
+          created_at: string
+          deneme: number
+          durum: string
+          finished_at: string | null
+          girdi: Json
+          hata: string | null
+          id: string
+          maliyet_usd: number
+          sonuc: Json | null
+          started_at: string | null
+          tur: string
+        }
+        Insert: {
+          ajan: string
+          calisma_zamani?: string
+          created_at?: string
+          deneme?: number
+          durum?: string
+          finished_at?: string | null
+          girdi?: Json
+          hata?: string | null
+          id?: string
+          maliyet_usd?: number
+          sonuc?: Json | null
+          started_at?: string | null
+          tur: string
+        }
+        Update: {
+          ajan?: string
+          calisma_zamani?: string
+          created_at?: string
+          deneme?: number
+          durum?: string
+          finished_at?: string | null
+          girdi?: Json
+          hata?: string | null
+          id?: string
+          maliyet_usd?: number
+          sonuc?: Json | null
+          started_at?: string | null
+          tur?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ajan_isleri_ajan_fkey"
+            columns: ["ajan"]
+            isOneToOne: false
+            referencedRelation: "ajanlar"
+            referencedColumns: ["anahtar"]
+          },
+        ]
+      }
+      ajanlar: {
+        Row: {
+          aciklama: string
+          ad: string
+          aktif: boolean
+          anahtar: string
+          created_at: string
+          son_planlama: string | null
+          zamanlama: string | null
+        }
+        Insert: {
+          aciklama?: string
+          ad: string
+          aktif?: boolean
+          anahtar: string
+          created_at?: string
+          son_planlama?: string | null
+          zamanlama?: string | null
+        }
+        Update: {
+          aciklama?: string
+          ad?: string
+          aktif?: boolean
+          anahtar?: string
+          created_at?: string
+          son_planlama?: string | null
+          zamanlama?: string | null
+        }
+        Relationships: []
+      }
       client_approval_requests: {
         Row: {
           body: string
@@ -97,6 +183,105 @@ export type Database = {
           },
         ]
       }
+      hafiza: {
+        Row: {
+          created_at: string
+          durum: string
+          gomme: string | null
+          icerik: string
+          id: string
+          kaynak_onay: string | null
+          konu: string
+          lead_id: string | null
+          tur: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          durum?: string
+          gomme?: string | null
+          icerik: string
+          id?: string
+          kaynak_onay?: string | null
+          konu: string
+          lead_id?: string | null
+          tur: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          durum?: string
+          gomme?: string | null
+          icerik?: string
+          id?: string
+          kaynak_onay?: string | null
+          konu?: string
+          lead_id?: string | null
+          tur?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hafiza_kaynak_onay_fkey"
+            columns: ["kaynak_onay"]
+            isOneToOne: false
+            referencedRelation: "onaylar"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "hafiza_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      harcama: {
+        Row: {
+          ajan: string
+          created_at: string
+          gun: string
+          id: string
+          is_id: string | null
+          kalem: string
+          tutar_usd: number
+        }
+        Insert: {
+          ajan: string
+          created_at?: string
+          gun?: string
+          id?: string
+          is_id?: string | null
+          kalem: string
+          tutar_usd: number
+        }
+        Update: {
+          ajan?: string
+          created_at?: string
+          gun?: string
+          id?: string
+          is_id?: string | null
+          kalem?: string
+          tutar_usd?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "harcama_ajan_fkey"
+            columns: ["ajan"]
+            isOneToOne: false
+            referencedRelation: "ajanlar"
+            referencedColumns: ["anahtar"]
+          },
+          {
+            foreignKeyName: "harcama_is_id_fkey"
+            columns: ["is_id"]
+            isOneToOne: false
+            referencedRelation: "ajan_isleri"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lead_pages: {
         Row: {
           created_at: string
@@ -173,6 +358,81 @@ export type Database = {
           submission_id?: string
         }
         Relationships: []
+      }
+      merkez_nabiz: {
+        Row: {
+          butce_usd: number
+          id: number
+          zaman: string | null
+        }
+        Insert: {
+          butce_usd?: number
+          id?: number
+          zaman?: string | null
+        }
+        Update: {
+          butce_usd?: number
+          id?: number
+          zaman?: string | null
+        }
+        Relationships: []
+      }
+      onaylar: {
+        Row: {
+          ajan: string
+          baslik: string
+          created_at: string
+          durum: string
+          duzeltilmis: Json | null
+          icerik: Json
+          id: string
+          karar_zamani: string | null
+          lead_id: string | null
+          sahip_notu: string | null
+          tur: string
+        }
+        Insert: {
+          ajan: string
+          baslik: string
+          created_at?: string
+          durum?: string
+          duzeltilmis?: Json | null
+          icerik: Json
+          id?: string
+          karar_zamani?: string | null
+          lead_id?: string | null
+          sahip_notu?: string | null
+          tur: string
+        }
+        Update: {
+          ajan?: string
+          baslik?: string
+          created_at?: string
+          durum?: string
+          duzeltilmis?: Json | null
+          icerik?: Json
+          id?: string
+          karar_zamani?: string | null
+          lead_id?: string | null
+          sahip_notu?: string | null
+          tur?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "onaylar_ajan_fkey"
+            columns: ["ajan"]
+            isOneToOne: false
+            referencedRelation: "ajanlar"
+            referencedColumns: ["anahtar"]
+          },
+          {
+            foreignKeyName: "onaylar_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       organizations: {
         Row: {
@@ -343,10 +603,42 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      ajan_is_al: {
+        Args: never
+        Returns: {
+          ajan: string
+          calisma_zamani: string
+          created_at: string
+          deneme: number
+          durum: string
+          finished_at: string | null
+          girdi: Json
+          hata: string | null
+          id: string
+          maliyet_usd: number
+          sonuc: Json | null
+          started_at: string | null
+          tur: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "ajan_isleri"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       app_org: { Args: never; Returns: string }
       app_role: {
         Args: never
         Returns: Database["public"]["Enums"]["user_role"]
+      }
+      ay_harcamalari: {
+        Args: never
+        Returns: {
+          ajan: string
+          kalem: string
+          toplam: number
+        }[]
       }
       create_lead_run: {
         Args: {
@@ -362,7 +654,29 @@ export type Database = {
         }
         Returns: string
       }
+      hafiza_duzelt: {
+        Args: { p_icerik: string; p_id: string; p_konu: string }
+        Returns: boolean
+      }
+      harcama_ekle: {
+        Args: {
+          p_ajan: string
+          p_is?: string
+          p_kalem: string
+          p_tutar: number
+        }
+        Returns: undefined
+      }
       is_internal: { Args: never; Returns: boolean }
+      onay_karar: {
+        Args: {
+          p_duzeltilmis?: Json
+          p_id: string
+          p_karar: string
+          p_not?: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       client_approval_status: "pending" | "approved" | "changes_requested"
