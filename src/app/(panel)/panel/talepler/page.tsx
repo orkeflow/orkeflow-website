@@ -34,7 +34,7 @@ export default async function LeadsPage() {
             const run = latest(lead.pipeline_runs ?? []);
             return (
               <li key={lead.id}>
-                <Link href={`/panel/talepler/${lead.id}`} className="text-ink underline decoration-rule underline-offset-4 hover:text-cyan">
+                <Link href={`/panel/talepler/${lead.id}`} className="text-ink underline decoration-rule underline-offset-4 hover:text-cyan-ink">
                   {lead.name}
                 </Link>
                 <p className="text-mute">

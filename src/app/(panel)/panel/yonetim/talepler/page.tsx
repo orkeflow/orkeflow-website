@@ -18,7 +18,7 @@ import {
 export const metadata = { title: "Tüm talepler" };
 
 const BASE = "/panel/yonetim/talepler";
-const link = "text-ink underline decoration-rule underline-offset-4 hover:text-cyan";
+const link = "text-ink underline decoration-rule underline-offset-4 hover:text-cyan-ink";
 
 // Every request from the site form, filterable by day range and service, 50 per page.
 export default async function AdminLeadsPage({ searchParams }: PageProps<"/panel/yonetim/talepler">) {

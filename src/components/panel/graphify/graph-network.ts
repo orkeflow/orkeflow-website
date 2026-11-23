@@ -44,8 +44,8 @@ export function createGraphNetwork(
       const hull = expandHull(convexHull(points), 1.15);
       ctx.save();
       ctx.globalAlpha = 0.12;
-      ctx.fillStyle = "#6366f1";
-      ctx.strokeStyle = "#6366f1";
+      ctx.fillStyle = "#e6531d";
+      ctx.strokeStyle = "#e6531d";
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(hull[0].x, hull[0].y);
@@ -55,7 +55,7 @@ export function createGraphNetwork(
       ctx.globalAlpha = 0.4;
       ctx.stroke();
       ctx.globalAlpha = 0.8;
-      ctx.fillStyle = "#4f46e5";
+      ctx.fillStyle = "#b8410f";
       ctx.font = "bold 11px sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(h.label, cx, cy - 5);

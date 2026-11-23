@@ -14,6 +14,8 @@
   --color-surface: #18181e;
   --color-cyan: #e6531d;
   --color-cyan-soft: #f0703f;
+  /* Orange for small text and link hovers; the light panel darkens it to keep 4.5:1. */
+  --color-cyan-ink: #e6531d;
   --color-blue: #f29a72;
   --color-violet: #c9c2b8;
   --color-ink: #f5f3ee;

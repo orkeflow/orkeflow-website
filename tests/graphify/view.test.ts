@@ -66,7 +66,7 @@ describe("graphify styling", () => {
     expect(a).toMatchObject({
       id: "a", label: "IndexPage", title: "IndexPage", size: 40, x: 0, y: 0,
       color: { background: "#4E79A7", border: "#4E79A7", highlight: { background: "#ffffff", border: "#4E79A7" } },
-      font: { size: 12, color: "#ffffff" },
+      font: { size: 12, color: "#111111" },
     });
     expect(b.font.size).toBe(0);
     expect(b.x).toBeCloseTo(30 * Math.cos(2.4));

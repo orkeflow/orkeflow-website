@@ -146,7 +146,7 @@ export default async function AdminPage() {
       <section aria-labelledby="son-talep-baslik">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <h2 id="son-talep-baslik" className="t-h3">Son talepler</h2>
-          <Link href="/panel/yonetim/talepler" className="text-ink underline decoration-rule underline-offset-4 hover:text-cyan">
+          <Link href="/panel/yonetim/talepler" className="text-ink underline decoration-rule underline-offset-4 hover:text-cyan-ink">
             Tüm talepler
           </Link>
         </div>
@@ -170,7 +170,7 @@ export default async function AdminPage() {
                     <tr key={lead.id} className="border-b border-rule align-top">
                       <td className="py-2 pr-4 whitespace-nowrap text-mute">{dateTimeFormat.format(new Date(lead.created_at))}</td>
                       <td className="py-2 pr-4">
-                        <Link href={`/panel/talepler/${lead.id}`} className="text-ink underline decoration-rule underline-offset-4 hover:text-cyan">
+                        <Link href={`/panel/talepler/${lead.id}`} className="text-ink underline decoration-rule underline-offset-4 hover:text-cyan-ink">
                           {lead.name}
                         </Link>
                       </td>
@@ -207,7 +207,7 @@ export default async function AdminPage() {
                 {posts.map((post) => (
                   <tr key={post.slug} className="border-b border-rule align-top">
                     <td className="py-2 pr-4">
-                      <Link href={`/blog/${post.slug}`} className="text-ink underline decoration-rule underline-offset-4 hover:text-cyan">
+                      <Link href={`/blog/${post.slug}`} className="text-ink underline decoration-rule underline-offset-4 hover:text-cyan-ink">
                         {post.title}
                       </Link>
                     </td>

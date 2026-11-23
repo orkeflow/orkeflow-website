@@ -44,7 +44,7 @@ export default async function LeadPage({ params }: PageProps<"/panel/talepler/[i
       <RunRefresher active={run?.status === "running"} />
       <section aria-labelledby="talep-baslik">
         <p>
-          <Link href={back.href} className="text-mute underline decoration-rule underline-offset-4 hover:text-cyan">← {back.label}</Link>
+          <Link href={back.href} className="text-mute underline decoration-rule underline-offset-4 hover:text-cyan-ink">← {back.label}</Link>
         </p>
         <h1 id="talep-baslik" className="t-h2 mt-4">{lead.name}</h1>
         <dl className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -100,7 +100,7 @@ export default async function LeadPage({ params }: PageProps<"/panel/talepler/[i
           <ul className="mt-4 grid gap-2">
             {pages.map((page) => (
               <li key={page.id}>
-                <a href={page.url} target="_blank" rel="noreferrer" className="break-all underline decoration-rule underline-offset-4 hover:text-cyan">
+                <a href={page.url} target="_blank" rel="noreferrer" className="break-all underline decoration-rule underline-offset-4 hover:text-cyan-ink">
                   {page.title || page.url}
                 </a>
               </li>

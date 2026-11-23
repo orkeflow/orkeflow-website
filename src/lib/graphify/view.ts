@@ -145,7 +145,7 @@ export function toVisNodes(view: GraphView, hidden: ReadonlySet<number> = new Se
       community: n.community,
       hidden: hidden.has(n.community),
       color: { background: color, border: color, highlight: { background: "#ffffff", border: color } },
-      font: { size: n.degree >= threshold ? 12 : 0, color: "#ffffff" },
+      font: { size: n.degree >= threshold ? 12 : 0, color: "#111111" },
     };
   });
 }

@@ -38,7 +38,7 @@ export default async function GraphifyPage() {
         <p className="mt-4 max-w-2xl text-mute">
           Kodu ve dokümanları sorgulanabilir bir bilgi grafiğine çeviren açık kaynak bir araç (Apache-2.0).
           Kaynak:{" "}
-          <a href={REPO_URL} className="underline decoration-rule underline-offset-4 hover:text-cyan" rel="noreferrer" target="_blank">
+          <a href={REPO_URL} className="underline decoration-rule underline-offset-4 hover:text-cyan-ink" rel="noreferrer" target="_blank">
             Graphify-Labs/graphify
           </a>
         </p>

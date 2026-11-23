@@ -64,3 +64,54 @@
 .site-theme .page-head {
   padding-top: calc(var(--header-h) + clamp(1.5rem, 1rem + 2vw, 3rem));
 }
+
+/* ------------------------------------------------------------------
+   Light panel: the signed-in /panel area wears the home page's light
+   sections (cream page, white cards, #111111 text, orange accent).
+   Worn inside .site-theme by app/(panel)/panel/layout.tsx only; the
+   public site, /giris and /auth stay dark.
+   ------------------------------------------------------------------ */
+.panel-light {
+  --color-night: #f5f3ee;
+  --color-deep: #ffffff;
+  --color-surface: #ebe7e0;
+  --color-cyan-ink: #b8410f;
+  --color-blue: #b8410f;
+  --color-violet: #6b665e;
+  --color-ink: #111111;
+  --color-mute: #5c5a56;
+  --color-rule: #e2ded7;
+  --color-field: #8c8881;
+  --color-danger: #b42318;
+  --color-soft: #2b2a28;
+  --color-prose: #2b2a28;
+  --scrollbar-thumb: #cfcac2;
+  --tag-border: rgb(230 83 29 / 0.35);
+  --tag-text: #b8410f;
+  --tag-bg: rgb(230 83 29 / 0.08);
+  --field-hover: #5c5a56;
+  --error-bg: #fdecea;
+
+  min-height: 100dvh;
+  background-color: var(--color-night);
+  color: var(--color-ink);
+  color-scheme: light;
+}
+
+html:has(.panel-light) {
+  background-color: #f5f3ee;
+  color-scheme: light;
+  scrollbar-color: #cfcac2 #f5f3ee;
+}
+
+.panel-light ::selection {
+  color: #ffffff;
+}
+
+.panel-light .btn-ghost {
+  border-color: rgb(17 17 17 / 0.2);
+}
+
+.panel-light .btn-ghost:hover:not(:disabled) {
+  border-color: rgb(17 17 17 / 0.5);
+}
