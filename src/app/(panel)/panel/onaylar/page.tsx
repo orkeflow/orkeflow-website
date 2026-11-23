@@ -57,7 +57,7 @@ export default async function OnaylarPage() {
               return (
                 <li key={o.id} className="grid gap-4 rounded-[6px] border border-rule bg-deep p-4">
                   <div>
-                    <p className="text-sm text-mute">{ONAY_TUR_ETIKETI[o.tur as OnayTuru]} · {o.ajan} · {dateTimeFormat.format(new Date(o.created_at))}</p>
+                    <p className="text-sm text-mute">{ONAY_TUR_ETIKETI[o.tur as OnayTuru] ?? o.tur} · {o.ajan} · {dateTimeFormat.format(new Date(o.created_at))}</p>
                     <h2 className="mt-1 text-ink">{o.baslik}</h2>
                   </div>
                   <IcerikGoster tur={o.tur} icerik={icerik} />
@@ -80,7 +80,7 @@ export default async function OnaylarPage() {
             {(son.data ?? []).map((o) => (
               <li key={o.id} className="border-b border-rule pb-2">
                 <span className="text-ink">{o.baslik}</span>
-                <span className="text-mute"> · {ONAY_DURUM_ETIKETI[o.durum as OnayDurumu]}</span>
+                <span className="text-mute"> · {ONAY_DURUM_ETIKETI[o.durum as OnayDurumu] ?? o.durum}</span>
                 {o.karar_zamani ? <span className="text-mute"> · {dateTimeFormat.format(new Date(o.karar_zamani))}</span> : null}
                 {o.sahip_notu ? <p className="text-mute">Not: {o.sahip_notu}</p> : null}
               </li>

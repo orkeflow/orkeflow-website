@@ -84,6 +84,23 @@ describe("/panel/ajanlar", () => {
     expect(has(jobs, "limit", 30)).toBe(true);
   });
 
+  it("shows Okunamadı as the last job when the jobs query failed", async () => {
+    state.answer = (q) => (q.table === "ajanlar"
+      ? { data: [{ anahtar: "ozet", ad: "Sabah özeti", aciklama: "Her sabah", aktif: true, zamanlama: "07:30" }] }
+      : { data: null, error: { message: "x" } });
+    const html = renderToStaticMarkup(await AjanlarPage());
+    expect(html).toContain("Son iş: Okunamadı");
+    expect(html).not.toContain("Son iş: Yok");
+  });
+
+  it("says the agent has no job among the newest 30 when jobs were read", async () => {
+    state.answer = (q) => (q.table === "ajanlar"
+      ? { data: [{ anahtar: "ozet", ad: "Sabah özeti", aciklama: "Her sabah", aktif: true, zamanlama: "07:30" }] }
+      : { data: [{ id: "i1", ajan: "baska", tur: "zamanli", durum: "bitti", deneme: 1, hata: null, maliyet_usd: 0, created_at: "2026-11-24T04:30:00Z" }] });
+    const html = renderToStaticMarkup(await AjanlarPage());
+    expect(html).toContain("Son iş: Son 30 işte yok");
+  });
+
   it("says it could not read instead of showing an empty list", async () => {
     state.answer = (q) => (q.table === "ajanlar" ? { data: null, error: { message: "x" } } : { data: [] });
     expect(renderToStaticMarkup(await AjanlarPage())).toContain("Ajanlar okunamadı.");

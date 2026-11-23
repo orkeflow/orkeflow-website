@@ -41,7 +41,7 @@ export default async function AjanlarPage() {
                     <p className="text-sm text-mute">{a.aciklama}</p>
                     <p className="text-sm text-mute">
                       {a.zamanlama ? `Her gün ${a.zamanlama}` : "Gerektiğinde çalışır"}
-                      {" · Son iş: "}{son ? `${IS_DURUM_ETIKETI[son.durum]}, ${dateTimeFormat.format(new Date(son.created_at))}` : "Yok"}
+                      {" · Son iş: "}{isler.error ? "Okunamadı" : son ? `${IS_DURUM_ETIKETI[son.durum]}, ${dateTimeFormat.format(new Date(son.created_at))}` : "Son 30 işte yok"}
                       {" · Bu ay: "}{usd(ayHarcama(a.anahtar))}
                     </p>
                   </div>
