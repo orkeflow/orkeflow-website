@@ -23,7 +23,7 @@ vi.mock("@/lib/supabase/server", () => ({
       const q: Query = { table, calls: [] };
       state.queries.push(q);
       const b: Record<string, unknown> = {};
-      for (const n of ["select", "eq", "neq", "in", "or", "order", "limit", "gte", "range", "maybeSingle"]) {
+      for (const n of ["select", "eq", "neq", "in", "or", "order", "limit", "gte", "range", "maybeSingle", "is"]) {
         b[n] = (...a: unknown[]) => { q.calls.push([n, ...a]); return b; };
       }
       b.then = (res: (r: Result) => unknown) => Promise.resolve(state.answer(q)).then(res);

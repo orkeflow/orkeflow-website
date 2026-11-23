@@ -23,7 +23,7 @@ const state = vi.hoisted(() => {
   // A chainable, awaitable stand-in for the Supabase query builder that records every call.
   const builder = (q: Query) => {
     const b: Record<string, unknown> = {};
-    for (const name of ["select", "eq", "gte", "lte", "order", "limit", "range", "maybeSingle"]) {
+    for (const name of ["select", "eq", "gte", "lte", "order", "limit", "range", "maybeSingle", "is"]) {
       b[name] = (...args: unknown[]) => { q.calls.push([name, ...args]); return b; };
     }
     b.then = (resolve: (r: Result) => unknown, reject: (e: unknown) => unknown) =>

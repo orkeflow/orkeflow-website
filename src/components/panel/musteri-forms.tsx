@@ -32,15 +32,15 @@ export function AramaForm({ kapali }: { kapali: string | null }) {
           />
         </label>
       </div>
-      <div className="rounded-[6px] border border-rule bg-deep p-4 text-sm">
-        <p className="text-ink">Bu arama en çok şu kadar harcar:</p>
-        <ul className="mt-2 grid gap-1 text-mute">
-          <li>Apify (Google Haritalar): yaklaşık {dolar(t.apifyUsd)}</li>
-          <li>Firecrawl: en çok {sayiYaz(t.firecrawl)} kredi (aday başına en çok 3 sayfa)</li>
-          <li>Hunter: en çok {sayiYaz(t.hunterArama)} arama kredisi ve {sayiYaz(t.hunterDogrulama)} doğrulama</li>
-          <li>Apollo: yalnız gerekirse, en çok {sayiYaz(t.apollo)} kredi</li>
-          <li>Yapay zeka: yaklaşık {dolar(t.yapayZekaUsd)} (aylık bütçeden düşer)</li>
-        </ul>
+      <div className="rounded-[6px] border border-rule bg-night p-4 text-sm">
+        <p className="text-ink">Bu arama en çok şu kadar harcar</p>
+        <dl className="mt-2 grid gap-x-4 gap-y-1 text-mute sm:grid-cols-[auto_1fr]">
+          <dt className="text-ink">Apify</dt><dd>yaklaşık {dolar(t.apifyUsd)} (Google Haritalar)</dd>
+          <dt className="text-ink">Firecrawl</dt><dd>en çok {sayiYaz(t.firecrawl)} kredi (aday başına en çok 3 sayfa)</dd>
+          <dt className="text-ink">Hunter</dt><dd>en çok {sayiYaz(t.hunterArama)} arama ve {sayiYaz(t.hunterDogrulama)} doğrulama kredisi</dd>
+          <dt className="text-ink">Apollo</dt><dd>yalnız gerekirse, en çok {sayiYaz(t.apollo)} kredi</dd>
+          <dt className="text-ink">Yapay zeka</dt><dd>yaklaşık {dolar(t.yapayZekaUsd)} (aylık bütçeden düşer)</dd>
+        </dl>
       </div>
       <button type="submit" className="btn btn-primary btn-sm w-fit" disabled={pending || Boolean(kapali)}>Aramayı başlat</button>
       {kapali ? <p className="field-hint">{kapali}</p> : null}
@@ -49,12 +49,21 @@ export function AramaForm({ kapali }: { kapali: string | null }) {
   );
 }
 
+function hepsiniSec(secili: boolean) {
+  document.querySelectorAll<HTMLInputElement>('input[type="checkbox"][form="toplu-onay"]').forEach((k) => { k.checked = secili; });
+}
+
 /** The bulk approval form. Row checkboxes join it with form="toplu-onay". */
 export function TopluOnayForm({ secilebilir }: { secilebilir: number }) {
   const [state, action, pending] = useActionState<FormState, FormData>(topluOnayla, {});
   return (
-    <form id="toplu-onay" action={action} className="flex flex-wrap items-center gap-3">
-      <button type="submit" className="btn btn-primary btn-sm" disabled={pending || secilebilir === 0}>Seçilenleri onayla</button>
+    <form
+      id="toplu-onay" action={action}
+      className="sticky top-0 z-10 flex flex-wrap items-center gap-3 rounded-[6px] border border-[var(--tag-border)] bg-deep p-3"
+    >
+      <button type="submit" className="btn btn-primary btn-sm" disabled={pending}>Seçilenleri onayla</button>
+      <button type="button" className="btn btn-ghost btn-sm" onClick={() => hepsiniSec(true)}>Onaylanabilir {secilebilir} taslağı seç</button>
+      <button type="button" className="btn btn-ghost btn-sm" onClick={() => hepsiniSec(false)}>Seçimi temizle</button>
       <span className="text-sm text-mute">Onaylanan mail hafta içi 09.30-17.00 arasında, günlük sınır içinde gönderilir.</span>
       <FormMessage state={state} />
     </form>

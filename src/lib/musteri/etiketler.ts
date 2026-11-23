@@ -120,3 +120,10 @@ export const SERVISLER = [
   { anahtar: "hunter", ad: "Hunter" },
   { anahtar: "apollo", ad: "Apollo (isteğe bağlı)" },
 ] as const;
+
+/** How loudly a status reads in lists: waiting on the owner, in motion, or finished. */
+export type Ton = "vurgu" | "normal" | "soluk";
+export const LEAD_DURUM_TONU: Record<LeadDurumu, Ton> = {
+  yeni: "normal", puanlandi: "normal", beklet: "soluk", taslak_hazir: "vurgu", onaylandi: "normal", gonderildi: "normal",
+  cevap_geldi: "vurgu", takip_gonderildi: "normal", kapali: "soluk", reddetti: "soluk",
+};
