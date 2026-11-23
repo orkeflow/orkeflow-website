@@ -41,10 +41,6 @@ export function AramaForm({ kapali }: { kapali: string | null }) {
           <li>Apollo: yalnız gerekirse, en çok {sayiYaz(t.apollo)} kredi</li>
           <li>Yapay zeka: yaklaşık {dolar(t.yapayZekaUsd)} (aylık bütçeden düşer)</li>
         </ul>
-        <label className="mt-3 flex items-center gap-2 text-ink">
-          <input type="checkbox" name="kredi_onay" value="1" required />
-          Bu harcamayı onaylıyorum
-        </label>
       </div>
       <button type="submit" className="btn btn-primary btn-sm w-fit" disabled={pending || Boolean(kapali)}>Aramayı başlat</button>
       {kapali ? <p className="field-hint">{kapali}</p> : null}

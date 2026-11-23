@@ -54,7 +54,6 @@ export async function aramaBaslat(_prev: FormState, fd: FormData): Promise<FormS
   if (sektor.length < 2 || sektor.length > 80) return { error: "Sektörü yazın (2-80 karakter)." };
   if (sehir.length < 2 || sehir.length > 60) return { error: "Şehri yazın (2-60 karakter)." };
   if (!Number.isInteger(adet) || adet < 1 || adet > ADET_EN_COK) return { error: `Adet 1 ile ${ADET_EN_COK} arasında olmalı.` };
-  if (field(fd, "kredi_onay") !== "1") return { error: "Başlamadan önce tahmini harcamayı onaylayın." };
 
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.rpc("outbound_arama_baslat", { p_sektor: sektor, p_sehir: sehir, p_adet: adet });

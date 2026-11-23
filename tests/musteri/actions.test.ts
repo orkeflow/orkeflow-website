@@ -61,7 +61,7 @@ beforeEach(() => {
 
 describe("owner only", () => {
   it.each([
-    ["aramaBaslat", () => aramaBaslat({}, fd({ sektor: "diş", sehir: "İzmir", adet: "5", kredi_onay: "1" }))],
+    ["aramaBaslat", () => aramaBaslat({}, fd({ sektor: "diş", sehir: "İzmir", adet: "5" }))],
     ["taslakKaydet", () => taslakKaydet({}, fd({ id: ID1, konu: "k", metin: "m" }))],
     ["topluOnayla", () => topluOnayla({}, fd({ id: ID1 }))],
     ["leadIsaretle", () => leadIsaretle({}, fd({ id: LEAD, durum: "reddetti" }))],
@@ -74,23 +74,28 @@ describe("owner only", () => {
 });
 
 describe("aramaBaslat", () => {
-  it("needs the spend confirmation and a count between 1 and 50", async () => {
-    expect(await aramaBaslat({}, fd({ sektor: "diş", sehir: "İzmir", adet: "5" }))).toEqual({ error: "Başlamadan önce tahmini harcamayı onaylayın." });
-    expect(await aramaBaslat({}, fd({ sektor: "diş", sehir: "İzmir", adet: "51", kredi_onay: "1" }))).toEqual({ error: "Adet 1 ile 50 arasında olmalı." });
-    expect(await aramaBaslat({}, fd({ sektor: "diş", sehir: "İzmir", adet: "0", kredi_onay: "1" }))).toEqual({ error: "Adet 1 ile 50 arasında olmalı." });
+  it("starts without a separate spend checkbox: pressing start is the confirmation", async () => {
+    s.queue["rpc:outbound_arama_baslat"] = [{ data: ID1 }];
+    expect((await aramaBaslat({}, fd({ sektor: "diş", sehir: "İzmir", adet: "5" }))).notice).toMatch(/sıraya alındı/);
+    expect(rpcArgs("outbound_arama_baslat")).toEqual({ p_sektor: "diş", p_sehir: "İzmir", p_adet: 5 });
+  });
+
+  it("needs a count between 1 and 50", async () => {
+    expect(await aramaBaslat({}, fd({ sektor: "diş", sehir: "İzmir", adet: "51" }))).toEqual({ error: "Adet 1 ile 50 arasında olmalı." });
+    expect(await aramaBaslat({}, fd({ sektor: "diş", sehir: "İzmir", adet: "0" }))).toEqual({ error: "Adet 1 ile 50 arasında olmalı." });
     expect(s.calls).toEqual([]);
   });
 
   it("starts a search through the database function", async () => {
     s.queue["rpc:outbound_arama_baslat"] = [{ data: ID1 }];
-    const r = await aramaBaslat({}, fd({ sektor: " diş kliniği ", sehir: "İzmir", adet: "20", kredi_onay: "1" }));
+    const r = await aramaBaslat({}, fd({ sektor: " diş kliniği ", sehir: "İzmir", adet: "20" }));
     expect(r.notice).toMatch(/sıraya alındı/);
     expect(rpcArgs("outbound_arama_baslat")).toEqual({ p_sektor: "diş kliniği", p_sehir: "İzmir", p_adet: 20 });
   });
 
   it("says so when a search is still running", async () => {
     s.queue["rpc:outbound_arama_baslat"] = [{ data: "suren_var" }];
-    const r = await aramaBaslat({}, fd({ sektor: "diş", sehir: "İzmir", adet: "5", kredi_onay: "1" }));
+    const r = await aramaBaslat({}, fd({ sektor: "diş", sehir: "İzmir", adet: "5" }));
     expect(r.error).toMatch(/Süren bir arama var/);
   });
 });
