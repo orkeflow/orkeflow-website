@@ -250,10 +250,9 @@ export default function HomePage() {
 
           <Link
             href="/hizmetler"
-            className="mt-10 inline-flex items-center gap-2 font-semibold text-[#111111] hover:text-[#E6531D]"
+            className="mt-10 inline-block py-1 font-semibold text-[#111111] hover:text-[#E6531D]"
           >
-            Tüm hizmetler: raporlama ve süreç danışmanlığı dahil
-            <span aria-hidden="true">→</span>
+            Tüm hizmetler: raporlama ve süreç danışmanlığı dahil <span aria-hidden="true">→</span>
           </Link>
         </div>
       </section>
