@@ -481,12 +481,6 @@ export default function HomePage() {
                     <span className="font-semibold">YZ Ajanları & Otomasyon</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="font-medium text-xs text-white/50">
-                      Tamamlanan Proje
-                    </span>
-                    <span className="font-semibold text-[#E6531D]">50+</span>
-                  </div>
-                  <div className="flex items-center justify-between">
                     <span className="font-medium text-xs text-white/50">Durum</span>
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
                       <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
