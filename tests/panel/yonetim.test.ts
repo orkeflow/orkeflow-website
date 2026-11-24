@@ -166,6 +166,14 @@ describe("/panel/yonetim agent center", () => {
     expect(html).toContain("Dün gelen talep: 2");
   });
 
+  it("has no customer list card, link or mail query", async () => {
+    const html = renderToStaticMarkup(await AdminPage());
+    expect(html).not.toContain("Müşteri Listesi");
+    expect(html).not.toContain("mail taslağı");
+    expect(html).not.toContain("/panel/yonetim/musteri-listesi");
+    expect(state.queries.some((q) => q.table === "outbound_mails")).toBe(false);
+  });
+
   it("says the center is not answering after two minutes without a heartbeat", async () => {
     state.heartbeat = new Date(Date.now() - 3 * 60_000).toISOString();
     expect(renderToStaticMarkup(await AdminPage())).toMatch(/<dt[^>]*>Merkez<\/dt><dd[^>]*>Yanıt vermiyor<\/dd>/);

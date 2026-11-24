@@ -15,10 +15,6 @@ const INTERNAL = ["leads", "pipeline_runs", "pipeline_steps", "lead_pages"] as c
 // The agent center: the owner only. Team, clients and visitors see none of it.
 const OWNER_ONLY = [
   "ajanlar", "ajan_isleri", "onaylar", "hafiza", "harcama", "merkez_nabiz",
-  // Müşteri Bulma.
-  "outbound_searches", "outbound_leads", "outbound_mails", "outbound_suppressions", "outbound_scanned_domains", "outbound_settings",
-  // Müşteri Listesi.
-  "musteri_projeleri",
 ] as const;
 const OWNER_ONLY_SET: ReadonlySet<string> = new Set(OWNER_ONLY);
 // Typed against the generated schema, so a mistyped table name here fails typecheck, and at runtime

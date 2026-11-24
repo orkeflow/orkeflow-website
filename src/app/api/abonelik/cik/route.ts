@@ -1,9 +1,5 @@
-import { cikisYap } from "@/lib/musteri/cikis";
-
-// One-click opt-out (RFC 8058): mail apps POST here from the List-Unsubscribe header, without opening a page.
-export async function POST(request: Request) {
-  const jeton = new URL(request.url).searchParams.get("j") ?? "";
-  const sonuc = await cikisYap(jeton);
-  const status = sonuc === "tamam" ? 200 : sonuc === "yok" ? 404 : 500;
-  return Response.json({ sonuc }, { status, headers: { "Cache-Control": "no-store" } });
+// One-click opt-out (RFC 8058) from mails sent before the customer list was removed. No such mail is sent any
+// more, so every token is already "out": answer 200 so the mail app shows success.
+export async function POST() {
+  return Response.json({ sonuc: "tamam" }, { headers: { "Cache-Control": "no-store" } });
 }

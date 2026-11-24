@@ -7,7 +7,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { usd } from "@/lib/merkez/etiketler";
 import { PIPELINE_STATUS_LABEL, ROLE_LABEL, type PipelineStatus } from "@/lib/panel/labels";
 import { RECENT_LEADS, dateTimeFormat, daysAgo, formatDay, latestRun, serviceLabel } from "@/lib/panel/yonetim";
-import { DikkatKarti } from "@/components/panel/musteri-ui";
+import { DikkatKarti } from "@/components/panel/dikkat-karti";
 
 export const metadata = { title: "Yönetim" };
 
@@ -50,14 +50,13 @@ export default async function AdminPage() {
       .limit(RECENT_LEADS),
     ...STATUSES.map((status) => supabase.from("pipeline_runs").select("id", { count: "exact", head: true }).eq("status", status)),
   ]);
-  const [nabiz, bekleyen, hatalar, ozet, harcama, taslaklar] = await Promise.all([
+  const [nabiz, bekleyen, hatalar, ozet, harcama] = await Promise.all([
     supabase.from("merkez_nabiz").select("zaman, butce_usd").eq("id", 1).maybeSingle(),
     supabase.from("onaylar").select("id", { count: "exact", head: true }).eq("durum", "bekliyor"),
     supabase.from("ajan_isleri").select("id", { count: "exact", head: true }).eq("durum", "hata").gte("finished_at", daysAgo(1)),
     supabase.from("ajan_isleri").select("sonuc, finished_at").eq("ajan", "ozet").eq("durum", "bitti")
       .order("finished_at", { ascending: false }).limit(1).maybeSingle(),
     supabase.rpc("ay_harcamalari"),
-    supabase.from("outbound_mails").select("id", { count: "exact", head: true }).eq("durum", "taslak").is("benzerlik_engeli", null),
   ]);
 
   const people = profiles.data;
@@ -78,11 +77,7 @@ export default async function AdminPage() {
           <h1 id="yonetim-baslik" className="t-h2">Yönetim</h1>
           <p className="mt-2 text-mute">Önce seni bekleyenler, sonra talepler, ajanlar, panel hesapları ve blog yazıları.</p>
         </div>
-        <div aria-label="Seni bekleyenler" className="grid gap-3 sm:grid-cols-3">
-          <DikkatKarti
-            href="/panel/yonetim/musteri-listesi" etiket="Onay bekleyen mail taslağı" deger={shown(taslaklar.count)}
-            aciklama="Müşteri Listesi" vurgu={(taslaklar.count ?? 0) > 0}
-          />
+        <div aria-label="Seni bekleyenler" className="grid gap-3 sm:grid-cols-2">
           <DikkatKarti
             href="/panel/onaylar" etiket="Onay bekleyen ajan işi" deger={shown(bekleyen.count)}
             aciklama="Onaylar" vurgu={(bekleyen.count ?? 0) > 0}
@@ -104,7 +99,6 @@ export default async function AdminPage() {
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <h2 id="merkez-baslik" className="t-h3">Ajan merkezi</h2>
           <div className="flex flex-wrap gap-4">
-            <Link href="/panel/yonetim/musteri-listesi" className="text-ink underline decoration-rule underline-offset-4">Müşteri Listesi</Link>
             <Link href="/panel/onaylar" className="text-ink underline decoration-rule underline-offset-4">Onaylar</Link>
             <Link href="/panel/ajanlar" className="text-ink underline decoration-rule underline-offset-4">Ajanlar</Link>
           </div>

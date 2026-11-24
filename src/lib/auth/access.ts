@@ -35,7 +35,6 @@ const NAV: Record<Role, NavItem[]> = {
   // The owner works from Yönetim and the agent center pages; leads open from there.
   owner: [
     { href: "/panel/yonetim", label: "Yönetim" },
-    { href: "/panel/yonetim/musteri-listesi", label: "Müşteri Listesi" },
     { href: "/panel/ajanlar", label: "Ajanlar" },
     { href: "/panel/onaylar", label: "Onaylar" },
     { href: "/panel/hafiza", label: "Hafıza" },
