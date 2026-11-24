@@ -70,11 +70,11 @@ describe("panel layout", () => {
     expect(html).not.toContain("/panel/musteri");
   });
 
-  it("gives the owner Yönetim and Şifre only", async () => {
+  it("gives the owner Şifre only", async () => {
     const { html } = await shell("owner");
-    expect(html).toContain('href="/panel/yonetim"');
     expect(html).toContain('href="/panel/sifre"');
-    for (const old of ["/panel/talepler", "/panel/graphify", "/panel/ekip"]) expect(html).not.toContain(`href="${old}"`);
+    for (const old of ["/panel/yonetim", "/panel/ajanlar", "/panel/onaylar", "/panel/hafiza", "/panel/talepler", "/panel/graphify", "/panel/ekip"])
+      expect(html).not.toContain(`href="${old}"`);
   });
 
   it("never sends the Yönetim link to team or clients", async () => {
@@ -153,7 +153,7 @@ describe("/panel", () => {
   beforeEach(() => vi.clearAllMocks());
 
   it.each([
-    ["owner", "/panel/yonetim"],
+    ["owner", "/panel/sifre"],
     ["team", "/panel/talepler"],
     ["client", "/panel/musteri"],
   ])("sends %s to %s", async (role, home) => {

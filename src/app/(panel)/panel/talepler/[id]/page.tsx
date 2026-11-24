@@ -14,9 +14,8 @@ const seconds = (from: string, to: string | null) => (to ? Math.max(0, Math.roun
 
 export default async function LeadPage({ params }: PageProps<"/panel/talepler/[id]">) {
   const { id } = await params;
-  const user = await requireRole(INTERNAL_ROLES, `/panel/talepler/${encodeURIComponent(id)}`);
-  // The owner reaches leads from Yönetim, so the way back leads there.
-  const back = user.role === "owner" ? { href: "/panel/yonetim/talepler", label: "Tüm talepler" } : { href: "/panel/talepler", label: "Talepler" };
+  await requireRole(INTERNAL_ROLES, `/panel/talepler/${encodeURIComponent(id)}`);
+  const back = { href: "/panel/talepler", label: "Talepler" };
   if (!isUuid(id)) notFound();
 
   const supabase = await createSupabaseServerClient();

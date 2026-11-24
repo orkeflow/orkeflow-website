@@ -116,11 +116,11 @@ describe("Talep detail", () => {
     expect(html).toContain("+90 532 000 00 00");
   });
 
-  it("leads the owner back to Yönetim", async () => {
+  it("leads the owner back to Talepler, as everyone else", async () => {
     s.requireRole.mockResolvedValueOnce({ id: "o1", role: "owner" });
     s.single.leads = LEAD;
     const html = renderToStaticMarkup(await detail(ID));
-    expect(html).toContain('href="/panel/yonetim/talepler"');
-    expect(html).not.toContain('href="/panel/talepler"');
+    expect(html).toContain('href="/panel/talepler"');
+    expect(html).not.toContain("/panel/yonetim");
   });
 });

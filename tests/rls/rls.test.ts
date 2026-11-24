@@ -12,16 +12,10 @@ const password = process.env.SEED_PASSWORD;
 const configured = Boolean(url && anonKey && password);
 const ORG_A = "00000000-0000-4000-8000-00000000000a";
 const INTERNAL = ["leads", "pipeline_runs", "pipeline_steps", "lead_pages"] as const;
-// The agent center: the owner only. Team, clients and visitors see none of it.
-const OWNER_ONLY = [
-  "ajanlar", "ajan_isleri", "onaylar", "hafiza", "harcama", "merkez_nabiz",
-] as const;
-const OWNER_ONLY_SET: ReadonlySet<string> = new Set(OWNER_ONLY);
 // Typed against the generated schema, so a mistyped table name here fails typecheck, and at runtime
 // PostgREST answers PGRST205, which the anonymous test below does not accept.
 const ALL_TABLES = [
   ...INTERNAL,
-  ...OWNER_ONLY,
   "organizations",
   "profiles",
   "projects",
@@ -59,7 +53,7 @@ describe.skipIf(!configured)("row level security", () => {
     expect(data).toEqual([]);
   });
 
-  it.each(ALL_TABLES.filter((t) => !OWNER_ONLY_SET.has(t)))("shows staff at least one row of %s, so hidden means hidden", async (table) => {
+  it.each(ALL_TABLES)("shows staff at least one row of %s, so hidden means hidden", async (table) => {
     const { data, error } = await team.from(table).select("*").limit(1);
     expect(error).toBeNull();
     expect(data!.length).toBe(1);
@@ -73,30 +67,6 @@ describe.skipIf(!configured)("row level security", () => {
     expect(data ?? []).toEqual([]);
   });
 
-  // The migration seeds ajanlar and merkez_nabiz, so these two prove "hidden" on real rows.
-  it.each(["ajanlar", "merkez_nabiz"] as const)("shows the owner %s", async (table) => {
-    const { data, error } = await owner.from(table).select("*").limit(1);
-    expect(error).toBeNull();
-    expect(data!.length).toBe(1);
-  });
-
-  it.each(OWNER_ONLY)("hides %s from team and clients", async (table) => {
-    for (const who of [team, client]) {
-      const { data, error } = await who.from(table).select("*");
-      expect(error).toBeNull();
-      expect(data).toEqual([]);
-    }
-  });
-
-  it.each([["anonymous visitors", () => anon], ["staff", () => team], ["the owner's browser session", () => owner]])(
-    "does not let %s take agent jobs or record spend",
-    async (_, who) => {
-      const take = await who().rpc("ajan_is_al");
-      const spend = await who().rpc("harcama_ekle", { p_ajan: "ozet", p_kalem: "yapay_zeka", p_tutar: 1 });
-      expect(take.error).not.toBeNull();
-      expect(spend.error).not.toBeNull();
-    },
-  );
 
   // `npm run db:seed` uploads rls/probe.json, so "hidden" below is not an empty bucket.
   it("lets staff read the graphify bucket", async () => {

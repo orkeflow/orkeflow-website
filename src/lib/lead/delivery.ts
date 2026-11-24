@@ -192,7 +192,7 @@ async function deliverWithGmail(lead: LeadRecord): Promise<DeliveryResult> {
   return { ok: true, status: "delivered", reference: data.id };
 }
 
-// The e-mail is the delivery; this copy only feeds /panel/yonetim. A failure is logged by request
+// The e-mail is the delivery; this copy only feeds /panel/talepler. A failure is logged by request
 // id and never turns a sent e-mail into an error. No run is opened: nothing processes it.
 async function storeLeadCopy(lead: LeadRecord): Promise<void> {
   if (!isSupabaseConfigured() || !process.env.SUPABASE_SERVICE_ROLE_KEY) return;
