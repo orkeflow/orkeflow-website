@@ -30,4 +30,10 @@ export const principles = [
  * Real team members are added here once verified. While the list is empty the
  * team section is not rendered; no names, sizes or biographies are invented.
  */
-export const team: TeamMember[] = [];
+export const team: TeamMember[] = [
+  {
+    name: "Seccat Buğra Aygün",
+    role: "Kurucu",
+    bio: "Orkeflow'u kurdu. İşletmelere yapay zekâ ajanları, iş akışı otomasyonu, sistem entegrasyonları, raporlama, süreç danışmanlığı ve web sitesi hizmeti veriyor. Sistemleri Claude Code ile geliştiriyor. Kurulan her sistemde neyin canlıya çıkacağına kendisi karar veriyor.",
+  },
+];

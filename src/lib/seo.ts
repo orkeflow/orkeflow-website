@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { absoluteUrl, siteConfig } from "./site-config";
+import { team } from "@/content/about";
 
 export function pageMetadata({
   title,
@@ -42,6 +43,7 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
 
 export function organizationJsonLd() {
   const sameAs = Object.values(siteConfig.social).filter(Boolean);
+  const founder = team.find((m) => m.role === "Kurucu");
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -52,5 +54,6 @@ export function organizationJsonLd() {
     ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
     ...(siteConfig.contact.phone ? { telephone: siteConfig.contact.phone } : {}),
     ...(sameAs.length ? { sameAs } : {}),
+    ...(founder ? { founder: { "@type": "Person", name: founder.name, jobTitle: founder.role } } : {}),
   };
 }
