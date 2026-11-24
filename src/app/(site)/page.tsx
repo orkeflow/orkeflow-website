@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
@@ -19,6 +19,9 @@ import { SitePreview } from "@/components/landing/site-preview";
 import { SampleSites } from "@/components/landing/sample-sites";
 import { ProcessTimeline } from "@/components/landing/process-timeline";
 import { MiniFlow } from "@/components/landing/mini-flow";
+
+// The page opens on the dark hero, so the browser chrome matches it; the rest of the site uses cream.
+export const viewport: Viewport = { themeColor: "#0e0e12", colorScheme: "light" };
 
 export const metadata: Metadata = {
   title: "Yapay Zekâ ile İş Otomasyonu ve Ajan Sistemleri",

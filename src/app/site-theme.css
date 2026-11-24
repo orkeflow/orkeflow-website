@@ -68,10 +68,10 @@
 /* ------------------------------------------------------------------
    Light theme: the home page's light sections (cream page, white cards,
    #111111 text, orange accent). Worn inside .site-theme by the signed-in
-   /panel (.panel-light, app/(panel)/panel/layout.tsx) and by public
-   sections through .site-light (the blog, hizmetler and
-   whatsapp-siparis-asistani layouts); the rest of the public site,
-   /giris and /auth stay dark.
+   /panel (.panel-light, app/(panel)/panel/layout.tsx) and by the whole
+   public site through .site-light (app/(site)/layout.tsx and the root
+   not-found page, next to .site-theme); /giris and /auth stay dark.
+   The home page and 404 hero paint their own dark sections.
    ------------------------------------------------------------------ */
 .panel-light,
 .site-light {
@@ -109,12 +109,6 @@ html:has(.site-light) {
   background-color: #f5f3ee;
   color-scheme: light;
   scrollbar-color: #cfcac2 #f5f3ee;
-}
-
-/* A light section sits between the dark footer and the floating navbar; the
-   footer's rounded top corners show this colour, so it matches the page. */
-.site-theme:has(.site-light) {
-  background-color: #f5f3ee;
 }
 
 .panel-light ::selection,
