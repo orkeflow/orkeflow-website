@@ -142,7 +142,7 @@ export default async function ServicePage({ params }: PageProps<"/hizmetler/[slu
               </p>
             </div>
             <div className="mt-12">
-              <SampleSites tone="dark" />
+              <SampleSites />
             </div>
           </div>
         </section>

@@ -68,12 +68,13 @@
 /* ------------------------------------------------------------------
    Light theme: the home page's light sections (cream page, white cards,
    #111111 text, orange accent). Worn inside .site-theme by the signed-in
-   /panel (.panel-light, app/(panel)/panel/layout.tsx) and the blog
-   (.blog-light, app/(site)/blog/layout.tsx); the rest of the public
-   site, /giris and /auth stay dark.
+   /panel (.panel-light, app/(panel)/panel/layout.tsx) and by public
+   sections through .site-light (the blog, hizmetler and
+   whatsapp-siparis-asistani layouts); the rest of the public site,
+   /giris and /auth stay dark.
    ------------------------------------------------------------------ */
 .panel-light,
-.blog-light {
+.site-light {
   --color-night: #f5f3ee;
   --color-deep: #ffffff;
   --color-surface: #ebe7e0;
@@ -104,34 +105,34 @@
 }
 
 html:has(.panel-light),
-html:has(.blog-light) {
+html:has(.site-light) {
   background-color: #f5f3ee;
   color-scheme: light;
   scrollbar-color: #cfcac2 #f5f3ee;
 }
 
-/* The blog sits between the dark footer and the floating navbar; the
+/* A light section sits between the dark footer and the floating navbar; the
    footer's rounded top corners show this colour, so it matches the page. */
-.site-theme:has(.blog-light) {
+.site-theme:has(.site-light) {
   background-color: #f5f3ee;
 }
 
 .panel-light ::selection,
-.blog-light ::selection {
+.site-light ::selection {
   color: #ffffff;
 }
 
 .panel-light .btn-ghost,
-.blog-light .btn-ghost {
+.site-light .btn-ghost {
   border-color: rgb(17 17 17 / 0.2);
 }
 
 .panel-light .btn-ghost:hover:not(:disabled),
-.blog-light .btn-ghost:hover:not(:disabled) {
+.site-light .btn-ghost:hover:not(:disabled) {
   border-color: rgb(17 17 17 / 0.5);
 }
 
 /* Cream text on orange is 3.4:1; the selected topic chip uses ink instead (5.4:1). */
-.blog-light .chip[aria-current="page"] {
+.site-light .chip[aria-current="page"] {
   color: #111111;
 }
