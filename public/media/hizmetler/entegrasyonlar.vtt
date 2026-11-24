@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:05.660
+Aynı müşteri bir araçta bir adresle, öbür araçta başka bir adresle kayıtlı.
+
+2
+00:00:05.660 --> 00:00:11.260
+Entegrasyonla araçlarınız birbirine bağlanır ve aynı bilgi her yerde aynı kalır.
+
+3
+00:00:11.260 --> 00:00:19.020
+E-ticaret panelinize yeni bir sipariş düştüğünde, sipariş muhasebe aracına ve depo listesine aynı alanlarla aktarılır.
+
+4
+00:00:19.020 --> 00:00:23.420
+Çakışan bir kayıt olursa üzerine yazılmaz, inceleme listesine düşer.
+
+5
+00:00:23.420 --> 00:00:26.300
+Araçlarınızı Orkeflow ile birbirine bağlayalım.

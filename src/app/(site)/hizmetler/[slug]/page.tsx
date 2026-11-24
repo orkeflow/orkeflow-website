@@ -7,10 +7,12 @@ import { Faq } from "@/components/faq";
 import { QuestionBlocks } from "@/components/question-blocks";
 import { ScenarioRoutes } from "@/components/scenario-routes";
 import { SampleSites } from "@/components/landing/sample-sites";
+import { ServiceVideo } from "@/components/service-video";
 import { TrackView } from "@/components/track-view";
 import { ArrowRight } from "@/components/icons";
 import { getService, services } from "@/content/services";
 import { getScenario } from "@/content/scenarios";
+import { getServiceVideo } from "@/content/service-videos";
 import type { Scenario } from "@/content/types";
 import { pageMetadata } from "@/lib/seo";
 
@@ -36,6 +38,7 @@ export default async function ServicePage({ params }: PageProps<"/hizmetler/[slu
     .map((s) => getScenario(s))
     .filter((s): s is Scenario => Boolean(s));
   const formHref = `/?hizmet=${service.slug}#iletisim`;
+  const video = getServiceVideo(service.slug);
 
   return (
     <>
@@ -56,6 +59,8 @@ export default async function ServicePage({ params }: PageProps<"/hizmetler/[slu
           </div>
         }
       />
+
+      {video ? <ServiceVideo video={video} name={service.name} summary={service.summary} /> : null}
 
       {/* Who it is for and what it solves */}
       <section aria-label="Kimler için ve çözdüğü işler" className="section">

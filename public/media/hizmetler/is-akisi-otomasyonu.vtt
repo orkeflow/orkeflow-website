@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:07.660
+Teklif onaylandığında biri müşteri kaydını açıyor, faturalamaya haber veriyor, sonra ekibe ayrıca mesaj atıyor.
+
+2
+00:00:07.660 --> 00:00:12.540
+İş akışı otomasyonu bu adımları her seferinde aynı sırayla kendisi yürütür.
+
+3
+00:00:12.540 --> 00:00:19.500
+Teklif onaylandı olarak işaretlenince müşteri bilgileri kontrol edilir, kayıt açılır ve faturalama görevi oluşur.
+
+4
+00:00:19.500 --> 00:00:25.900
+Eksik bir alan varsa akış durur ve sorumlu kişiye haber verir. Ödeme onayı yine ekibinizde kalır.
+
+5
+00:00:25.900 --> 00:00:29.180
+Tekrarlanan işinizi Orkeflow ile akışa çevirin.

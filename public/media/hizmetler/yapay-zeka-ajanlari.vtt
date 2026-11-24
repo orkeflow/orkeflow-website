@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:06.300
+Destek kutusuna düşen her e-postayı bugün biri okuyor ve hangi ekibe gideceğine karar veriyor.
+
+2
+00:00:06.300 --> 00:00:11.180
+Yapay zekâ ajanı bu ilk okumayı sizin belirlediğiniz sınırlar içinde yapar.
+
+3
+00:00:11.180 --> 00:00:20.700
+Siparişim üç gündür kargoya verilmedi diye yazan müşterinin mesajını teslimat konusu olarak etiketler, sipariş durumunu bulur ve yanıt taslağını hazırlar.
+
+4
+00:00:20.700 --> 00:00:27.820
+Taslak, ekibinizden biri onaylamadan müşteriye gitmez. Ajanın emin olamadığı talepler de insan kuyruğuna düşer.
+
+5
+00:00:27.820 --> 00:00:30.380
+Ajanınızı Orkeflow ile birlikte kuralım.
