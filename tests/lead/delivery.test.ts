@@ -82,4 +82,33 @@ describe("gmail delivery", () => {
       .mockResolvedValueOnce(new Response(null, { status: 500 }));
     expect(await deliverLead(lead)).toEqual({ ok: false, code: "delivery_failed", detail: "gmail_status_500" });
   });
+
+  it("adds a delivered lead to the Notion list", async () => {
+    gmailEnv();
+    vi.stubEnv("NOTION_TOKEN", "ntn_test");
+    vi.stubEnv("NOTION_TALEPLER_DB_ID", "db123");
+    sent();
+    expect(await deliverLead(lead)).toEqual({ ok: true, status: "delivered", reference: "msg_1" });
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(fetchMock.mock.calls[2][0]).toBe("https://api.notion.com/v1/pages");
+  });
+
+  it("keeps the delivery successful when Notion fails", async () => {
+    gmailEnv();
+    vi.stubEnv("NOTION_TOKEN", "ntn_test");
+    vi.stubEnv("NOTION_TALEPLER_DB_ID", "db123");
+    sent().mockResolvedValueOnce(new Response("{}", { status: 503 }));
+    expect(await deliverLead(lead)).toEqual({ ok: true, status: "delivered", reference: "msg_1" });
+  });
+
+  it("does not add a lead to Notion when the e-mail was not sent", async () => {
+    gmailEnv();
+    vi.stubEnv("NOTION_TOKEN", "ntn_test");
+    vi.stubEnv("NOTION_TALEPLER_DB_ID", "db123");
+    fetchMock
+      .mockResolvedValueOnce(new Response(JSON.stringify({ access_token: "at" }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(null, { status: 500 }));
+    await deliverLead(lead);
+    expect(fetchMock.mock.calls.some(([url]) => String(url).includes("api.notion.com"))).toBe(false);
+  });
 });

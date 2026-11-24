@@ -2,6 +2,7 @@ import "server-only";
 import { appendFile, mkdir, readFile } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { serviceOptions } from "@/content/services";
+import { addLeadToNotion } from "./notion";
 import { signBody } from "./signing";
 
 // A validated, normalised project request ready for storage or delivery.
@@ -174,6 +175,7 @@ async function deliverWithGmail(lead: LeadRecord): Promise<DeliveryResult> {
   // Provider acceptance is only confirmed when it returns a message id.
   const data = (await response.json().catch(() => null)) as { id?: string } | null;
   if (!data?.id) return { ok: false, code: "delivery_failed", detail: "gmail_missing_id" };
+  await addLeadToNotion(lead);
   return { ok: true, status: "delivered", reference: data.id };
 }
 
