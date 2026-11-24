@@ -46,7 +46,7 @@ async function handle(payload: Record<string, unknown>): Promise<ApiResult> {
   if (payload.kvkk !== true) {
     return { status: 422, body: { ok: false, code: "validation", message: "KVKK aydınlatma metnini onaylayın." } };
   }
-  // The form no longer asks for a description; the chosen service stands in so the panel and e-mails stay readable.
+  // The form no longer asks for a description; the chosen service stands in so the e-mails stay readable.
   const serviceLabel = serviceOptions.find((o) => o.value === service)?.label ?? service;
   const need = input.need.trim() || `İlgilendiği hizmet: ${serviceLabel}`;
 

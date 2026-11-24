@@ -449,7 +449,7 @@ export const services: Service[] = [
   },
 ];
 
-// The contact form's "İlgilendiğiniz hizmet" list; the API, lead e-mails and the panel filter read it too.
+// The contact form's "İlgilendiğiniz hizmet" list; the API and lead e-mails read it too.
 export const serviceOptions: { value: ServiceSlug | "siparis-asistani" | "emin-degilim"; label: string }[] = [
   { value: "siparis-asistani", label: "WhatsApp Sipariş Asistanı" },
   ...services.map((s) => ({ value: s.slug, label: s.name })),

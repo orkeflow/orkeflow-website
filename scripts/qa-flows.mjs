@@ -37,19 +37,6 @@ async function check(name, fn) {
 
 const url = (path) => new URL(path, base).toString();
 
-// Role checks sign in with the demo accounts from `npm run db:seed`. The password only
-// comes from the environment (`qa:flows` loads .env.local) and is never printed.
-const seedPassword = process.env.SEED_PASSWORD;
-async function login(page, email) {
-  await page.goto(url("/giris"), { waitUntil: "networkidle" });
-  // The page also carries a "Şifremi unuttum" form with its own "E-posta" field, so scope to the sign-in form.
-  const form = page.locator("form").filter({ has: page.getByRole("button", { name: "Giriş yap" }) });
-  await form.getByLabel("E-posta", { exact: true }).fill(email);
-  await form.getByLabel("Şifre", { exact: true }).fill(seedPassword);
-  await form.getByRole("button", { name: "Giriş yap" }).click();
-  await page.waitForURL("**/panel/**");
-}
-
 await check("video", async (page) => {
   await page.goto(url("/"), { waitUntil: "networkidle" });
   const frame = await page.locator("figure .aspect-video").boundingBox();
@@ -102,56 +89,11 @@ await check("404", async (page) => {
   }
 });
 
-await check("access", async (page) => {
-  const anon = await page.goto(url("/panel/talepler"), { waitUntil: "domcontentloaded" });
-  result("access: anonymous /panel/talepler goes to login", page.url().includes("/giris?next=%2Fpanel%2Ftalepler"), page.url());
-  result("access: login page is served", anon.ok());
-  if (!seedPassword) {
-    result("access: role checks (set SEED_PASSWORD to run)", true, "skipped");
-    return;
-  }
-
-  await login(page, "client@orkeflow.test");
-  result("access: client lands on /panel/musteri", page.url().endsWith("/panel/musteri"), page.url());
-  const html = await page.content();
-  result("access: client HTML has no Talepler link", !html.includes("/panel/talepler"));
-  result("access: client sees own project", html.includes("Destek otomasyonu"));
-  result("access: client does not see other organisation", !html.includes("B firması"));
-  for (const path of ["/panel/talepler", "/panel/graphify", "/panel/ekip"]) {
+await check("panel-removed", async (page) => {
+  // The panel, login and password pages were removed on 2026-11-24.
+  for (const path of ["/panel", "/panel/sifre", "/panel/talepler", "/giris", "/auth/confirm"]) {
     const res = await page.goto(url(path), { waitUntil: "domcontentloaded" });
-    result(`access: client ${path} is 404`, res.status() === 404, String(res.status()));
-  }
-});
-
-await check("access-team", async (page) => {
-  if (!seedPassword) return;
-  await login(page, "team@orkeflow.test");
-  result("access: team lands on /panel/talepler", page.url().endsWith("/panel/talepler"), page.url());
-  // A team-role 404 keeps the URL and the sidebar, so prove the page itself rendered.
-  const leadsPage = await page.goto(url("/panel/talepler"), { waitUntil: "domcontentloaded" });
-  result("access: team /panel/talepler is 200", leadsPage.status() === 200, String(leadsPage.status()));
-  const visible = (locator) => locator.waitFor({ state: "visible", timeout: 5000 }).then(() => true, () => false);
-  result("access: team sees the Talepler heading", await visible(page.getByRole("heading", { level: 1, name: "Talepler", exact: true })));
-  const nav = page.getByRole("navigation", { name: "Panel menüsü" });
-  result("access: team menu has Talepler", (await nav.getByRole("link", { name: "Talepler" }).count()) === 1);
-  result("access: team menu has no Ekip", (await nav.getByRole("link", { name: "Ekip" }).count()) === 0);
-  const ekip = await page.goto(url("/panel/ekip"), { waitUntil: "domcontentloaded" });
-  result("access: team /panel/ekip is 404", ekip.status() === 404, String(ekip.status()));
-  // Sign out through the sidebar form, then prove the session is gone: a protected page must send us to login.
-  await page.getByRole("button", { name: "Çıkış yap" }).click();
-  await page.waitForURL("**/giris");
-  await page.goto(url("/panel/talepler"), { waitUntil: "domcontentloaded" });
-  result("access: after sign-out /panel/talepler goes to login", page.url().includes("/giris?next=%2Fpanel%2Ftalepler"), page.url());
-});
-
-await check("access-owner", async (page) => {
-  if (!seedPassword) return;
-  await login(page, "owner@orkeflow.test");
-  result("access: owner lands on /panel/sifre", page.url().endsWith("/panel/sifre"), page.url());
-  // The owner panel and the team page were removed on 2026-11-24.
-  for (const path of ["/panel/ekip", "/panel/yonetim", "/panel/ajanlar"]) {
-    const res = await page.goto(url(path), { waitUntil: "domcontentloaded" });
-    result(`access: owner ${path} is 404`, res.status() === 404, String(res.status()));
+    result(`panel-removed: ${path} is 404`, res.status() === 404, String(res.status()));
   }
 });
 

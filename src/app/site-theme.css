@@ -1,7 +1,6 @@
 /* ------------------------------------------------------------------
    Site theme: graphite, cream and orange, same as the home page.
-   Imported from globals.css. Worn by the (site) and (panel) layouts,
-   the /auth pages and the root not-found page.
+   Imported from globals.css. Worn by the (site) layout and the root not-found page.
    Deliberately unlayered so it wins over the base component rules.
    ------------------------------------------------------------------ */
 .site-theme {
@@ -67,13 +66,11 @@
 
 /* ------------------------------------------------------------------
    Light theme: the home page's light sections (cream page, white cards,
-   #111111 text, orange accent). Worn inside .site-theme by the signed-in
-   /panel (.panel-light, app/(panel)/panel/layout.tsx) and by the whole
-   public site through .site-light (app/(site)/layout.tsx and the root
-   not-found page, next to .site-theme); /giris and /auth stay dark.
+   #111111 text, orange accent). Worn by the whole public site through
+   .site-light (app/(site)/layout.tsx and the root not-found page, next
+   to .site-theme).
    The home page and 404 hero paint their own dark sections.
    ------------------------------------------------------------------ */
-.panel-light,
 .site-light {
   --color-night: #f5f3ee;
   --color-deep: #ffffff;
@@ -100,11 +97,6 @@
   color-scheme: light;
 }
 
-.panel-light {
-  min-height: 100dvh;
-}
-
-html:has(.panel-light),
 html:has(.site-light) {
   background-color: #f5f3ee;
   color-scheme: light;
@@ -117,17 +109,14 @@ html:has(.site-light) {
   background-color: #111111;
 }
 
-.panel-light ::selection,
 .site-light ::selection {
   color: #ffffff;
 }
 
-.panel-light .btn-ghost,
 .site-light .btn-ghost {
   border-color: rgb(17 17 17 / 0.2);
 }
 
-.panel-light .btn-ghost:hover:not(:disabled),
 .site-light .btn-ghost:hover:not(:disabled) {
   border-color: rgb(17 17 17 / 0.5);
 }
