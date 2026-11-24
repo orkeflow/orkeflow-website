@@ -111,6 +111,12 @@ html:has(.site-light) {
   scrollbar-color: #cfcac2 #f5f3ee;
 }
 
+/* The home page ends on its dark contact section (#iletisim, #111111); the
+   footer's rounded top corners show the page colour, so it matches there. */
+.site-theme:has(#iletisim) {
+  background-color: #111111;
+}
+
 .panel-light ::selection,
 .site-light ::selection {
   color: #ffffff;
