@@ -187,11 +187,13 @@ export default function HomePage() {
 
           <div className="grid gap-6 md:grid-cols-2">
             {/* Card 1: Diagnostic Shuffler */}
-            <Reveal delay={0} className="flex min-h-[340px] flex-col justify-between rounded-2xl border border-[#111111]/10 bg-white p-6 shadow-xs hover:shadow-md transition-shadow">
+            <Reveal delay={0} className="relative flex min-h-[340px] flex-col justify-between rounded-2xl border border-[#111111]/10 bg-white p-6 shadow-xs hover:shadow-md transition-shadow">
               <DiagnosticShuffler />
               <div>
                 <h3 className="mb-1.5 font-semibold text-xl text-[#111111]">
-                  Yapay Zekâ Ajanları
+                  <Link href="/hizmetler/yapay-zeka-ajanlari" className="after:absolute after:inset-0 after:rounded-2xl hover:text-[#E6531D]">
+                    Yapay Zekâ Ajanları
+                  </Link>
                 </h3>
                 <p className="text-sm text-[#111111]/70 leading-relaxed">
                   İşinize özel eğitilmiş, 7/24 müşterilerinizle konuşan ve veri işleyen akıllı dijital asistanlar.
@@ -200,11 +202,13 @@ export default function HomePage() {
             </Reveal>
 
             {/* Card 2: Telemetry Typewriter */}
-            <Reveal delay={110} className="flex min-h-[340px] flex-col justify-between rounded-2xl border border-[#111111]/10 bg-white p-6 shadow-xs hover:shadow-md transition-shadow">
+            <Reveal delay={110} className="relative flex min-h-[340px] flex-col justify-between rounded-2xl border border-[#111111]/10 bg-white p-6 shadow-xs hover:shadow-md transition-shadow">
               <TelemetryTypewriter />
               <div>
                 <h3 className="mb-1.5 font-semibold text-xl text-[#111111]">
-                  İş Akışı Otomasyonu
+                  <Link href="/hizmetler/is-akisi-otomasyonu" className="after:absolute after:inset-0 after:rounded-2xl hover:text-[#E6531D]">
+                    İş Akışı Otomasyonu
+                  </Link>
                 </h3>
                 <p className="text-sm text-[#111111]/70 leading-relaxed">
                   Faturadan kargoya, lead takibinden raporlamaya kadar tekrar eden tüm süreçleri otomatikleştiriyoruz.
@@ -213,11 +217,13 @@ export default function HomePage() {
             </Reveal>
 
             {/* Card 3: Status Grid */}
-            <Reveal delay={220} className="flex min-h-[340px] flex-col justify-between rounded-2xl border border-[#111111]/10 bg-white p-6 shadow-xs hover:shadow-md transition-shadow">
+            <Reveal delay={220} className="relative flex min-h-[340px] flex-col justify-between rounded-2xl border border-[#111111]/10 bg-white p-6 shadow-xs hover:shadow-md transition-shadow">
               <StatusGrid />
               <div>
                 <h3 className="mb-1.5 font-semibold text-xl text-[#111111]">
-                  Sistem Kurulumu & Entegrasyon
+                  <Link href="/hizmetler/entegrasyonlar" className="after:absolute after:inset-0 after:rounded-2xl hover:text-[#E6531D]">
+                    Sistem Kurulumu & Entegrasyon
+                  </Link>
                 </h3>
                 <p className="text-sm text-[#111111]/70 leading-relaxed">
                   CRM, ERP, e-ticaret — kullandığınız tüm yazılımları köprüleyerek tek bir senkronize altyapı kuruyoruz.
@@ -226,19 +232,29 @@ export default function HomePage() {
             </Reveal>
 
             {/* Card 4: Site Preview */}
-            <Reveal delay={110} className="flex min-h-[340px] flex-col justify-between gap-6 rounded-2xl border border-[#111111]/10 bg-white p-6 shadow-xs hover:shadow-md transition-shadow">
+            <Reveal delay={110} className="relative flex min-h-[340px] flex-col justify-between gap-6 rounded-2xl border border-[#111111]/10 bg-white p-6 shadow-xs hover:shadow-md transition-shadow">
               <SitePreview />
               <div>
                 <h3 className="mb-1.5 font-semibold text-xl text-[#111111]">
-                  Web Sitesi Oluşturma
+                  <Link href="/hizmetler/web-sitesi-olusturma" className="after:absolute after:inset-0 after:rounded-2xl hover:text-[#E6531D]">
+                    Web Sitesi Oluşturma
+                  </Link>
                 </h3>
                 <p className="text-sm text-[#111111]/70 leading-relaxed">
                   İşinizi anlatan, hızlı açılan ve müşteriyi WhatsApp&apos;a ya da forma yönlendiren modern web siteleri kuruyoruz.{" "}
-                  <a href="#ornek-siteler" className="font-semibold text-[#E6531D] hover:underline">Örneklere bakın</a>
+                  <a href="#ornek-siteler" className="relative z-10 font-semibold text-[#E6531D] hover:underline">Örneklere bakın</a>
                 </p>
               </div>
             </Reveal>
           </div>
+
+          <Link
+            href="/hizmetler"
+            className="mt-10 inline-flex items-center gap-2 font-semibold text-[#111111] hover:text-[#E6531D]"
+          >
+            Tüm hizmetler: raporlama ve süreç danışmanlığı dahil
+            <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </section>
 

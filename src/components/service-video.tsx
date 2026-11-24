@@ -40,7 +40,7 @@ export function ServiceVideo({ video, name, summary }: { video: Video; name: str
           <video
             controls
             playsInline
-            preload="none"
+            preload="metadata"
             poster={`${base}.jpg`}
             width={1920}
             height={1080}

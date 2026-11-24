@@ -48,7 +48,7 @@ export const serviceVideos: ServiceVideo[] = [
   },
   {
     slug: "raporlama",
-    durationSeconds: 28,
+    durationSeconds: 27,
     uploadDate: "2026-11-24",
     transcript: [
       "Her pazartesi sabahı üç ayrı araçtan dosya indirip aynı tabloya yapıştıran biri var.",

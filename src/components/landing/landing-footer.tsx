@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { footerServiceLinks } from "@/lib/navigation";
 import { FooterLegal } from "./footer-legal";
 
 export function LandingFooter() {
   return (
-    <footer className="mt-auto rounded-t-[2.5rem] md:rounded-t-[4rem] bg-[#111111] px-6 pt-16 pb-8 text-white/70">
+    <footer className="mt-auto rounded-t-[2.5rem] md:rounded-t-[4rem] bg-[#111111] px-6 pt-16 pb-28 text-white/70">
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-12 md:grid-cols-4 mb-16">
           {/* Brand */}
@@ -33,7 +34,7 @@ export function LandingFooter() {
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/#hizmetler" className="hover:text-[#E6531D] transition-colors">
+                <Link href="/hizmetler" className="hover:text-[#E6531D] transition-colors">
                   Hizmetler
                 </Link>
               </li>
@@ -43,7 +44,7 @@ export function LandingFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/#hakkimizda" className="hover:text-[#E6531D] transition-colors">
+                <Link href="/hakkimizda" className="hover:text-[#E6531D] transition-colors">
                   Hakkımızda
                 </Link>
               </li>
@@ -81,36 +82,13 @@ export function LandingFooter() {
               Hizmetlerimiz
             </h4>
             <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link href="/whatsapp-siparis-asistani" className="hover:text-[#E6531D] transition-colors">
-                  WhatsApp Sipariş Asistanı
-                </Link>
-              </li>
-              <li>
-                <Link href="/#hizmetler" className="hover:text-[#E6531D] transition-colors">
-                  Yapay Zekâ Ajanları
-                </Link>
-              </li>
-              <li>
-                <Link href="/#hizmetler" className="hover:text-[#E6531D] transition-colors">
-                  İş Akışı Otomasyonu
-                </Link>
-              </li>
-              <li>
-                <Link href="/#hizmetler" className="hover:text-[#E6531D] transition-colors">
-                  Sistem Entegrasyonu
-                </Link>
-              </li>
-              <li>
-                <Link href="/#hizmetler" className="hover:text-[#E6531D] transition-colors">
-                  Raporlama & Analiz
-                </Link>
-              </li>
-              <li>
-                <Link href="/#ornek-siteler" className="hover:text-[#E6531D] transition-colors">
-                  Web Sitesi Oluşturma
-                </Link>
-              </li>
+              {[{ href: "/whatsapp-siparis-asistani", label: "WhatsApp Sipariş Asistanı" }, ...footerServiceLinks].map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="hover:text-[#E6531D] transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
