@@ -474,7 +474,7 @@ export default function HomePage() {
                 <div className="space-y-3.5 border-t border-white/10 pt-4 text-sm">
                   <div className="flex items-center justify-between">
                     <span className="font-medium text-xs text-white/50">Kuruluş</span>
-                    <span className="font-semibold">2024</span>
+                    <span className="font-semibold">2026</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="font-medium text-xs text-white/50">Odak</span>
