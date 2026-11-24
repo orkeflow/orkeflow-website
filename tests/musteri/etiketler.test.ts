@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  KRITERLER, LEAD_DURUMLARI, LEAD_DURUM_ETIKETI, epostaGoster, esikKarari, filtreOku, filtreSorgusu, goster, krediTahmini,
+  KRITERLER, LEAD_DURUMLARI, LEAD_DURUM_ETIKETI, epostaGoster, esikKarari, filtreOku, filtreSorgusu, goster,
 } from "@/lib/musteri/etiketler";
 
 describe("scoring table", () => {
@@ -49,12 +49,5 @@ describe("filters", () => {
   it("round-trips into a query string", () => {
     expect(filtreSorgusu({ durum: "beklet", enAzPuan: 60, ara: "Ayşe", sayfa: 1 }, 3)).toBe("?durum=beklet&puan=60&ara=Ay%C5%9Fe&sayfa=3");
     expect(filtreSorgusu({ durum: "", enAzPuan: 0, ara: "", sayfa: 1 })).toBe("");
-  });
-});
-
-describe("krediTahmini", () => {
-  it("is an upper bound per candidate", () => {
-    expect(krediTahmini(10)).toMatchObject({ firecrawl: 30, hunterArama: 50, hunterDogrulama: 20, apollo: 10 });
-    expect(krediTahmini(0).firecrawl).toBe(0);
   });
 });

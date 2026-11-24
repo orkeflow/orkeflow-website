@@ -28,7 +28,7 @@ vi.mock("@/lib/supabase/server", () => ({
   },
 }));
 
-import { aramaBaslat, ayarKaydet, leadIsaretle, taslakKaydet, topluOnayla } from "@/lib/musteri/actions";
+import { ayarKaydet, leadIsaretle, taslakKaydet, topluOnayla } from "@/lib/musteri/actions";
 
 const ID1 = "3582f9b4-6b82-442f-82b9-cb11425e9458";
 const ID2 = "4582f9b4-6b82-442f-82b9-cb11425e9459";
@@ -61,7 +61,6 @@ beforeEach(() => {
 
 describe("owner only", () => {
   it.each([
-    ["aramaBaslat", () => aramaBaslat({}, fd({ sektor: "diş", sehir: "İzmir", adet: "5" }))],
     ["taslakKaydet", () => taslakKaydet({}, fd({ id: ID1, konu: "k", metin: "m" }))],
     ["topluOnayla", () => topluOnayla({}, fd({ id: ID1 }))],
     ["leadIsaretle", () => leadIsaretle({}, fd({ id: LEAD, durum: "reddetti" }))],
@@ -70,33 +69,6 @@ describe("owner only", () => {
     s.user = null;
     expect(await run()).toEqual(DENIED);
     expect(s.calls).toEqual([]);
-  });
-});
-
-describe("aramaBaslat", () => {
-  it("starts without a separate spend checkbox: pressing start is the confirmation", async () => {
-    s.queue["rpc:outbound_arama_baslat"] = [{ data: ID1 }];
-    expect((await aramaBaslat({}, fd({ sektor: "diş", sehir: "İzmir", adet: "5" }))).notice).toMatch(/sıraya alındı/);
-    expect(rpcArgs("outbound_arama_baslat")).toEqual({ p_sektor: "diş", p_sehir: "İzmir", p_adet: 5 });
-  });
-
-  it("needs a count between 1 and 50", async () => {
-    expect(await aramaBaslat({}, fd({ sektor: "diş", sehir: "İzmir", adet: "51" }))).toEqual({ error: "Adet 1 ile 50 arasında olmalı." });
-    expect(await aramaBaslat({}, fd({ sektor: "diş", sehir: "İzmir", adet: "0" }))).toEqual({ error: "Adet 1 ile 50 arasında olmalı." });
-    expect(s.calls).toEqual([]);
-  });
-
-  it("starts a search through the database function", async () => {
-    s.queue["rpc:outbound_arama_baslat"] = [{ data: ID1 }];
-    const r = await aramaBaslat({}, fd({ sektor: " diş kliniği ", sehir: "İzmir", adet: "20" }));
-    expect(r.notice).toMatch(/sıraya alındı/);
-    expect(rpcArgs("outbound_arama_baslat")).toEqual({ p_sektor: "diş kliniği", p_sehir: "İzmir", p_adet: 20 });
-  });
-
-  it("says so when a search is still running", async () => {
-    s.queue["rpc:outbound_arama_baslat"] = [{ data: "suren_var" }];
-    const r = await aramaBaslat({}, fd({ sektor: "diş", sehir: "İzmir", adet: "5" }));
-    expect(r.error).toMatch(/Süren bir arama var/);
   });
 });
 
@@ -166,11 +138,17 @@ describe("topluOnayla", () => {
 });
 
 describe("leadIsaretle", () => {
-  it("only accepts the three marks", async () => {
+  it("only accepts the four marks", async () => {
     expect(await leadIsaretle({}, fd({ id: LEAD, durum: "gonderildi" }))).toEqual({ error: "Geçersiz işaret." });
     s.queue["rpc:outbound_isaretle"] = [{ data: "tamam" }];
     expect((await leadIsaretle({}, fd({ id: LEAD, durum: "reddetti" }))).notice).toMatch(/bir daha mail gitmez/);
     expect(rpcArgs("outbound_isaretle")).toEqual({ p_lead: LEAD, p_durum: "reddetti" });
+  });
+
+  it("records a phone call as a note without stopping the mail flow", async () => {
+    s.queue["rpc:outbound_isaretle"] = [{ data: "tamam" }];
+    expect((await leadIsaretle({}, fd({ id: LEAD, durum: "arandi" }))).notice).toMatch(/Mail akışı değişmedi/);
+    expect(rpcArgs("outbound_isaretle")).toEqual({ p_lead: LEAD, p_durum: "arandi" });
   });
 });
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Ton } from "@/lib/musteri/etiketler";
 
-// Small read-only pieces shared by the Yönetim and Müşteri Bulma pages. Colours come from the panel tokens only.
+// Small read-only pieces shared by the Yönetim and Müşteri Listesi pages. Colours come from the panel tokens only.
 
 export function Sayac({ etiket, deger, ipucu }: { etiket: string; deger: string; ipucu?: string }) {
   return (

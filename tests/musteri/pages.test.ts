@@ -32,11 +32,11 @@ vi.mock("@/lib/supabase/server", () => ({
   }),
 }));
 vi.mock("@/lib/musteri/actions", () => ({
-  aramaBaslat: vi.fn(), ayarKaydet: vi.fn(), leadIsaretle: vi.fn(), taslakKaydet: vi.fn(), taslakYenidenYaz: vi.fn(), topluOnayla: vi.fn(),
+  ayarKaydet: vi.fn(), leadIsaretle: vi.fn(), taslakKaydet: vi.fn(), taslakYenidenYaz: vi.fn(), topluOnayla: vi.fn(),
 }));
 
-import ListePage from "@/app/(panel)/panel/yonetim/musteri-bulma/page";
-import KisiPage from "@/app/(panel)/panel/yonetim/musteri-bulma/[id]/page";
+import ListePage from "@/app/(panel)/panel/yonetim/musteri-listesi/page";
+import KisiPage from "@/app/(panel)/panel/yonetim/musteri-listesi/[id]/page";
 
 const LEAD_ID = "5582f9b4-6b82-442f-82b9-cb11425e9450";
 const listeProps = (sp: Record<string, string> = {}) => ({ searchParams: Promise.resolve(sp) }) as never;
@@ -61,8 +61,8 @@ beforeEach(() => {
 
 describe("owner only", () => {
   it.each([
-    ["liste", () => ListePage(listeProps()), "/panel/yonetim/musteri-bulma"],
-    ["kişi", () => KisiPage(kisiProps()), `/panel/yonetim/musteri-bulma/${LEAD_ID}`],
+    ["liste", () => ListePage(listeProps()), "/panel/yonetim/musteri-listesi"],
+    ["kişi", () => KisiPage(kisiProps()), `/panel/yonetim/musteri-listesi/${LEAD_ID}`],
   ])("%s checks the owner first and stops for others", async (_n, render, path) => {
     state.deny = "NOT_FOUND";
     await expect(render()).rejects.toThrow("NOT_FOUND");
@@ -93,6 +93,30 @@ describe("liste", () => {
     expect(out).not.toContain('value="m3"');
     expect(out).toContain("Doğrulanamadı (Riskli)");
     expect(out).toContain("Doğrulanamadı");
+  });
+
+  it("groups people under their project, folds each project and offers its download", async () => {
+    state.answer = (q) => {
+      if (q.table === "musteri_projeleri") return { data: [
+        { anahtar: "siparis-asistani", ad: "WhatsApp Sipariş Asistanı", arastirma_promptu: "Talimat metni" },
+        { anahtar: "bos-proje", ad: "Boş Proje", arastirma_promptu: "" },
+      ], error: null };
+      if (q.table === "outbound_leads" && q.calls.some(([n]) => n === "range")) {
+        return { count: 2, error: null, data: [
+          { ...LEAD, proje: "siparis-asistani", outbound_mails: [] },
+          { ...LEAD, id: "l9", ad_soyad: "Eski Kayıt", proje: null, outbound_mails: [] },
+        ] };
+      }
+      return { data: [], error: null, count: 0 };
+    };
+    const out = await html(ListePage(listeProps()));
+    expect(out.match(/<details/g)?.length).toBeGreaterThanOrEqual(4);
+    expect(out).toContain("WhatsApp Sipariş Asistanı");
+    expect(out).toContain("Talimat metni");
+    expect(out).toContain('href="/panel/yonetim/musteri-listesi/indir?proje=siparis-asistani"');
+    expect(out).toContain("Bu projede henüz kişi yok.");
+    expect(out).toContain("Projesiz");
+    expect(out).toContain("Eski Kayıt");
   });
 
   it("filters by status, minimum score and name", async () => {

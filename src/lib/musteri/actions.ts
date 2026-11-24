@@ -6,15 +6,15 @@ import { userWithRole } from "@/lib/auth/dal";
 import { isUuid } from "@/lib/pipeline/ids";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { ilkBenzerlik, type MailMetni } from "./benzerlik";
-import { ADET_EN_COK } from "./etiketler";
 
 // Runs as the signed-in owner. Status changes go through the owner-only database functions, which repeat the
 // rules (verified address, no opt-out, clean draft), so a page bug cannot send a mail the owner did not approve.
 const DENIED: FormState = { error: "Bu işlem için yetkiniz yok." };
-const BASE = "/panel/yonetim/musteri-bulma";
-const ISARETLER = ["reddetti", "cevap_geldi", "kapali"] as const;
+const BASE = "/panel/yonetim/musteri-listesi";
+const ISARETLER = ["arandi", "reddetti", "cevap_geldi", "kapali"] as const;
 type Isaret = (typeof ISARETLER)[number];
 const ISARET_MESAJI: Record<Isaret, string> = {
+  arandi: "Arandı notu eklendi. Mail akışı değişmedi.",
   reddetti: "Reddetti olarak işaretlendi. Bu kişiye bir daha mail gitmez.",
   cevap_geldi: "Cevap geldi olarak işaretlendi. Otomatik mail durdu.",
   kapali: "Kapatıldı. Bu kişiye bir daha mail gitmez.",
@@ -44,23 +44,6 @@ async function tumMailler(supabase: Supabase) {
     lead_id: m.lead_id,
     metin: { konu: m.konu, metin: m.metin, haric: haric(m.outbound_leads as Kisi) } satisfies MailMetni,
   }));
-}
-
-export async function aramaBaslat(_prev: FormState, fd: FormData): Promise<FormState> {
-  if (!(await owner())) return DENIED;
-  const sektor = field(fd, "sektor");
-  const sehir = field(fd, "sehir");
-  const adet = sayi(field(fd, "adet"));
-  if (sektor.length < 2 || sektor.length > 80) return { error: "Sektörü yazın (2-80 karakter)." };
-  if (sehir.length < 2 || sehir.length > 60) return { error: "Şehri yazın (2-60 karakter)." };
-  if (!Number.isInteger(adet) || adet < 1 || adet > ADET_EN_COK) return { error: `Adet 1 ile ${ADET_EN_COK} arasında olmalı.` };
-
-  const supabase = await createSupabaseServerClient();
-  const { data, error } = await supabase.rpc("outbound_arama_baslat", { p_sektor: sektor, p_sehir: sehir, p_adet: adet });
-  if (error) return { error: "Arama başlatılamadı. Tekrar deneyin." };
-  if (data === "suren_var") return { error: "Süren bir arama var. O bitince yenisini başlatın." };
-  yenile();
-  return { notice: "Arama sıraya alındı. Sonuçlar birkaç dakika içinde gelmeye başlar." };
 }
 
 export async function taslakKaydet(_prev: FormState, fd: FormData): Promise<FormState> {

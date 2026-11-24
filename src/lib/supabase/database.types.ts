@@ -377,6 +377,36 @@ export type Database = {
         }
         Relationships: []
       }
+      musteri_projeleri: {
+        Row: {
+          ad: string
+          anahtar: string
+          arastirma_promptu: string
+          created_at: string
+          olcutler: Json
+          sira: number
+          teklif: string
+        }
+        Insert: {
+          ad: string
+          anahtar: string
+          arastirma_promptu?: string
+          created_at?: string
+          olcutler?: Json
+          sira?: number
+          teklif: string
+        }
+        Update: {
+          ad?: string
+          anahtar?: string
+          arastirma_promptu?: string
+          created_at?: string
+          olcutler?: Json
+          sira?: number
+          teklif?: string
+        }
+        Relationships: []
+      }
       onaylar: {
         Row: {
           ajan: string
@@ -468,6 +498,7 @@ export type Database = {
           kaynak_servisler: string[]
           kaynaklar: Json
           linkedin: string | null
+          proje: string | null
           puan: number
           puan_detay: Json
           satis_gerekcesi: string | null
@@ -494,6 +525,7 @@ export type Database = {
           kaynak_servisler?: string[]
           kaynaklar?: Json
           linkedin?: string | null
+          proje?: string | null
           puan: number
           puan_detay?: Json
           satis_gerekcesi?: string | null
@@ -520,6 +552,7 @@ export type Database = {
           kaynak_servisler?: string[]
           kaynaklar?: Json
           linkedin?: string | null
+          proje?: string | null
           puan?: number
           puan_detay?: Json
           satis_gerekcesi?: string | null
@@ -538,6 +571,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "outbound_searches"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "outbound_leads_proje_fkey"
+            columns: ["proje"]
+            isOneToOne: false
+            referencedRelation: "musteri_projeleri"
+            referencedColumns: ["anahtar"]
           },
         ]
       }
@@ -946,10 +986,6 @@ export type Database = {
           p_karar: string
           p_not?: string
         }
-        Returns: string
-      }
-      outbound_arama_baslat: {
-        Args: { p_adet: number; p_sehir: string; p_sektor: string }
         Returns: string
       }
       outbound_arama_say: {

@@ -3,7 +3,7 @@ import { CikisForm } from "./cikis-form";
 
 export const metadata: Metadata = { title: "E-posta tercihi", robots: { index: false, follow: false } };
 
-// Linked from every Müşteri Bulma mail. The click itself changes nothing; the button does,
+// Linked from every Müşteri Listesi mail. The click itself changes nothing; the button does,
 // so link scanners in mail systems cannot opt someone out by opening the page.
 export default async function CikisPage({ params }: PageProps<"/abonelik/cik/[jeton]">) {
   const { jeton } = await params;

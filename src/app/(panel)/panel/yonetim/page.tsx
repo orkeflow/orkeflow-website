@@ -80,8 +80,8 @@ export default async function AdminPage() {
         </div>
         <div aria-label="Seni bekleyenler" className="grid gap-3 sm:grid-cols-3">
           <DikkatKarti
-            href="/panel/yonetim/musteri-bulma#kisiler" etiket="Onay bekleyen mail taslağı" deger={shown(taslaklar.count)}
-            aciklama="Müşteri Bulma" vurgu={(taslaklar.count ?? 0) > 0}
+            href="/panel/yonetim/musteri-listesi" etiket="Onay bekleyen mail taslağı" deger={shown(taslaklar.count)}
+            aciklama="Müşteri Listesi" vurgu={(taslaklar.count ?? 0) > 0}
           />
           <DikkatKarti
             href="/panel/onaylar" etiket="Onay bekleyen ajan işi" deger={shown(bekleyen.count)}
@@ -104,7 +104,7 @@ export default async function AdminPage() {
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <h2 id="merkez-baslik" className="t-h3">Ajan merkezi</h2>
           <div className="flex flex-wrap gap-4">
-            <Link href="/panel/yonetim/musteri-bulma" className="text-ink underline decoration-rule underline-offset-4">Müşteri Bulma</Link>
+            <Link href="/panel/yonetim/musteri-listesi" className="text-ink underline decoration-rule underline-offset-4">Müşteri Listesi</Link>
             <Link href="/panel/onaylar" className="text-ink underline decoration-rule underline-offset-4">Onaylar</Link>
             <Link href="/panel/ajanlar" className="text-ink underline decoration-rule underline-offset-4">Ajanlar</Link>
           </div>
