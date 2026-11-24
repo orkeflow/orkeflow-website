@@ -147,10 +147,12 @@ await check("access-team", async (page) => {
 await check("access-owner", async (page) => {
   if (!seedPassword) return;
   await login(page, "owner@orkeflow.test");
-  const nav = page.getByRole("navigation", { name: "Panel menüsü" });
-  result("access: owner menu has Ekip", (await nav.getByRole("link", { name: "Ekip" }).count()) === 1);
-  const ekip = await page.goto(url("/panel/ekip"), { waitUntil: "networkidle" });
-  result("access: owner /panel/ekip opens", ekip.status() === 200, String(ekip.status()));
+  result("access: owner lands on /panel/sifre", page.url().endsWith("/panel/sifre"), page.url());
+  // The owner panel and the team page were removed on 2026-11-24.
+  for (const path of ["/panel/ekip", "/panel/yonetim", "/panel/ajanlar"]) {
+    const res = await page.goto(url(path), { waitUntil: "domcontentloaded" });
+    result(`access: owner ${path} is 404`, res.status() === 404, String(res.status()));
+  }
 });
 
 await check("faq", async (page) => {
