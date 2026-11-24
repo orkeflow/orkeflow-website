@@ -66,12 +66,14 @@
 }
 
 /* ------------------------------------------------------------------
-   Light panel: the signed-in /panel area wears the home page's light
-   sections (cream page, white cards, #111111 text, orange accent).
-   Worn inside .site-theme by app/(panel)/panel/layout.tsx only; the
-   public site, /giris and /auth stay dark.
+   Light theme: the home page's light sections (cream page, white cards,
+   #111111 text, orange accent). Worn inside .site-theme by the signed-in
+   /panel (.panel-light, app/(panel)/panel/layout.tsx) and the blog
+   (.blog-light, app/(site)/blog/layout.tsx); the rest of the public
+   site, /giris and /auth stay dark.
    ------------------------------------------------------------------ */
-.panel-light {
+.panel-light,
+.blog-light {
   --color-night: #f5f3ee;
   --color-deep: #ffffff;
   --color-surface: #ebe7e0;
@@ -92,26 +94,44 @@
   --field-hover: #5c5a56;
   --error-bg: #fdecea;
 
-  min-height: 100dvh;
   background-color: var(--color-night);
   color: var(--color-ink);
   color-scheme: light;
 }
 
-html:has(.panel-light) {
+.panel-light {
+  min-height: 100dvh;
+}
+
+html:has(.panel-light),
+html:has(.blog-light) {
   background-color: #f5f3ee;
   color-scheme: light;
   scrollbar-color: #cfcac2 #f5f3ee;
 }
 
-.panel-light ::selection {
+/* The blog sits between the dark footer and the floating navbar; the
+   footer's rounded top corners show this colour, so it matches the page. */
+.site-theme:has(.blog-light) {
+  background-color: #f5f3ee;
+}
+
+.panel-light ::selection,
+.blog-light ::selection {
   color: #ffffff;
 }
 
-.panel-light .btn-ghost {
+.panel-light .btn-ghost,
+.blog-light .btn-ghost {
   border-color: rgb(17 17 17 / 0.2);
 }
 
-.panel-light .btn-ghost:hover:not(:disabled) {
+.panel-light .btn-ghost:hover:not(:disabled),
+.blog-light .btn-ghost:hover:not(:disabled) {
   border-color: rgb(17 17 17 / 0.5);
+}
+
+/* Cream text on orange is 3.4:1; the selected topic chip uses ink instead (5.4:1). */
+.blog-light .chip[aria-current="page"] {
+  color: #111111;
 }
