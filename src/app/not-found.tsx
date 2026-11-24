@@ -1,9 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { LandingNavbar } from "@/components/landing/landing-navbar";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { ConsentBanner } from "@/components/consent-banner";
 import { NotFoundContent } from "@/components/not-found-content";
+
+export const viewport: Viewport = { themeColor: "#f5f3ee", colorScheme: "light" };
 
 export const metadata: Metadata = {
   title: "Sayfa bulunamadı",

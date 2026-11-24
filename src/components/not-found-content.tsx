@@ -13,15 +13,15 @@ export function NotFoundContent() {
   return (
     <section
       aria-labelledby="bulunamadi"
-      className="relative overflow-hidden bg-[#0E0E12] pt-32 pb-20 text-white md:pt-40 md:pb-28"
+      className="relative overflow-hidden bg-[#F5F3EE] pt-32 pb-20 text-[#111111] md:pt-40 md:pb-28"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="orb-drift absolute -top-[20%] -right-[10%] h-[480px] w-[480px] rounded-full bg-[#E6531D]/15 blur-[140px]" />
+        <div className="orb-drift absolute -top-[20%] -right-[10%] h-[480px] w-[480px] rounded-full bg-[#E6531D]/10 blur-[140px]" />
         <div
-          className="absolute inset-0 opacity-[0.035]"
+          className="absolute inset-0 opacity-[0.05]"
           style={{
             backgroundImage:
-              "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
+              "linear-gradient(to right, #111111 1px, transparent 1px), linear-gradient(to bottom, #111111 1px, transparent 1px)",
             backgroundSize: "3.5rem 3.5rem",
           }}
         />
@@ -33,7 +33,7 @@ export function NotFoundContent() {
             <div className="relative h-10 w-10 shrink-0">
               <Image src="/brand/orkeflow-emblem.png" alt="" fill sizes="40px" className="object-contain" />
             </div>
-            <span className="font-medium text-xs uppercase tracking-[0.25em] text-white/60">Hata 404</span>
+            <span className="font-medium text-xs uppercase tracking-[0.25em] text-[#5C5A56]">Hata 404</span>
           </div>
 
           <h1
@@ -43,7 +43,7 @@ export function NotFoundContent() {
           >
             Bu sayfa <span className="text-[#E6531D]">bulunamadı.</span>
           </h1>
-          <p style={d(240)} className="hero-in mt-6 max-w-xl text-base leading-relaxed text-white/60 md:text-lg">
+          <p style={d(240)} className="hero-in mt-6 max-w-xl text-base leading-relaxed text-[#5C5A56] md:text-lg">
             Bağlantı eskimiş ya da adres yanlış yazılmış olabilir. Ana sayfadan veya hizmetlerden devam
             edebilirsiniz.
           </p>
@@ -58,7 +58,7 @@ export function NotFoundContent() {
             </Link>
             <Link
               href="/hizmetler"
-              className={`inline-flex items-center justify-center rounded-full border border-white/20 px-8 py-4 font-medium text-base text-white/80 transition-all hover:border-white/50 hover:text-white ${focusRing}`}
+              className={`inline-flex items-center justify-center rounded-full border border-[#111111]/20 px-8 py-4 font-medium text-base text-[#111111]/80 transition-all hover:border-[#111111]/50 hover:text-[#111111] ${focusRing}`}
             >
               Hizmetleri inceleyin
             </Link>
@@ -66,18 +66,18 @@ export function NotFoundContent() {
         </div>
 
         <nav aria-label="Hizmetler" style={d(480)} className="hero-in lg:col-span-5 lg:col-start-8">
-          <p className="font-medium text-xs uppercase tracking-[0.25em] text-white/50">Hizmetler</p>
-          <ul className="mt-4 border-t border-white/10">
+          <p className="font-medium text-xs uppercase tracking-[0.25em] text-[#5C5A56]">Hizmetler</p>
+          <ul className="mt-4 border-t border-[#111111]/10">
             {services.map((s) => (
-              <li key={s.slug} className="border-b border-white/10">
+              <li key={s.slug} className="border-b border-[#111111]/10">
                 <Link
                   href={`/hizmetler/${s.slug}`}
-                  className={`group flex min-h-14 items-center justify-between gap-4 rounded-sm text-white/85 transition-colors hover:text-[#E6531D] ${focusRing}`}
+                  className={`group flex min-h-14 items-center justify-between gap-4 rounded-sm text-[#111111]/85 transition-colors hover:text-[#B8410F] ${focusRing}`}
                 >
                   {s.name}
                   <ArrowRight
                     size={18}
-                    className="text-white/40 transition group-hover:translate-x-1 group-hover:text-[#E6531D]"
+                    className="text-[#111111]/40 transition group-hover:translate-x-1 group-hover:text-[#B8410F]"
                   />
                 </Link>
               </li>
