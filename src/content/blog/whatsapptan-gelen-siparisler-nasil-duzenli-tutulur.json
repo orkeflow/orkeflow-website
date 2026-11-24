@@ -1,0 +1,179 @@
+{
+  "slug": "whatsapptan-gelen-siparisler-nasil-duzenli-tutulur",
+  "title": "WhatsApp’tan gelen siparişler nasıl düzenli tutulur?",
+  "summary": "WhatsApp siparişlerini düzenli tutmak için bilgileri aynı şablonla alın, müşteriden yazılı teyit alın ve onaylanan siparişleri ortak kayıtta izleyin.",
+  "topic": "toptanci-siparis",
+  "author": "Orkeflow Ekibi",
+  "publishedAt": "2026-11-24",
+  "body": [
+    {
+      "type": "p",
+      "text": "WhatsApp’tan gelen siparişleri düzenli tutmak için sipariş bilgilerini aynı şablonla alın, müşteriye yazılı olarak teyit ettirin ve onaylanan siparişleri ortak bir deftere, tabloya veya sisteme kaydedin. Mesajı yeni talep, ortak kaydı ise ekibinizin hazırlık ve teslimat için baktığı yer olarak düşünün. Açık siparişleri gün sonunda sohbetlerle karşılaştırın ve her biri için sıradaki işi belirleyin."
+    },
+    {
+      "type": "h2",
+      "id": "siparisleri-nerede-toplamalisiniz",
+      "text": "Siparişleri nerede toplamalısınız?"
+    },
+    {
+      "type": "p",
+      "text": "Onaylanan siparişleri herkesin başvurduğu ortak bir yerde tutun. Defter, tablo veya hâlihazırda kullandığınız sipariş sistemi bu iş için kullanılabilir. WhatsApp Yardım Merkezi de sipariş ayrıntılarını ayrıca not etmeyi veya bir kopyasını saklamayı önerir."
+    },
+    {
+      "type": "p",
+      "text": "Örneğin bir bayi sabah makarna ister, daha sonra aynı sohbette şeker ekler. İlk mesaj deftere yazılır, ek ürün yalnızca telefonda kalırsa hazırlığı yapan kişi eksik kayda bakar. Bayi son listeyi onayladığında makarna ve şekeri aynı sipariş kaydına yazın. Hazırlıktan sorumlu kişi ürünleri toplarken son listenin yazılı olduğu bu kaydı esas alsın. Depoya hazırlık için mesaj atıyorsanız ürün listesini kopyalamak yerine ortak kaydı işaret edin."
+    },
+    {
+      "type": "p",
+      "text": "Kayıtta sipariş numarası, tarih, müşteri, ürünler ve adetler, ödeme durumu, teslimat bilgisi ve sipariş aşaması için ayrı yerler açın. Tablo kullanıyorsanız bunları sütun başlığı yapın. Defter kullanıyorsanız her kayıtta aynı sırayı izleyin. Sipariş numarası, aynı bayinin başka bir talebi geldiğinde ekibin hangi kaydı konuştuğunu netleştirir. Ürünün çeşidi veya ambalajı hazırlığı etkiliyorsa ürünün yanına onu da yazın."
+    },
+    {
+      "type": "p",
+      "text": "Onaydan önceki talepleri de takip etmek istiyorsanız bunları açıkça beklemede gösterin. Kayda aldığınız talebi hazırlık için depoya iletmeden önce müşterinin onayını bekleyin. Defterle başlayacaksanız kimin kayıt açacağını ve değişiklikleri kimin işleyeceğini belirleyin. Tabloda da aynı kuralı uygulayın. Bir not telefonda, başka bir not defterde, son düzeltme ise tabloda kalıyorsa kullanılan araç değişse de ekibin hangi bilgiye güveneceği belirsiz kalır."
+    },
+    {
+      "type": "h2",
+      "id": "siparis-icin-hangi-bilgileri-istemelisiniz",
+      "text": "Sipariş için hangi bilgileri istemelisiniz?"
+    },
+    {
+      "type": "p",
+      "text": "Her siparişte ürün adını, varsa çeşidini veya ambalajını, miktarı, teslimat ya da teslim alma bilgisini ve ödeme durumunu aynı sırayla kontrol edin. Ortak şablonu önce ekibiniz kullansın: Müşteri hazır bir form doldurmadan sipariş verdiğinde de ekip hangi bilgilerin eksik olduğunu şablondan görebilir."
+    },
+    {
+      "type": "p",
+      "text": "Örneğin bir bayi «Geçen seferki yağdan gönderin» yazarsa ürün ve miktar netleşmeden siparişi hazırlığa almayın. Önceki kayda bakarak hangi yağın kastedildiğini sorabilirsiniz. Miktar için de «Koli olarak mı, adet olarak mı istiyorsunuz?» diye sorun. Aynı yağ farklı boylarda satılıyorsa bayiye hangi ambalaj boyunu istediğini de sorun. Teslimat bilgisi zaten belliyse bütün şablonu baştan göndermek yerine yalnızca eksik ayrıntıları isteyin."
+    },
+    {
+      "type": "p",
+      "text": "Ekibiniz sık kullanılan soruları hazır mesaj olarak saklayabilir. WhatsApp Business’taki hızlı yanıtlar, sık gönderilen mesajları kısayolla açmanıza yarar. Ürün çeşidini sormak, teslim alma biçimini netleştirmek veya onay istemek için ayrı yanıtlar hazırlayabilirsiniz. Göndermeden önce mesajı okuyun ve yalnızca o siparişte gereken soruları bırakın. Bayi teslim alma biçimini zaten belirtmişse aynı bilgiyi yeniden istemeyin."
+    },
+    {
+      "type": "p",
+      "text": "Benzer ürünler sürekli karışıyorsa güncel katalogdan ilgili ürün bağlantısını paylaşabilirsiniz. Böylece «Bu ürünü mü istiyorsunuz?» sorusu hangi üründen söz ettiğinizi de gösterir. Katalogdaki ürünü gösterdikten sonra bayinin seçimini bildirmesini bekleyin. Yanıt geldiğinde ürünün tam adını, gerekiyorsa ambalajını ve miktarını sipariş kaydına geçirin. Hazırlığı yapan kişi, neyin seçildiğini anlamak için ürünle ilgili önceki yazışmaları okumak zorunda kalmasın."
+    },
+    {
+      "type": "h2",
+      "id": "siparisi-musteriye-nasil-teyit-ettirmelisiniz",
+      "text": "Siparişi müşteriye nasıl teyit ettirmelisiniz?"
+    },
+    {
+      "type": "p",
+      "text": "Netleşen siparişi müşteriye tek mesajda özetleyin ve yazılı onay isteyin. Mesajda ürünler, miktarlar, teslimat ya da teslim alma bilgisi ve ödeme durumu yer alsın. Müşteri bir ayrıntıyı değiştirirse özeti güncelleyin ve geçerli kaydın bu son özeti yansıttığını kontrol edin."
+    },
+    {
+      "type": "p",
+      "text": "Örneğin bayi önce teslimat ister, sonra ürünleri depodan alacağını söyler. Yalnızca «Tamam» diye yanıtlamak yerine ürünleri ve miktarları koruyarak teslim alma bilgisini yeni özette yazın. Mesajı «Bu güncel özeti onaylıyor musunuz?» diye bitirin. Bayi bu özeti onayladığında kayıttaki teslimat bilgisini değiştirin. Böylece hazırlık ekibi ürünü ayırırken, teslimatı düzenleyen kişi eski mesaja bakıp siparişi sevkiyata eklemez."
+    },
+    {
+      "type": "p",
+      "text": "Onayı, ödeme ve teslimat durumuyla karıştırmayın. Müşteri ürünleri ve teslim alma biçimini kabul ettiğinde ödeme hâlâ beklemede olabilir. Sipariş kaydında bunları ayrı alanlarda gösterin. Hazırlığa ödeme alınmadan başlanıp başlanmadığını kendi işleyişinize göre belirleyin. Ekip, siparişin onaylandığını görünce ödemenin de tamamlandığını varsaymasın."
+    },
+    {
+      "type": "p",
+      "text": "WhatsApp Yardım Merkezi, onay ve güncellemelerin sohbet mesajı olarak paylaşılabileceğini belirtir. Bu nedenle müşterinin ürünleri ayrı ayrı yazmasıyla sepet göndermesi arasında teyit açısından fark yaratmanız gerekmez. Her iki durumda da son özeti müşteriye gösterin ve onaylanan bilgiyi aynı kayıt düzenine aktarın. Onay gelmemişse kaydı beklemede bırakın. Sipariş onaylandıktan sonra müşteri yalnızca teslim biçimini değiştirirse yeni bir sipariş açmak yerine ilgili kaydı güncelleyin ve teyit mesajında değişen bilgiyi açıkça belirtin."
+    },
+    {
+      "type": "h2",
+      "id": "hangi-siparisin-bekledigini-nasil-gorursunuz",
+      "text": "Hangi siparişin beklediğini nasıl görürsünüz?"
+    },
+    {
+      "type": "p",
+      "text": "Her siparişin hangi aşamada olduğunu ortak kayıtta gösterin. «Bilgi bekleniyor», «Onaylandı», «Hazırlanıyor» ve «Tamamlandı» gibi ifadeleri ekibinizin aynı anlamda kullanmasını sağlayın. WhatsApp Business’taki etiketler, yani sohbetleri gruplamak için kullanılan işaretler, varsa ilgili konuşmaları bulmak için yardımcı olabilir."
+    },
+    {
+      "type": "p",
+      "text": "Örneğin bayi bir ürünün çeşidini henüz belirtmediyse talebi «Bilgi bekleniyor» olarak işaretleyin. Sıradaki işe de «Bayiden ürün çeşidini iste» yazın. Soruyu gönderdiğinizde sıradaki işi «Bayinin ürün seçimini bekle» olarak değiştirin. Yanıt geldiğinde önce özeti gönderin, bayi onayladıktan sonra kaydı güncelleyin. Hazırlığı devralan kişi, sırf sohbetin son mesajı okunmuş diye siparişin hazır olduğunu düşünmesin."
+    },
+    {
+      "type": "p",
+      "text": "Aşamaları kimin ve ne zaman değiştireceğini belirleyin. Örneğin kaydı onayı alan kişi güncelleyebilir. Hazırlık başladığında ürünleri hazırlayan kişi bunu işaretleyebilir; teslimatı takip eden kişi de siparişin ne zaman kapatıldığını kayda geçirebilir. Aynı kişi bu işleri yürütüyorsa da hangi olayın hangi aşama değişikliğini gerektirdiği açık olsun. Böylece «Hazırlanıyor» ifadesi bir çalışan için «depoya iletildi», başka bir çalışan için «teslime hazır» anlamına gelmez."
+    },
+    {
+      "type": "p",
+      "text": "Etiketleri sipariş kaydının yerine kullanmayın. Aynı bayiyle yapılan sohbette bir sipariş tamamlanmışken başka bir talep bilgi bekliyor olabilir. Sohbete verdiğiniz etiket, bu siparişlerin ayrı durumlarını göstermez. Böyle bir durumda her siparişin aşamasını kendi numarasının karşısına yazın. Etiket hesabınızda görünmüyorsa aynı düzenle devam edebilirsiniz: Ekibiniz bekleyen işleri ortak kayıtta her siparişin aşamasına ve sıradaki işine bakarak takip edebilir."
+    },
+    {
+      "type": "h2",
+      "id": "gun-sonunda-acik-siparisleri-nasil-kontrol-edersiniz",
+      "text": "Gün sonunda açık siparişleri nasıl kontrol edersiniz?"
+    },
+    {
+      "type": "p",
+      "text": "Gün sonunda açık siparişleri son sohbet mesajlarıyla karşılaştırın. Her açık kayıtta neyin beklendiğini, sıradaki işi ve o işi kimin üstleneceğini belirtin. Sohbette onaylanmış ama ortak kayda geçmemiş sipariş olup olmadığını da kontrol edin."
+    },
+    {
+      "type": "p",
+      "text": "Örneğin tabloda bir sipariş «Bilgi bekleniyor» görünüyor, ancak bayi gün içinde eksik teslim alma bilgisini göndermiş olabilir. Yanıtı kayda geçirin ve sıradaki işi «Sipariş özetini gönder» olarak güncelleyin. Başka bir siparişte ise bayi özeti onaylamış, fakat kayıt hiç açılmamış olabilir. Bu durumda önce siparişi kaydedin, ardından hazırlığa kimin alacağını belirtin."
+    },
+    {
+      "type": "p",
+      "text": "Kontrolü yaparken sipariş numarasıyla ilerleyin. Aynı müşterinin eski teslimat mesajını yeni siparişle eşleştirmemeye dikkat edin. Kayıtla sohbet arasında fark varsa son yazılı teyide bakın. Hangisinin geçerli olduğu anlaşılmıyorsa müşteriden açıklama isteyin ve o zamana kadar kaydı açık tutun. Gün sonu kontrolünde sıradaki işi kayda yazın ki siparişe döndüğünüzde nerede kaldığınızı yeniden hatırlamak zorunda kalmayın."
+    },
+    {
+      "type": "p",
+      "text": "Gün sonu kontrolünde sohbetten tabloya yalnızca gereken bilgileri aktarın. İsim, telefon ve teslimat adresi bir kişiyi belirleyebiliyorsa kişisel veri kapsamına girebilir. Kişisel Verileri Koruma Kanunu, verilerin belirli amaçlarla ve o amaçla sınırlı işlenmesini, gerekli süre kadar saklanmasını ve uygun güvenlik tedbirlerinin alınmasını öngörür. Kayıtta yalnızca siparişi yürütmek için ihtiyaç duyduğunuz bilgileri tutun. Ayrıca sipariş kaydını kimlerin görmesi gerektiğini belirleyin ve erişimi buna göre düzenleyin."
+    },
+    {
+      "type": "h2",
+      "id": "siparis-akisini-ne-zaman-otomatiklestirmelisiniz",
+      "text": "Sipariş akışını ne zaman otomatikleştirmelisiniz?"
+    },
+    {
+      "type": "p",
+      "text": "Hangi bilgilerin alınacağı, siparişin ne zaman onaylanmış sayılacağı ve kaydın kime iletileceği belli olduğunda tekrarlanan adımları otomatikleştirmeyi değerlendirin. Otomasyon, bu adımların belirlediğiniz kurallara göre her seferinde elle yapılmadan yürütülmesidir. Orkeflow’un toptancılar için geliştirdiği WhatsApp Sipariş Asistanı, bayinin serbest yazdığı ürünleri toptancının ürün listesiyle eşleştirir. Hangi ürünün kastedildiğinden emin olamadığında seçimi bayiye bırakır ve ona seçenekleri gösterir."
+    },
+    {
+      "type": "p",
+      "text": "Örneğin bayi «Geçen seferki yağdan gönderin» yazdığında asistan önceki siparişlere bakabilir. Mesajdaki ürün net değilse bayiye seçenek sorar. Bilgiler netleştiğinde sipariş özetini gönderir ve bayi «Onayla» düğmesine bastığında sipariş numaralı olarak kaydolur. Bayi sipariş vermek için zaten bildiği WhatsApp’ı her zamanki gibi kullanmaya devam eder."
+    },
+    {
+      "type": "p",
+      "text": "Sipariş akışının bir bölümünü otomatikleştirip bazı adımları ekip kontrolünde bırakabilirsiniz. Örneğin asistan, bayi alışılmışın çok üzerinde bir miktar yazarsa önce bayiden teyit ister. Personel siparişi inceleyebilir, düzeltebilir veya reddedebilir. Böylece hangi bilgilerin sistem tarafından işleneceğini ve hangi durumların ekip kontrolüne gideceğini ayrı ayrı belirleyebilirsiniz. Önce ürün adlarının ve ambalaj bilgilerinin ürün listenizde nasıl tutulduğunu gözden geçirin. Ekibiniz aynı ürünü farklı adlarla kaydediyorsa hangi adın kullanılacağını netleştirin."
+    },
+    {
+      "type": "p",
+      "text": "Nereden başlayacağınızı görmek için gelen mesajdan hazırlık kaydına kadar ekibin yaptığı işleri sırayla yazın. Sipariş özeti hazırlamak, onaylanan bilgiyi tabloya aktarmak ve ilgili kişiye haber vermek gibi tekrar eden işleri ayırın. Ürünün belirsiz kaldığı veya siparişin olağan dışı olduğu durumlarda ise kimin devreye gireceğini belirleyin."
+    },
+    {
+      "type": "p",
+      "text": "WhatsApp’tan gelen siparişleri teyitten ortak kayda kadar işinize uygun bir düzene bağlamak için Orkeflow’un İş akışı otomasyonu hizmetini inceleyin."
+    }
+  ],
+  "sources": [
+    {
+      "name": "WhatsApp Yardım Merkezi: WhatsApp Business uygulamasındaki sipariş araçlarıyla ilgili değişiklikler",
+      "url": "https://faq.whatsapp.com/945451233102323?helpref=hc_fnav",
+      "date": "2026-11-20"
+    },
+    {
+      "name": "WhatsApp Yardım Merkezi: Etiketler nasıl kullanılır?",
+      "url": "https://faq.whatsapp.com/3398508707096369?cms_platform=web",
+      "date": "2026-11-01"
+    },
+    {
+      "name": "WhatsApp Business: Uygulama özellikleri",
+      "url": "https://whatsappbusiness.com/products/business-app-features",
+      "date": "2026-11-22"
+    },
+    {
+      "name": "WhatsApp Yardım Merkezi: Katalog oluşturma ve güncel tutma",
+      "url": "https://faq.whatsapp.com/833697274483076?cms_platform=android",
+      "date": "2026-11-15"
+    },
+    {
+      "name": "Kişisel Verileri Koruma Kanunu",
+      "url": "https://www.kvkk.gov.tr/SharedFolderServer/CMSFiles/bb51a71d-3d6c-4475-99d6-07c0722a3ec7.doc",
+      "date": "2016-04-07"
+    }
+  ],
+  "related": [
+    "otomasyondan-once-neyi-netlestirmelisiniz",
+    "hangi-isler-otomasyona-uygundur"
+  ],
+  "relatedServices": [
+    "is-akisi-otomasyonu"
+  ],
+  "cover": "/media/blog/whatsapptan-gelen-siparisler-nasil-duzenli-tutulur.jpg"
+}
