@@ -449,10 +449,16 @@ export const services: Service[] = [
   },
 ];
 
-export const serviceOptions: { value: ServiceSlug | "emin-degilim"; label: string }[] = [
+// The contact form's "İlgilendiğiniz hizmet" list; the API, lead e-mails and the panel filter read it too.
+export const serviceOptions: { value: ServiceSlug | "siparis-asistani" | "emin-degilim"; label: string }[] = [
+  { value: "siparis-asistani", label: "WhatsApp Sipariş Asistanı" },
   ...services.map((s) => ({ value: s.slug, label: s.name })),
-  { value: "emin-degilim", label: "Henüz emin değilim" },
+  { value: "emin-degilim", label: "Henüz emin değilim, sizi arayalım" },
 ];
+
+export function isServiceOption(value: string): boolean {
+  return serviceOptions.some((o) => o.value === value);
+}
 
 export function getService(slug: string): Service | undefined {
   return services.find((s) => s.slug === slug);

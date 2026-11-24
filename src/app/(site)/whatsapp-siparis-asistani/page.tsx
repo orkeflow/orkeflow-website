@@ -44,9 +44,9 @@ export default function OrderAssistantPage() {
 
       <CtaBand
         source="siparis-asistani"
-        service="yapay-zeka-ajanlari"
+        service="siparis-asistani"
         title="Siparişlerinizi WhatsApp'tan almaya devam edin, yazma işini asistana bırakın."
-        text="Ürün ve bayi düzeninizi birkaç cümleyle anlatın. Asistanın sizin işinize uyup uymadığını ilk görüşmede birlikte görelim."
+        text="Formda WhatsApp Sipariş Asistanı seçili gelir. Asistanın sizin işinize uyup uymadığını ilk görüşmede birlikte görelim."
         secondary={{ href: "/hizmetler/yapay-zeka-ajanlari", label: "Yapay zekâ ajanları" }}
       />
     </>

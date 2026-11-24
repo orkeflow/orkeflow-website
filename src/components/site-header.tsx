@@ -18,7 +18,7 @@ export function SiteHeader() {
             source="header"
             className="btn btn-primary btn-sm hidden sm:inline-flex"
           >
-            Projenizi anlatın
+            Ücretsiz danışmanlık alın
           </CtaLink>
           <MobileMenu />
         </div>

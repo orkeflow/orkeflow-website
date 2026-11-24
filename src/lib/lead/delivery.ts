@@ -13,12 +13,13 @@ export type LeadRecord = {
   submissionId: string;
   createdAt: string;
   sourcePage: string | null;
-  service: string; // empty when the visitor did not come from a service page
+  service: string; // the chosen service; empty on requests from the old form
   name: string;
   email: string;
   site: string; // empty when not given
   need: string;
   phone?: string;
+  kvkk?: boolean; // true when the KVKK aydınlatma metni box was ticked
 };
 
 export type DeliveryMode = "file" | "webhook" | "gmail" | "pipeline" | "none";
@@ -71,9 +72,10 @@ function asText(lead: LeadRecord) {
     `E-posta: ${lead.email}`,
     ...(lead.phone ? [`Telefon: ${lead.phone}`] : []),
     ...(lead.site ? [`Web sitesi: ${lead.site}`] : []),
-    ...(lead.service ? [`Geldiği hizmet sayfası: ${serviceLabel(lead.service)}`] : []),
+    ...(lead.service ? [`İlgilendiği hizmet: ${serviceLabel(lead.service)}`] : []),
+    ...(lead.kvkk ? ["KVKK aydınlatma metni onayı: Evet"] : []),
     "",
-    "Proje:",
+    "Talep:",
     lead.need,
   ];
   return lines.join("\n");

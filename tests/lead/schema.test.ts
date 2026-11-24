@@ -45,3 +45,13 @@ describe("validateLead site", () => {
     expect(validateLead({ ...valid, site: `ornek.com/${"a".repeat(200)}` }).site).toMatch(/en fazla/);
   });
 });
+
+describe("validateLead need", () => {
+  it("is optional now that the contact form asks for a service instead", () => {
+    expect(validateLead({ ...valid, need: "" })).toEqual({});
+  });
+
+  it("still caps the length", () => {
+    expect(validateLead({ ...valid, need: "a".repeat(2001) }).need).toMatch(/en fazla/i);
+  });
+});

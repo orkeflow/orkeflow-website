@@ -1,4 +1,4 @@
-import { serviceOptions } from "@/content/services";
+import { isServiceOption, serviceOptions } from "@/content/services";
 import { LIMITS, normalizeSite, validateLead, type LeadInput } from "@/lib/lead/schema";
 import { deliverLead, findStoredSubmission, resolveDeliveryMode, type LeadRecord } from "@/lib/lead/delivery";
 import { clientKey, completedRequestId, createRequestId, rateLimit, rememberSubmission } from "@/lib/lead/guard";
@@ -31,9 +31,7 @@ async function handle(payload: Record<string, unknown>): Promise<ApiResult> {
     site: str(payload.site, LIMITS.site),
     need: str(payload.need, LIMITS.need),
   };
-  // Optional context from ?hizmet=; unknown values are dropped rather than rejected.
-  const requestedService = str(payload.service, 64);
-  const service = serviceOptions.some((o) => o.value === requestedService) ? requestedService : "";
+  const service = str(payload.service, 64);
 
   const errors = validateLead(input);
   if (Object.keys(errors).length > 0) {
@@ -42,6 +40,15 @@ async function handle(payload: Record<string, unknown>): Promise<ApiResult> {
       body: { ok: false, code: "validation", message: "Bazı alanlar eksik veya hatalı.", errors },
     };
   }
+  if (!isServiceOption(service)) {
+    return { status: 422, body: { ok: false, code: "validation", message: "İlgilendiğiniz hizmeti seçin." } };
+  }
+  if (payload.kvkk !== true) {
+    return { status: 422, body: { ok: false, code: "validation", message: "KVKK aydınlatma metnini onaylayın." } };
+  }
+  // The form no longer asks for a description; the chosen service stands in so the panel and e-mails stay readable.
+  const serviceLabel = serviceOptions.find((o) => o.value === service)?.label ?? service;
+  const need = input.need.trim() || `İlgilendiği hizmet: ${serviceLabel}`;
 
   const submissionId = str(payload.submissionId, 64);
   const known = completedRequestId(submissionId) ?? (await findStoredSubmission(submissionId));
@@ -60,8 +67,9 @@ async function handle(payload: Record<string, unknown>): Promise<ApiResult> {
     name: input.name.trim(),
     email: input.email.trim(),
     site: normalizeSite(input.site) ?? "",
-    need: input.need.trim(),
+    need,
     phone: str(payload.phone, 32).trim(),
+    kvkk: true,
   };
 
   const result = await deliverLead(record);

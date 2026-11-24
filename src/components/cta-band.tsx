@@ -16,7 +16,8 @@ export function CtaBand({
   source: string;
   secondary?: { href: string; label: string } | null;
 }) {
-  const href = "/#iletisim";
+  // The contact form reads ?hizmet= and opens with that service selected.
+  const href = service ? `/?hizmet=${service}#iletisim` : "/#iletisim";
   return (
     <section aria-labelledby={`cta-${source}`} className="section">
       <div className="shell">
@@ -38,7 +39,7 @@ export function CtaBand({
                 service={service}
                 className="btn btn-primary lg:w-[16.5rem]"
               >
-                Projenizi anlatın
+                Ücretsiz danışmanlık alın
                 <ArrowRight size={18} />
               </CtaLink>
               {secondary ? (

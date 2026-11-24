@@ -1,13 +1,32 @@
 "use client";
 
-import { useRef, useState } from "react";
+import Link from "next/link";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { LIMITS, validateLead } from "@/lib/lead/schema";
 
-export function LandingLeadForm() {
+const fieldClass =
+  "w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-sm text-white placeholder:text-white/30 focus:border-[#E6531D] focus:outline-hidden transition-colors";
+
+type ServiceOption = { value: string; label: string };
+
+// CTAs on service pages link here as /?hizmet=<slug>#iletisim; the form opens with that service selected.
+const subscribeToUrl = (onChange: () => void) => {
+  window.addEventListener("popstate", onChange);
+  return () => window.removeEventListener("popstate", onChange);
+};
+const hizmetFromUrl = () => new URLSearchParams(window.location.search).get("hizmet") ?? "";
+
+/** `options` comes from the server page (serviceOptions) so the service catalogue stays out of the client bundle. */
+export function LandingLeadForm({ options }: { options: ServiceOption[] }) {
+  const isOption = (value: string) => options.some((o) => o.value === value);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
+  const [picked, setPicked] = useState<string | null>(null);
+  const requested = useSyncExternalStore(subscribeToUrl, hizmetFromUrl, () => "");
+  const service = picked ?? (options.some((o) => o.value === requested) ? requested : "");
+  const setService = setPicked;
+  const [kvkk, setKvkk] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [waUrl, setWaUrl] = useState("");
   const [pending, setPending] = useState(false);
@@ -21,8 +40,11 @@ export function LandingLeadForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (busy.current) return;
-    const errors = validateLead({ name, email, site: "", need: message });
+    const errors = validateLead({ name, email, site: "", need: "" });
     if (Object.keys(errors).length) { setFailure(Object.values(errors)[0] ?? "Bilgileri kontrol edin."); return; }
+    if (!isOption(service)) { setFailure("İlgilendiğiniz hizmeti seçin."); return; }
+    if (!kvkk) { setFailure("Devam etmek için KVKK aydınlatma metnini onaylayın."); return; }
+    const serviceLabel = options.find((o) => o.value === service)?.label ?? service;
     busy.current = true;
     setPending(true);
     setFailure("");
@@ -33,7 +55,7 @@ export function LandingLeadForm() {
         `Ad: ${name}\n` +
         `Telefon: ${phone}\n` +
         (email ? `E-posta: ${email}\n` : "") +
-        (message ? `Mesaj: ${message}` : "")
+        `Hizmet: ${serviceLabel}`
     );
     const number = process.env.NEXT_PUBLIC_CONTACT_WHATSAPP?.replace(/\D/g, "") ?? "";
     const link = /^\d{10,15}$/.test(number) ? `https://wa.me/${number}?text=${formattedMsg}` : "";
@@ -48,7 +70,9 @@ export function LandingLeadForm() {
           email,
           phone,
           site: "",
-          need: message,
+          need: "",
+          service,
+          kvkk,
           source: "/landing",
           submissionId: submissionId.current,
           startedAt: startedAt.current,
@@ -122,7 +146,7 @@ export function LandingLeadForm() {
           onChange={(e) => setName(e.target.value)}
           placeholder="Adınız Soyadınız"
           required
-          className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-sm text-white placeholder:text-white/30 focus:border-[#E6531D] focus:outline-hidden transition-colors"
+          className={fieldClass}
         />
       </div>
       <div>
@@ -135,7 +159,7 @@ export function LandingLeadForm() {
           onChange={(e) => setPhone(e.target.value)}
           placeholder="Telefon Numaranız"
           required
-          className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-sm text-white placeholder:text-white/30 focus:border-[#E6531D] focus:outline-hidden transition-colors"
+          className={fieldClass}
         />
       </div>
       <div>
@@ -148,22 +172,46 @@ export function LandingLeadForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="E-posta Adresiniz"
-          className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-sm text-white placeholder:text-white/30 focus:border-[#E6531D] focus:outline-hidden transition-colors"
+          className={fieldClass}
         />
       </div>
       <div>
-        <textarea
-          aria-label="Projeniz veya ihtiyacınız"
+        <label htmlFor="lead-service" className="mb-2 block text-xs font-medium text-white/60">
+          İlgilendiğiniz hizmet
+        </label>
+        <select
+          id="lead-service"
           required
-          minLength={LIMITS.needMin}
-          maxLength={LIMITS.need}
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          placeholder="Projenizi veya otomatikleştirmek istediğiniz işi kısaca anlatın..."
-          rows={3}
-          className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-sm text-white placeholder:text-white/30 focus:border-[#E6531D] focus:outline-hidden transition-colors"
-        />
+          value={service}
+          onChange={(e) => setService(e.target.value)}
+          className={`${fieldClass.replace("text-white ", service ? "text-white " : "text-white/40 ")} cursor-pointer appearance-none bg-[length:14px] bg-[right_1rem_center] bg-no-repeat pr-10 [color-scheme:dark]`}
+          style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff99' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")" }}
+        >
+          <option value="" disabled className="bg-[#111111] text-white/40">
+            Bir hizmet seçin
+          </option>
+          {options.map((o) => (
+            <option key={o.value} value={o.value} className="bg-[#111111] text-white">
+              {o.label}
+            </option>
+          ))}
+        </select>
       </div>
+      <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1 text-xs leading-relaxed text-white/60">
+        <input
+          type="checkbox"
+          required
+          checked={kvkk}
+          onChange={(e) => setKvkk(e.target.checked)}
+          className="mt-0.5 size-4 shrink-0 cursor-pointer accent-[#E6531D]"
+        />
+        <span>
+          <Link href="/gizlilik#kvkk" target="_blank" className="text-white underline decoration-[#E6531D] underline-offset-2">
+            KVKK Aydınlatma Metni
+          </Link>
+          &apos;ni okudum; bu talep için benimle iletişime geçilmesini kabul ediyorum.
+        </span>
+      </label>
       <button
         type="submit"
         disabled={pending}

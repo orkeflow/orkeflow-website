@@ -102,7 +102,7 @@ export function MobileMenu() {
                 closeMenu();
               }}
             >
-              Projenizi anlatın
+              Ücretsiz danışmanlık alın
               <ArrowRight size={18} />
             </Link>
           </div>

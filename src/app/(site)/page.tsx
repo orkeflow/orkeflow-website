@@ -10,6 +10,7 @@ import { TelemetryTypewriter } from "@/components/landing/telemetry-typewriter";
 import { StatusGrid } from "@/components/landing/status-grid";
 import { CountUp } from "@/components/landing/count-up";
 import { LandingLeadForm } from "@/components/landing/lead-form";
+import { serviceOptions } from "@/content/services";
 import { WhatsAppFloat } from "@/components/landing/whatsapp-float";
 import { Reveal } from "@/components/landing/reveal";
 import { FlowField } from "@/components/landing/flow-field";
@@ -515,13 +516,12 @@ export default function HomePage() {
             <span className="text-[#E6531D]">gerisini biz halledelim.</span>
           </Reveal>
           <Reveal as="p" delay={160} className="mx-auto mb-14 max-w-xl text-sm md:text-base text-white/60 leading-relaxed">
-            Projenizi veya otomatikleştirmek istediğiniz süreci anlatın, size
-            özel çözüm teklifimizi 48 saat içinde iletelim. İlk danışmanlık
-            ücretsizdir.
+            İlgilendiğiniz hizmeti seçin, bilgilerinizi bırakın; size 48 saat
+            içinde dönelim. İlk danışmanlık ücretsizdir.
           </Reveal>
 
           <Reveal delay={240} className="mx-auto max-w-md rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-md shadow-2xl text-left">
-            <LandingLeadForm />
+            <LandingLeadForm options={serviceOptions} />
           </Reveal>
         </div>
       </section>

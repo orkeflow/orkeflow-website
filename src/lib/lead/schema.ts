@@ -25,7 +25,9 @@ export type LeadPayload = LeadInput & {
   startedAt: number;
   website: string; // honeypot, must stay empty
   source?: string;
-  service?: string; // context from ?hizmet=, not a visible field
+  service?: string; // "İlgilendiğiniz hizmet", one of serviceOptions
+  phone?: string;
+  kvkk?: boolean; // KVKK aydınlatma metni checkbox; the API requires true
 };
 
 export type LeadErrors = Partial<Record<LeadField, string>>;
@@ -71,10 +73,8 @@ export function validateLead(input: LeadInput): LeadErrors {
   if (site.length > LIMITS.site) errors.site = `Web adresi en fazla ${LIMITS.site} karakter olabilir.`;
   else if (normalizeSite(site) === null) errors.site = "Web adresi ornek.com ya da https://ornek.com biçiminde olmalı.";
 
-  if (!need) errors.need = "Projenizi kısaca anlatın.";
-  else if (need.length < LIMITS.needMin)
-    errors.need = `Biraz daha ayrıntı ekleyin; en az ${LIMITS.needMin} karakter gerekli.`;
-  else if (need.length > LIMITS.need) errors.need = `En fazla ${LIMITS.need} karakter yazabilirsiniz.`;
+  // The contact form asks for a service instead of a description, so need is optional now.
+  if (need.length > LIMITS.need) errors.need = `En fazla ${LIMITS.need} karakter yazabilirsiniz.`;
 
   return errors;
 }

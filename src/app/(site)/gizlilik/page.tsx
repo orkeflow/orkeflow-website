@@ -6,7 +6,7 @@ import { siteConfig } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
   title: "Gizlilik bilgilendirmesi",
-  description: "Orkeflow web sitesinde proje talep formuyla toplanan bilgilerin nasıl kullanıldığına dair bilgilendirme.",
+  description: "Orkeflow iletişim formuyla toplanan bilgiler ve KVKK aydınlatma metni.",
   path: "/gizlilik",
 });
 
@@ -16,13 +16,20 @@ export default function PrivacyPage() {
     <>
       <PageHead
         crumbs={[{ name: "Gizlilik bilgilendirmesi", path: "/gizlilik" }]}
-        title="Gizlilik bilgilendirmesi"
+        title="Gizlilik ve KVKK aydınlatma metni"
         lead="Bu sayfa, sitede hangi bilgilerin neden toplandığını ve nasıl kullanıldığını sade bir dille anlatır."
       />
       <section className="section pt-12 lg:pt-16">
         <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="prose-flow lg:col-span-8 [&>*]:max-w-[68ch]">
             <LegalDraftNotice />
+
+            <h2 id="kvkk">KVKK Aydınlatma Metni</h2>
+            <p>
+              6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında, iletişim formunu doldurduğunuzda hangi
+              bilgilerinizin toplandığını, ne için kullanıldığını ve haklarınızı bu sayfanın aşağıdaki bölümlerinde
+              bulabilirsiniz. Formdaki onay kutusu bu metne bağlanır.
+            </p>
 
             <h2 id="sorumlu">Veri sorumlusu</h2>
             <p>
@@ -32,15 +39,14 @@ export default function PrivacyPage() {
               {contact.email ? `Gizlilikle ilgili sorularınız için: ${contact.email}.` : null}
             </p>
 
-            <h2 id="toplanan">Proje talep formuyla toplanan bilgiler</h2>
+            <h2 id="toplanan">İletişim formuyla toplanan bilgiler</h2>
             <p>
-              <Link href="/#iletisim">Proje talep formunu</Link> doldurduğunuzda yalnızca formda gördüğünüz alanları
+              <Link href="/#iletisim">İletişim formunu</Link> doldurduğunuzda yalnızca formda gördüğünüz alanları
               alırız:
             </p>
             <ul>
-              <li>Zorunlu: ad soyad, e-posta ve proje açıklaması.</li>
-              <li>Forma bir hizmet sayfasından geldiyseniz, o hizmetin adı.</li>
-              <li>Eklemeyi seçerseniz, zaman kazanımı hesaplayıcısında girdiğiniz üç sayı ve sonuç.</li>
+              <li>Zorunlu: ad soyad, telefon, e-posta ve ilgilendiğiniz hizmet.</li>
+              <li>Bu aydınlatma metnini okuduğunuza dair onayınız.</li>
               <li>Teknik olarak: talebin oluşturulma zamanı, formun gönderildiği sayfa ve bir talep numarası.</li>
             </ul>
             <p>
@@ -50,7 +56,7 @@ export default function PrivacyPage() {
 
             <h2 id="amac">Bilgileri ne için kullanırız?</h2>
             <p>
-              Bilgileri yalnızca proje talebinizi değerlendirmek ve size bu talep hakkında geri dönmek için kullanırız.
+              Bilgileri yalnızca talebinizi değerlendirmek ve size bu talep hakkında geri dönmek için kullanırız.
               Form bilgileri pazarlama listelerine eklenmez ve ölçüm araçlarına gönderilmez.
             </p>
 

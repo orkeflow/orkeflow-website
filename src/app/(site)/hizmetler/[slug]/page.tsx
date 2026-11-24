@@ -35,7 +35,7 @@ export default async function ServicePage({ params }: PageProps<"/hizmetler/[slu
   const related = service.relatedScenarios
     .map((s) => getScenario(s))
     .filter((s): s is Scenario => Boolean(s));
-  const formHref = "/#iletisim";
+  const formHref = `/?hizmet=${service.slug}#iletisim`;
 
   return (
     <>
@@ -50,7 +50,7 @@ export default async function ServicePage({ params }: PageProps<"/hizmetler/[slu
         aside={
           <div className="lg:flex lg:justify-end">
             <CtaLink href={formHref} source="service-head" service={service.slug} className="btn btn-primary">
-              Bu hizmet için projenizi anlatın
+              Ücretsiz danışmanlık alın
               <ArrowRight size={18} />
             </CtaLink>
           </div>
