@@ -32,6 +32,7 @@ export const aiGuideBlocks: QuestionBlock[] = [
       "Geri alınamayan işlemlerde de aynı ilke geçerlidir: para iadesi, sözleşme değişikliği, bir müşteri kaydını silmek ya da toplu mesaj göndermek. Bu adımlarda yapay zekâ bir öneri ya da taslak hazırlar, onayı bir insan verir.",
       "Başlangıçta müşteriye giden her mesajı onaya bağlamak da iyi bir yöntemdir. Sipariş asistanında bu bir ayardır: cevaplar panelde taslak olarak bekler, siz Gönder'e bastığınızda gider. Sistemin nasıl cevap verdiğini bir süre gördükten sonra otomatik gönderime geçmek, en baştan güvenmekten çok daha az risklidir.",
     ],
+    link: { href: "/claude-ile-is-otomasyonu", label: "Yapay zekâyla kurulan bir otomasyon güvenilir mi?" },
   },
   {
     id: "calisanlar",

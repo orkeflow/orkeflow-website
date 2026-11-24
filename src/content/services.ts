@@ -92,6 +92,7 @@ export const services: Service[] = [
         after: [
           "Yapay zekâ servisi hata verdiğinde ajanın tamamen durmaması da kurulumun parçasıdır. Kurduğumuz sistemlerde böyle bir durumda kural tabanlı yol çalışmaya devam eder; yalnızca serbest cümleleri anlama yeteneği geçici olarak azalır.",
         ],
+        link: { href: "/isletmeler-icin-yapay-zeka", label: "Bir işletme yapay zekâ projesine nasıl başlar?" },
       },
       {
         id: "canli-ornek",

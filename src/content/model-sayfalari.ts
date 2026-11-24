@@ -76,6 +76,7 @@ export const openaiBlocks: QuestionBlock[] = [
       "Model hangi ürünün kastedildiğini tarif eder, ama ürünü listeden kendisi seçmez. Seçim, sizin ürün listeniz ve tanımladığınız eş anlamlılarla kuralla yapılır. Böylece model listede olmayan bir ürün uyduramaz.",
       "Modelin serbest yazdığı cümleler yalnızca sohbet ve konu dışı sorulara cevap olarak kullanılır. Bu cümlelerde bir rakam varsa cevap gönderilmez; fiyat, teslim saati ve indirim yalnızca sizin verinizden gelir.",
     ],
+    link: { href: "/claude-ile-is-otomasyonu", label: "Claude mu, ChatGPT mi: hangisi seçilmeli?" },
   },
   {
     id: "veri",

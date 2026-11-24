@@ -7,6 +7,7 @@ import { CtaBand } from "@/components/cta-band";
 import { JsonLd } from "@/components/json-ld";
 import { getPost, posts } from "@/lib/blog/posts";
 import { getService } from "@/content/services";
+import { topicGuides } from "@/content/blog-topics";
 import type { Article } from "@/content/types";
 import { blogPostingJsonLd, trimDescription } from "@/lib/blog/seo";
 import { pageMetadata } from "@/lib/seo";
@@ -53,6 +54,11 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
     .map((s) => getPost(s))
     .filter((a): a is Article => Boolean(a));
   const services = article.relatedServices.map((s) => getService(s)!).filter(Boolean);
+  const guide = topicGuides[article.topic];
+  const asideLinks = [
+    ...(guide ? [guide] : []),
+    ...services.map((s) => ({ href: `/hizmetler/${s.slug}`, label: s.name })),
+  ];
 
   const jsonLd = blogPostingJsonLd(article);
 
@@ -62,15 +68,15 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
       <ArticleLayout
         article={article}
         aside={
-          services.length > 0 ? (
+          asideLinks.length > 0 ? (
             <div className="shell -mt-8 pb-[var(--section-space)]">
               <div className="grid gap-4 border-t border-rule pt-8 lg:grid-cols-12 lg:gap-8">
-                <p className="t-label lg:col-span-3">İlgili hizmetler</p>
+                <p className="t-label lg:col-span-3">İlgili sayfalar</p>
                 <ul className="flex flex-wrap gap-x-6 gap-y-1 lg:col-span-8 lg:col-start-5">
-                  {services.map((s) => (
-                    <li key={s.slug}>
-                      <Link href={`/hizmetler/${s.slug}`} className="link-quiet inline-flex min-h-11 items-center">
-                        {s.name}
+                  {asideLinks.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} className="link-quiet inline-flex min-h-11 items-center">
+                        {l.label}
                       </Link>
                     </li>
                   ))}
