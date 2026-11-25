@@ -70,10 +70,11 @@ function asText(lead: LeadRecord) {
     ...(lead.site ? [`Web sitesi: ${lead.site}`] : []),
     ...(lead.service ? [`İlgilendiği hizmet: ${serviceLabel(lead.service)}`] : []),
     ...(lead.kvkk ? ["KVKK aydınlatma metni onayı: Evet"] : []),
-    "",
-    "Talep:",
-    lead.need,
   ];
+  // Ziyaretçi bir şey yazmadıysa talep alanı hizmet adıyla doldurulur; onu ikinci kez yazmak yerine belirtiriz.
+  const varsayilanTalep = lead.service ? `İlgilendiği hizmet: ${serviceLabel(lead.service)}` : "";
+  if (lead.need && lead.need !== varsayilanTalep) lines.push("", "Talep:", lead.need);
+  else lines.push("", "Talep: yazılmadı (yalnız hizmet seçildi)");
   return lines.join("\n");
 }
 
