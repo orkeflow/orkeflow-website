@@ -55,7 +55,7 @@ describe("gmail delivery", () => {
     expect(body).toContain("Telefon: +90 532 000 00 00");
   });
 
-  it("sends a UTF-8 message from the Gmail account with the visitor as reply-to", async () => {
+  it("sends a UTF-8 message to the visitor with the owner in Bcc", async () => {
     gmailEnv();
     sent();
     await deliverLead(lead);
@@ -64,9 +64,13 @@ describe("gmail delivery", () => {
     expect(init.headers.Authorization).toBe("Bearer at");
     const mime = Buffer.from(JSON.parse(init.body).raw, "base64url").toString("utf8");
     expect(mime).toContain("From: site@orkeflow.test");
-    expect(mime).toContain("To: info@orkeflow.test");
+    expect(mime).toContain(`To: ${lead.email}`);
+    expect(mime).toContain("Bcc: info@orkeflow.test");
     expect(mime).not.toContain("Reply-To:");
-    expect(mime).toContain(`Subject: =?UTF-8?B?${Buffer.from("Yeni proje talebi OF-TEST-1: Ayşe Yılmaz").toString("base64")}?=`);
+    expect(mime).toContain(`Subject: =?UTF-8?B?${Buffer.from("Talebiniz alındı: OF-TEST-1").toString("base64")}?=`);
+    const body = Buffer.from(mime.split("\r\n\r\n")[1], "base64").toString("utf8");
+    expect(body).toContain("Talebiniz bize ulaştı. Talep numaranız: OF-TEST-1");
+    expect(body).toContain("Merhaba Ayşe,");
   });
 
   it("fails honestly when Google refuses the grant", async () => {

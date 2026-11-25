@@ -58,23 +58,26 @@ function serviceLabel(value: string) {
   return serviceOptions.find((o) => o.value === value)?.label ?? value;
 }
 
+/** Ziyaretçiye giden metin: talebin alındığını söyler ve verdiği bilgileri özetler. Sahibi gizli kopya (Bcc) alır. */
 function asText(lead: LeadRecord) {
+  const ilkAd = lead.name.trim().split(/\s+/)[0] || lead.name;
   const lines = [
-    `Talep kimliği: ${lead.requestId}`,
-    `Oluşturma zamanı: ${lead.createdAt}`,
-    `Kaynak sayfa: ${lead.sourcePage ?? "-"}`,
+    `Merhaba ${ilkAd},`,
     "",
+    `Talebiniz bize ulaştı. Talep numaranız: ${lead.requestId}`,
+    "En kısa sürede sizinle iletişime geçeceğiz.",
+    "",
+    "Bize verdiğiniz bilgiler:",
     `Ad soyad: ${lead.name}`,
     `E-posta: ${lead.email}`,
     ...(lead.phone ? [`Telefon: ${lead.phone}`] : []),
     ...(lead.site ? [`Web sitesi: ${lead.site}`] : []),
-    ...(lead.service ? [`İlgilendiği hizmet: ${serviceLabel(lead.service)}`] : []),
-    ...(lead.kvkk ? ["KVKK aydınlatma metni onayı: Evet"] : []),
+    ...(lead.service ? [`İlgilendiğiniz hizmet: ${serviceLabel(lead.service)}`] : []),
   ];
-  // Ziyaretçi bir şey yazmadıysa talep alanı hizmet adıyla doldurulur; onu ikinci kez yazmak yerine belirtiriz.
+  // Ziyaretçi bir şey yazmadıysa talep alanı hizmet adıyla doldurulur; onu ikinci kez yazmayız.
   const varsayilanTalep = lead.service ? `İlgilendiği hizmet: ${serviceLabel(lead.service)}` : "";
-  if (lead.need && lead.need !== varsayilanTalep) lines.push("", "Talep:", lead.need);
-  else lines.push("", "Talep: yazılmadı (yalnız hizmet seçildi)");
+  if (lead.need && lead.need !== varsayilanTalep) lines.push("", "Talebiniz:", lead.need);
+  lines.push("", "Sorunuz olursa bu e-postayı yanıtlamanız yeterli.", "", "Orkeflow", "https://orkeflow.com");
   return lines.join("\n");
 }
 
@@ -132,11 +135,13 @@ function gmailToken(): GmailToken | null {
 const oneLine = (value: string) => value.replace(/[\r\n]+/g, " ").trim();
 const b64 = (value: string) => Buffer.from(value, "utf8").toString("base64");
 
-function gmailRaw(lead: LeadRecord, from: string, to: string[]) {
-  const subject = oneLine(`Yeni proje talebi ${lead.requestId}: ${lead.name}`);
+// Mail formu dolduran kişiye gider; LEAD_EMAIL_TO adresleri gizli kopya alır (ziyaretçi görmez).
+function gmailRaw(lead: LeadRecord, from: string, bcc: string[]) {
+  const subject = oneLine(`Talebiniz alındı: ${lead.requestId}`);
   const message = [
     `From: ${oneLine(from)}`,
-    `To: ${to.map(oneLine).join(", ")}`,
+    `To: ${oneLine(lead.email)}`,
+    ...(bcc.length ? [`Bcc: ${bcc.map(oneLine).join(", ")}`] : []),
     `Subject: =?UTF-8?B?${b64(subject)}?=`,
     "MIME-Version: 1.0",
     "Content-Type: text/plain; charset=UTF-8",
