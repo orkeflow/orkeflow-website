@@ -3,6 +3,9 @@ import { LIMITS, normalizeSite, validateLead, type LeadInput } from "@/lib/lead/
 import { deliverLead, findStoredSubmission, resolveDeliveryMode, type LeadRecord } from "@/lib/lead/delivery";
 import { clientKey, completedRequestId, createRequestId, rateLimit, rememberSubmission } from "@/lib/lead/guard";
 
+// Gmail'e iki istek (jeton + gönderim), her biri bir kez tekrar deneniyor; platformun 10 sn sınırı yetmiyor.
+export const maxDuration = 60;
+
 const MAX_BODY_BYTES = 16 * 1024;
 const MIN_FILL_MS = 2000;
 const UUID_RE = /^[0-9a-f-]{16,64}$/i;

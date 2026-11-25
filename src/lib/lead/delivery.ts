@@ -147,10 +147,23 @@ function gmailRaw(lead: LeadRecord, from: string, to: string[]) {
   return Buffer.from(message, "utf8").toString("base64url");
 }
 
+// Google bazen ilk istekte yavaş kalıyor (canlıda 2026-11-26 gmail_TimeoutError); süre doluysa bir kez daha denenir.
+async function fetchWithRetry(url: string, init: RequestInit, timeoutMs: number): Promise<Response> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await fetch(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
+    } catch (error) {
+      const name = error instanceof Error ? error.name : "";
+      if (attempt === 0 && (name === "TimeoutError" || name === "AbortError")) continue;
+      throw error;
+    }
+  }
+}
+
 async function deliverWithGmail(lead: LeadRecord): Promise<DeliveryResult> {
   const token = gmailToken()!;
   const to = process.env.LEAD_EMAIL_TO!.split(",").map((s) => s.trim()).filter(Boolean);
-  const refreshed = await fetch(token.token_uri || "https://oauth2.googleapis.com/token", {
+  const refreshed = await fetchWithRetry(token.token_uri || "https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({
@@ -159,18 +172,16 @@ async function deliverWithGmail(lead: LeadRecord): Promise<DeliveryResult> {
       refresh_token: token.refresh_token,
       grant_type: "refresh_token",
     }),
-    signal: AbortSignal.timeout(8000),
-  });
+  }, 15000);
   if (!refreshed.ok) return { ok: false, code: "delivery_failed", detail: `gmail_token_${refreshed.status}` };
   const access = ((await refreshed.json().catch(() => null)) as { access_token?: string } | null)?.access_token;
   if (!access) return { ok: false, code: "delivery_failed", detail: "gmail_token_missing" };
 
-  const response = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
+  const response = await fetchWithRetry("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
     method: "POST",
     headers: { Authorization: `Bearer ${access}`, "Content-Type": "application/json" },
     body: JSON.stringify({ raw: gmailRaw(lead, process.env.LEAD_EMAIL_FROM!, to) }),
-    signal: AbortSignal.timeout(8000),
-  });
+  }, 20000);
   if (!response.ok) return { ok: false, code: "delivery_failed", detail: `gmail_status_${response.status}` };
   // Provider acceptance is only confirmed when it returns a message id.
   const data = (await response.json().catch(() => null)) as { id?: string } | null;
