@@ -136,7 +136,6 @@ function gmailRaw(lead: LeadRecord, from: string, to: string[]) {
   const message = [
     `From: ${oneLine(from)}`,
     `To: ${to.map(oneLine).join(", ")}`,
-    `Reply-To: ${oneLine(lead.email)}`,
     `Subject: =?UTF-8?B?${b64(subject)}?=`,
     "MIME-Version: 1.0",
     "Content-Type: text/plain; charset=UTF-8",

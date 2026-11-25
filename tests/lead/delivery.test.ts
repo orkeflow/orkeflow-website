@@ -65,7 +65,7 @@ describe("gmail delivery", () => {
     const mime = Buffer.from(JSON.parse(init.body).raw, "base64url").toString("utf8");
     expect(mime).toContain("From: site@orkeflow.test");
     expect(mime).toContain("To: info@orkeflow.test");
-    expect(mime).toContain("Reply-To: ayse@ornek.com");
+    expect(mime).not.toContain("Reply-To:");
     expect(mime).toContain(`Subject: =?UTF-8?B?${Buffer.from("Yeni proje talebi OF-TEST-1: Ayşe Yılmaz").toString("base64")}?=`);
   });
 
