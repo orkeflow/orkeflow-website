@@ -32,7 +32,7 @@ const isProduction = process.env.NODE_ENV === "production";
 export function resolveDeliveryMode(): DeliveryMode {
   const explicit = process.env.LEAD_DELIVERY?.trim();
   if (explicit === "webhook" && process.env.LEAD_WEBHOOK_URL && process.env.LEAD_WEBHOOK_SECRET) return "webhook";
-  if (explicit === "gmail" && gmailToken() && process.env.LEAD_EMAIL_TO && process.env.LEAD_EMAIL_FROM) return "gmail";
+  if (explicit === "gmail" && gmailToken() && process.env.LEAD_EMAIL_FROM) return "gmail";
   if (explicit === "file" && (!isProduction || process.env.LEAD_FILE_ALLOW_PRODUCTION === "true")) return "file";
   // Development default: a real local record so the success state is truthful.
   if (!explicit && !isProduction) return "file";
@@ -167,7 +167,8 @@ async function fetchWithRetry(url: string, init: RequestInit, timeoutMs: number)
 
 async function deliverWithGmail(lead: LeadRecord): Promise<DeliveryResult> {
   const token = gmailToken()!;
-  const to = process.env.LEAD_EMAIL_TO!.split(",").map((s) => s.trim()).filter(Boolean);
+  // LEAD_EMAIL_TO: gizli kopya alacak adresler (virgülle). Boşsa ya da adres içermiyorsa kopya gitmez.
+  const to = (process.env.LEAD_EMAIL_TO ?? "").split(",").map((s) => s.trim()).filter((s) => s.includes("@"));
   const refreshed = await fetchWithRetry(token.token_uri || "https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },

@@ -73,6 +73,16 @@ describe("gmail delivery", () => {
     expect(body).toContain("Merhaba Ayşe,");
   });
 
+  it("sends no copy when LEAD_EMAIL_TO holds no address", async () => {
+    gmailEnv();
+    vi.stubEnv("LEAD_EMAIL_TO", "yok");
+    sent();
+    expect(await deliverLead(lead)).toMatchObject({ ok: true });
+    const mime = Buffer.from(JSON.parse(fetchMock.mock.calls[1][1].body).raw, "base64url").toString("utf8");
+    expect(mime).toContain(`To: ${lead.email}`);
+    expect(mime).not.toContain("Bcc:");
+  });
+
   it("fails honestly when Google refuses the grant", async () => {
     gmailEnv();
     fetchMock.mockResolvedValue(new Response(null, { status: 400 }));
