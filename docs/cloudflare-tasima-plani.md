@@ -1,6 +1,6 @@
 # Vercel → Cloudflare taşıma planı (2026-11-26)
 
-Durum: 2 ve 3. aşama bitti (dal `cloudflare`), canlıya dokunulmadı. Sırada: Cloudflare API anahtarı → otomatik yayın.
+Durum: 2 ve 3. aşama + otomatik yayın bitti (dal `cloudflare`), canlıya dokunulmadı. Sırada: 4 (Blog Yazarı geçiş günü) ve 5 (alan adı).
 
 ## İlerleme (2026-11-26)
 
@@ -34,6 +34,10 @@ Durum: 2 ve 3. aşama bitti (dal `cloudflare`), canlıya dokunulmadı. Sırada: 
 - Blog Yazarı: `ONIZLEME_BAGLAMI` / `ONIZLEME_ADRESI` ayarlanabilir (yerel commit 88a760b, push ve Railway
   yayını geçiş günü). Geçişte Railway: ONIZLEME_BAGLAMI=Cloudflare,
   ONIZLEME_ADRESI=https://blog-taslak-orkeflow-website.orkeflow-website.workers.dev, VERCEL_BYPASS_SECRET boş.
+
+- Otomatik yayın canlı denendi (2026-11-26): repo secret CLOUDFLARE_API_TOKEN (token "orkeflow-website GitHub yayin",
+  Edit Cloudflare Workers şablonu, süresiz; master.env'de de var). `cloudflare` dalı → https://cloudflare-orkeflow-website.orkeflow-website.workers.dev,
+  "Cloudflare" status success. main'e birleşince `wrangler deploy` canlı Worker'ı günceller (alan adı bağlanmadan önce birleştirme).
 
 Kararlar (kullanıcı cevap vermeden varsayılan): ücretsiz plan yetiyor; önizleme şifresiz + noindex (öneri).
 

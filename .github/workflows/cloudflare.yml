@@ -30,7 +30,7 @@ jobs:
       NEXT_PUBLIC_CONTACT_WHATSAPP: "905441089676"
       NEXT_PUBLIC_CONTACT_PHONE: "+90 544 108 96 76"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Preview alias
         id: alias
@@ -50,7 +50,7 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA"
           -f state=pending -f context=Cloudflare -f description="Building"
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
