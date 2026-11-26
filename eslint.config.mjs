@@ -16,6 +16,9 @@ const eslintConfig = defineConfig([
     "brand/**",
     ".claude/**",
     ".impeccable/**",
+    // Cloudflare build output and local state.
+    ".open-next/**",
+    ".wrangler/**",
   ]),
 ]);
 
