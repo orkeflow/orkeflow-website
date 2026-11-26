@@ -1,8 +1,8 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
 
-// In-memory protections. They hold per server instance; a multi-instance or
-// serverless deployment should move them to a shared store (see README).
+// In-memory protections. They hold per server instance (per Worker isolate on Cloudflare),
+// so a Cloudflare rate limiting rule on /api/lead is the real limit; this is the fallback.
 
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS = 5;
@@ -46,6 +46,9 @@ export function createRequestId(now = new Date()) {
 }
 
 export function clientKey(headers: Headers) {
+  // Cloudflare sets cf-connecting-ip to the real visitor address; it cannot be spoofed through the proxy.
+  const cloudflare = headers.get("cf-connecting-ip")?.trim();
+  if (cloudflare) return cloudflare;
   const forwarded = headers.get("x-forwarded-for")?.split(",")[0]?.trim();
   return forwarded || headers.get("x-real-ip") || "unknown";
 }

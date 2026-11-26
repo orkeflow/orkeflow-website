@@ -1,5 +1,9 @@
 import { defineConfig } from "vitest/config";
 import { fileURLToPath } from "node:url";
+import { writeBlogIndex } from "./scripts/blog-index.mjs";
+
+// The blog loader imports the build-time post index; keep it current for every test run.
+writeBlogIndex();
 
 export default defineConfig({
   resolve: {

@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { barlowFonts, emblemSrc } from "@/lib/og-assets";
 import { topicLabels } from "@/content/blog-topics";
 import { getPost, posts } from "@/lib/blog/posts";
 
@@ -16,19 +15,11 @@ export function generateStaticParams() {
 
 const size = { width: 1200, height: 630 };
 
-const font = (file: string) => readFile(join(process.cwd(), "node_modules/@fontsource/barlow/files", file));
-
 export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return new Response("Not found", { status: 404 });
   const title = post.title;
-  const [logo, latin, latinExt] = await Promise.all([
-    readFile(join(process.cwd(), "public/brand/orkeflow-emblem-512.png")),
-    font("barlow-latin-500-normal.woff"),
-    font("barlow-latin-ext-500-normal.woff"),
-  ]);
-  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
   const fontSize = title.length > 70 ? 54 : title.length > 45 ? 62 : 72;
 
   return new ImageResponse(
@@ -42,7 +33,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
       >
         <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logoSrc} width={72} height={72} alt="" />
+          <img src={emblemSrc} width={72} height={72} alt="" />
           <div style={{ fontSize: 40, letterSpacing: -1 }}>Orkeflow Blog</div>
           <div style={{ marginLeft: "auto", fontSize: 28, color: "#FF7A00" }}>{topicLabels[post.topic]}</div>
         </div>
@@ -52,10 +43,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
     ),
     {
       ...size,
-      fonts: [
-        { name: "Barlow", data: latin, weight: 500, style: "normal" },
-        { name: "Barlow", data: latinExt, weight: 500, style: "normal" },
-      ],
+      fonts: barlowFonts,
     },
   );
 }

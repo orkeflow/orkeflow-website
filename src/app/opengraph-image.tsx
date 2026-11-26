@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { barlowFonts, emblemSrc } from "@/lib/og-assets";
 
 // Share image built at build time from the real logo file and brand colours.
 // The logo is placed whole, never cropped or recoloured.
@@ -8,16 +7,7 @@ export const alt = "Orkeflow: Tekrarlayan işleri akıllı akışlara dönüşt�
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const font = (file: string) =>
-  readFile(join(process.cwd(), "node_modules/@fontsource/barlow/files", file));
-
 export default async function OpengraphImage() {
-  const [logo, latin, latinExt] = await Promise.all([
-    readFile(join(process.cwd(), "public/brand/orkeflow-emblem-512.png")),
-    font("barlow-latin-500-normal.woff"),
-    font("barlow-latin-ext-500-normal.woff"),
-  ]);
-  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
 
   const ring = (color: string, filled = false) => (
     <div
@@ -48,7 +38,7 @@ export default async function OpengraphImage() {
       >
         <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logoSrc} width={84} height={84} alt="" />
+          <img src={emblemSrc} width={84} height={84} alt="" />
           <div style={{ fontSize: 56, letterSpacing: -1 }}>Orkeflow</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 36 }}>
@@ -67,10 +57,7 @@ export default async function OpengraphImage() {
     ),
     {
       ...size,
-      fonts: [
-        { name: "Barlow", data: latin, weight: 500, style: "normal" },
-        { name: "Barlow", data: latinExt, weight: 500, style: "normal" },
-      ],
+      fonts: barlowFonts,
     },
   );
 }
