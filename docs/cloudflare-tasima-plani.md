@@ -1,6 +1,6 @@
 # Vercel → Cloudflare taşıma planı (2026-11-26)
 
-Durum: 2. aşama bitti (dal `cloudflare`), canlıya dokunulmadı. Cloudflare hesabı açıldı.
+Durum: 2 ve 3. aşama bitti (dal `cloudflare`), canlıya dokunulmadı. Sırada: Cloudflare API anahtarı → otomatik yayın.
 
 ## İlerleme (2026-11-26)
 
@@ -16,6 +16,24 @@ Durum: 2. aşama bitti (dal `cloudflare`), canlıya dokunulmadı. Cloudflare hes
 - Yerel `wrangler dev` taraması: tüm sayfalar, sitemap'teki her adres, yönlendirmeler, 404, RSS, OG görselleri,
   görsel küçültme, video, başlıklar tamam. Testler 100/100, typecheck temiz.
 - Kalan: video aralık isteği (Safari) Cloudflare'de doğrulanacak; form gerçek gönderimi workers.dev'de denenecek.
+
+### 3. aşama (2026-11-26)
+- Cloudflare hesabı: seccat.aygun76@gmail.com, account id `9e003923de7b20a6584d6fe4eeb32cf4`,
+  workers.dev alt alan adı `orkeflow-website`. Deneme adresi: https://orkeflow-website.orkeflow-website.workers.dev
+  (`NEXT_PUBLIC_SITE_ENV=preview`, robots kapalı).
+- Worker gizli değerleri (`wrangler secret bulk`): LEAD_DELIVERY=gmail, LEAD_EMAIL_FROM, LEAD_EMAIL_TO=yok,
+  GMAIL_TOKEN_JSON (`_knowledge/credentials/oauth/gmail-orkeflow-token.json`, info@, refresh çalışıyor),
+  NOTION_TOKEN (= master.env `NOTION_API_TOKEN`; `NOTION_TOKEN` satırı çalışmıyor), NOTION_TALEPLER_DB_ID.
+- Canlı deneme: sitemap'teki her adres 200, yönlendirmeler 308, 404'ler doğru, OG görselleri, görsel küçültme (webp).
+- Video: Cloudflare dosya katmanı Range'e 200 dönüyordu (Safari/iPhone oynatmaz). `cloudflare/worker.mjs` +
+  `cloudflare/range.mjs` ile /media/* Worker'dan 206 dönüyor (`run_worker_first`). Doğrulandı.
+- Form: gerçek gönderim 201 `delivered`, mail info@ gelen kutusunda, Notion satırı oluştu ve arşivlendi.
+- Otomatik yayın: Workers Builds API'si OAuth ile kapalı → GitHub Actions (`.github/workflows/cloudflare.yml`):
+  main → `wrangler deploy`, diğer dallar → `wrangler versions upload --preview-alias <dal>`, "Cloudflare"
+  commit status'u. Gerekli: repo secret `CLOUDFLARE_API_TOKEN` ("Edit Cloudflare Workers" şablonu).
+- Blog Yazarı: `ONIZLEME_BAGLAMI` / `ONIZLEME_ADRESI` ayarlanabilir (yerel commit 88a760b, push ve Railway
+  yayını geçiş günü). Geçişte Railway: ONIZLEME_BAGLAMI=Cloudflare,
+  ONIZLEME_ADRESI=https://blog-taslak-orkeflow-website.orkeflow-website.workers.dev, VERCEL_BYPASS_SECRET boş.
 
 Kararlar (kullanıcı cevap vermeden varsayılan): ücretsiz plan yetiyor; önizleme şifresiz + noindex (öneri).
 
