@@ -1,0 +1,81 @@
+# Builds the site for Cloudflare Workers on every push.
+# main → live Worker (orkeflow.com). Any other branch → a preview version at
+#   https://<branch>-orkeflow-website.orkeflow-website.workers.dev (never indexed).
+# A commit status named "Cloudflare" carries the result and the preview address;
+# the blog writer (Orkeflow_Blog_Yazari) waits on it before sending a draft for approval.
+name: Cloudflare
+
+on:
+  push:
+    branches: ["**"]
+
+concurrency:
+  group: cloudflare-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  statuses: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 9e003923de7b20a6584d6fe4eeb32cf4
+      # Public values shown on the site (same as the Vercel project had).
+      NEXT_PUBLIC_SITE_URL: https://orkeflow.com
+      NEXT_PUBLIC_SITE_ENV: ${{ github.ref_name == 'main' && 'production' || 'preview' }}
+      NEXT_PUBLIC_CONTACT_WHATSAPP: "905441089676"
+      NEXT_PUBLIC_CONTACT_PHONE: "+90 544 108 96 76"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preview alias
+        id: alias
+        run: |
+          alias=$(echo "$GITHUB_REF_NAME" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g' | cut -c1-40)
+          echo "alias=$alias" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_REF_NAME" = "main" ]; then
+            echo "url=https://orkeflow.com" >> "$GITHUB_OUTPUT"
+          else
+            echo "url=https://$alias-orkeflow-website.orkeflow-website.workers.dev" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Status pending
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA"
+          -f state=pending -f context=Cloudflare -f description="Building"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npx vitest run
+
+      - run: npx opennextjs-cloudflare build
+
+      - name: Deploy live site
+        if: github.ref_name == 'main'
+        run: npx wrangler deploy
+
+      - name: Upload preview version
+        if: github.ref_name != 'main'
+        run: npx wrangler versions upload --preview-alias "${{ steps.alias.outputs.alias }}"
+
+      - name: Status result
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ job.status }}
+          URL: ${{ steps.alias.outputs.url }}
+        run: |
+          if [ "$RESULT" = "success" ]; then state=success; desc="Ready"; else state=failure; desc="Build or deploy failed"; fi
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" \
+            -f state="$state" -f context=Cloudflare -f description="$desc" -f target_url="$URL"
