@@ -1,0 +1,163 @@
+{
+  "slug": "toptancida-yanlis-urun-ve-eksik-kalem-nasil-azalir",
+  "title": "Toptancıda yanlış ürün ve eksik kalem hatası nasıl azalır?",
+  "summary": "Belirsiz ürün adları ve atlanan kontroller sipariş hatasına yol açar; ürün kodunu, miktarı ve tüm satırları doğrulamak bu hataları azaltır.",
+  "topic": "toptanci-siparis",
+  "author": "Orkeflow Ekibi",
+  "publishedAt": "2026-12-01",
+  "body": [
+    {
+      "type": "p",
+      "text": "Toptancılarda yanlış ürün ve eksik kalem hatası, serbest yazılan ürün adları belirsiz kaldığında, benzer ürünler karıştığında veya sipariş satırları doğrulanmadığında oluşur. Hatayı azaltmak için siparişteki ifadeyi doğru ürün koduna bağlayın, depoda ürün ve miktarı doğrulayın, paket kapanmadan önce de hazırlananları onaylı siparişle karşılaştırın. Son kontrolde onaylı siparişteki her satırın pakette karşılığı olup olmadığına bakın. Toplama listesine hiç geçmemiş bir kalemi de bu şekilde fark edebilirsiniz."
+    },
+    {
+      "type": "h2",
+      "id": "serbest-yazilan-urun-adlari-neden-hataya-yol-acar",
+      "text": "Serbest yazılan ürün adları neden hataya yol açar?"
+    },
+    {
+      "type": "p",
+      "text": "Serbest yazılan ürün adları, aynı ürünün farklı biçimlerde yazılmasına ve farklı ürünlerin aynı adla anılmasına yol açabilir. Siparişi hazırlayan kişi için güvenilir karşılık, ürün kartıdır. Ürün kartı, ürünün adını, stok kodunu ve onu benzerlerinden ayıran bilgileri bir arada tutan kayıttır."
+    },
+    {
+      "type": "p",
+      "text": "Örneğin bir bayi mesajına “bir koli büyük poşet” yazabilir. Listenizde farklı ebatlarda büyük poşet varsa bu ifade, hangi ürünün istendiğini göstermez. Ebat belli olsa bile aynı ürün farklı koli içerikleriyle satılıyorsa siparişin hangi ambalaja karşılık geldiğini doğrulamanız gerekir. Bayinin yazdığı ifadeyi saklayın, ancak depoya ebat, ambalaj ve stok kodu belirlenmiş satırı gönderin. Eksik bilgi varsa ürün seçimini depoya bırakmadan bayiye sorun."
+    },
+    {
+      "type": "p",
+      "text": "Kartta hangi alanların bulunacağını, birbirine benzeyen ürünleri karşılaştırarak belirleyin. Bir ürünü ebat, diğerini ağırlık veya model ayırabilir. Ürün adetle de koliyle de satılıyorsa siparişte hangi birimin kullanıldığını gösterin. Koli içi adedi de kartta tutun. Böylece sipariş satırındaki miktarın neyi ifade ettiği, ürünü hazırlayan kişi için açık olur."
+    },
+    {
+      "type": "p",
+      "text": "Yaygın kısaltmaları kullanmaya devam edebilirsiniz. Anlamı doğrulanmış ifadeleri ilgili ürün kartına bağlayın. Bir ifade birden fazla karta uyuyorsa otomatik bir karşılık vermeyin. Logistics dergisinde yayımlanan ürün verisi çalışması, kayıtlar ayrı yerlerde tutulduğunda aynı ürünün farklı veri sürümlerinin oluşabileceğine dikkat çekiyor. Bu nedenle bir ürünün bilgisi değiştiğinde sipariş alan ekibin ve deponun aynı güncel kaydı kullandığını kontrol edin. Bayinin ifadesiyle seçilen kartı yan yana görmek, sonradan bir uyuşmazlık çıktığında neyin istendiğini ve neyin kayda geçtiğini karşılaştırmanızı da sağlar."
+    },
+    {
+      "type": "h2",
+      "id": "benzer-urunlerin-karismasini-nasil-onlersiniz",
+      "text": "Benzer ürünlerin karışmasını nasıl önlersiniz?"
+    },
+    {
+      "type": "p",
+      "text": "Benzer ürünleri ayırmak için stok kodunu doğru ürün çeşidine bağlayın ve ürünün ayırt edici özelliğini toplama listesinde görünür kılın. Stok kodu, işletmenizin bir ürünü kendi stok kayıtlarında tanımak için kullandığı koddur. Setayesh ve çalışma arkadaşlarının sipariş toplama araştırması, görsel ayırt etme güçlüğünü, hafıza yükünü ve yorgunluğu hata kaynakları arasında ele alır."
+    },
+    {
+      "type": "p",
+      "text": "Örneğin aynı marka ve benzer ambalajdaki dar ve geniş bantlar yan yana duruyorsa, ambalaj rengine bakarak seçim yapmak yeterli değildir. Toplama listesinde bant genişliğini ve stok kodunu gösterin. Raf etiketinde de aynı ayrımı görünür yapın. Ambalaj tanıdık görünse bile çalışan, elindeki ürünün kodunu listedeki kodla karşılaştırıp doğru ürünü aldığını doğrulasın. Karışıklık tekrarlanıyorsa ürünlerin raf konumlarını ayırmayı değerlendirin ve değişen konumu kayda geçirin."
+    },
+    {
+      "type": "p",
+      "text": "GS1’in kullandığı GTIN, ticari ürünleri ayırt etmek için kullanılan standart bir tanımlayıcıdır. GS1 Türkiye’nin yaklaşımında beden, ağırlık veya ölçü birimi gibi özellikleri farklı olan ürün çeşitleri ayrı ayrı tanımlanabilir. İşletmenizde kendi stok kodlarınızı kullansanız da pratik kural aynıdır: farklı çeşitlere aynı kodu vermeyin. Bir ürünün üzerindeki kod doğru kartla eşleşmiyorsa, kodu okumak tek başına doğru ürünün seçildiğini göstermez."
+    },
+    {
+      "type": "p",
+      "text": "Üründe barkod yoksa kendi stok kodunuzu taşıyan bir iç etiket kullanabilirsiniz. Barkod, ürün kodunun okutulabilir biçimidir. Barkod olsun ya da olmasın, raftan alınan ürünün koduyla sipariş satırındaki kodu karşılaştırın. Kod okunamıyorsa veya etiket ile ürünün üzerindeki bilgiler çelişiyorsa o satırı doğrulanmış saymayın. Doğru ürünü kimin belirleyeceğini ve düzeltmenin nereye kaydedileceğini önceden kararlaştırın. Böylece benzerlik yüzünden şüpheye düşüldüğünde ekip görünüşe göre karar vermek zorunda kalmaz."
+    },
+    {
+      "type": "h2",
+      "id": "depoda-kontrol-noktalari-nerede-kurulmali",
+      "text": "Depoda kontrol noktaları nerede kurulmalı?"
+    },
+    {
+      "type": "p",
+      "text": "Sevkiyattan önceki kontroller mal kabulde başlar. Gelen ürünü teslim alırken ürün ve miktarı, rafa koyarken ürün ve konumu, siparişi toplarken ürün kodunu ve miktarı doğrulayın. International Journal of Production Research’te yayımlanan depo hataları araştırması, kabuldeki kayıt ve yerleştirme hatalarının daha sonra yanlış toplama olarak görünebileceğini belirtir."
+    },
+    {
+      "type": "p",
+      "text": "Örneğin geniş bant kutusu dar bant için ayrılmış rafa konmuş olsun. Toplama listesinde doğru raf yazsa bile, çalışan sadece raf etiketine bakarsa siparişe yanlış bandı koyabilir. Bu durumda son görülen hata toplamadadır, fakat ilk uyuşmazlık yerleştirme sırasında oluşmuştur. Kutunun üzerindeki ürün kodunu hem yerleştirmede hem toplamada doğrulamak, hatayı farklı aşamalarda fark etmenizi sağlar."
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Mal kabulde, yani depoya gelen ürünleri teslim alırken, ürün kodunu ve gelen miktarı beklenen siparişle karşılaştırın. Fark varsa kayda geçirin.",
+        "Rafa yerleştirirken ürünün kodunu ve bırakıldığı rafın konumunu birlikte kaydedin. Konum değişirse kaydı da değiştirin.",
+        "Toplama sırasında raftan alınan ürünü sipariş satırıyla karşılaştırın. Kodun yanı sıra miktarı ve miktarın adetle mi koliyle mi belirtildiğini doğrulayın.",
+        "Birden fazla sipariş aynı anda hazırlanıyorsa, alınan ürünün doğru siparişin kolisine konduğunu da kontrol edin. Doğru ürünün yanlış koliye konması, ürün kodu doğru olsa bile siparişi hatalı bırakır."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Her kontrol için ekibin neyi neyle karşılaştıracağını ve fark bulduğunda kime bildireceğini belirleyin. Örneğin raftaki konum doğru görünüyor ama ürün kodu tutmuyorsa, satırı tamamlandı olarak işaretlemek yerine uyuşmazlığı kaydedin. Sonradan aynı sorun tekrar ederse toplamada ne olduğunu inceleyin. Ürünün depoya hangi kayıtla kabul edildiğine ve ardından hangi rafa bırakıldığına da bakın. Her aşamada, o adımda değişen bilgiyi doğrulayacak bir kontrol yapın."
+    },
+    {
+      "type": "h2",
+      "id": "paket-kapanmadan-eksik-kalem-nasil-yakalanir",
+      "text": "Paket kapanmadan eksik kalem nasıl yakalanır?"
+    },
+    {
+      "type": "p",
+      "text": "Paket kapanmadan önce hazırlanan ürünleri onaylı siparişle satır satır karşılaştırın. Her satırda ürün kodunu, miktarı ve birimi doğrulayın. Bir kalem, ürün raftan alınmayı unuttuğunuzda ya da onaylı siparişteki satır toplama listesine hiç aktarılmadığında kolide eksik kalır."
+    },
+    {
+      "type": "p",
+      "text": "Örneğin onaylı siparişte koli bandı ve streç film bulunuyor, ancak depoya giden listede yalnızca koli bandı görünüyor. Paketleyen kişi hazırlananları sadece toplama listesiyle karşılaştırırsa koli eksiksiz görünebilir. Onaylı siparişe baktığında streç film satırının karşılığını bulamaz. Streç film kolide olduğu hâlde istenenden azsa sorun farklıdır: satır atlanmamış, miktar eksik hazırlanmıştır. Kayda bu farkı yansıtın, çünkü düzeltilecek adım aynı olmayabilir."
+    },
+    {
+      "type": "p",
+      "text": "Siparişteki ürün bulunmadığında yerine önerilen ürüne ikame denir. İkame varsa hangi ürünün hangi sipariş satırı için onaylandığını kaydedin. Paketleme ekibi, kolide gördüğü farklı ürünün onaylanmış bir değişiklik mi yoksa yanlış toplama mı olduğunu bu kayıttan anlayabilsin. Onay görünmüyorsa o satırı tamamlanmış saymayın. Aynı şekilde kodu okunmayan bir ürünü de benzer göründüğü için doğru kabul etmeyin."
+    },
+    {
+      "type": "p",
+      "text": "Kontrol sırasını onaylı siparişten kolinin içeriğine doğru kurun. Kolide bulunan ürünleri tek tek tanımak, kolide hiç bulunmayan bir satırı aramanın yerini tutmaz. Fark çıktığında kayda hangi satırın eksik kaldığını ve farkın nerede görüldüğünü yazın. Toplama listesinde olmayan satır için siparişin depoya aktarımına, listede olduğu hâlde kolide bulunmayan satır için toplama ve paketleme adımlarına dönün. Bu ayrım, paketi düzeltmenin yanı sıra bir sonraki siparişte hangi kontrolü güçlendireceğinizi de gösterir."
+    },
+    {
+      "type": "h2",
+      "id": "hatalari-azaltmaya-nereden-baslamalisiniz",
+      "text": "Hataları azaltmaya nereden başlamalısınız?"
+    },
+    {
+      "type": "p",
+      "text": "Başlangıç noktanızı, hatanın ilk oluştuğu aşamaya göre seçin: belirsiz ürün adı sipariş alırken, yanlış ürün ya da miktar ise depoda doğrulanmalıdır. Orkeflow’un WhatsApp Sipariş Asistanı, bayinin serbest yazdığı ürünleri toptancının ürün listesiyle eşleştirir. Hangi ürünün kastedildiği belli olmadığında seçenekleri bayiye sorup siparişe girecek ürünü teyit eder. Bu teyit, sipariş kaydındaki belirsizliği gidermeye yöneliktir; depoda doğru ürünün alındığını kontrol etmenin yerini tutmaz."
+    },
+    {
+      "type": "p",
+      "text": "Örneğin bayi “büyük poşet” yazdığında hangi ebatın kastedildiği belli değilse işe ürün kartlarını ve teyit adımını gözden geçirerek başlayın. Onaylı siparişte ebat doğru olduğu hâlde paketten başka ürün çıkıyorsa odağınızı değiştirin. Raf konumunu, ürün etiketini ve toplama sırasında kodun nasıl karşılaştırıldığını inceleyin. Siparişte yer alan bir kalem toplama listesine geçmiyorsa, ürün adını düzeltmekten önce sipariş satırlarının depoya nasıl aktarıldığına bakın."
+    },
+    {
+      "type": "p",
+      "text": "Her hatayı kendi türüyle kaydedin: yanlış ürün, eksik veya fazla miktar, atlanan satır ve onaysız ikame kayıtlarda ayrı ayrı görünsün. Hatanın bulunduğu aşamayla başlayıp ilk oluştuğu aşamayı araştırın. Aynı ürünler tekrar tekrar karışıyorsa kartlarını ve raflarını birlikte inceleyin. Atlanan satırlar öne çıkıyorsa, onaylı sipariş ile depoya giden listeyi karşılaştırın. Bir kontrolü değiştirdiğinizde, sonraki kayıtlarda aynı hata türünün tekrarlanıp tekrarlanmadığına bakın. Başka bir işletmedeki sonucu kendi süreciniz için garanti saymayın."
+    },
+    {
+      "type": "p",
+      "text": "Bir adımı otomatikleştirmeden önce hangi bilginin zorunlu olduğunu, uyuşmazlıkta kimin karar vereceğini ve hangi kayıt tamamlanmadan siparişin ilerlemeyeceğini belirleyin. Böylece belirsizliği çözmekle sorumlu kişi ile ürünü fiziksel olarak doğrulayan kişinin görevi birbirine karışmaz."
+    },
+    {
+      "type": "p",
+      "text": "Siparişten paketlemeye kadar bu kontrolleri işinize uygun bir akışta birleştirmek için Orkeflow’un İş akışı otomasyonu hizmetini inceleyin."
+    }
+  ],
+  "sources": [
+    {
+      "name": "GS1 Türkiye Vakfı İktisadi İşletmesi, GS1 Türkiye Sistem Üyeliği Usul ve Esasları",
+      "url": "https://gs1tr.org/userfiles/files/GS1_Usul_ve_Esaslar_08032026.pdf",
+      "date": "2026-03-08"
+    },
+    {
+      "name": "GS1",
+      "url": "https://www2.gs1.org/standards/id-keys/gtin",
+      "date": "2026"
+    },
+    {
+      "name": "Setayesh ve diğerleri, Determining the source of human-system errors in manual order picking with respect to human factors",
+      "url": "https://econpapers.repec.org/article/taftprsxx/v_3a60_3ay_3a2022_3ai_3a20_3ap_3a6350-6372.htm",
+      "date": "2022"
+    },
+    {
+      "name": "International Journal of Production Research",
+      "url": "https://www.tandfonline.com/doi/pdf/10.1080/00207543.2023.2251060?role=button",
+      "date": "2023-08-28"
+    },
+    {
+      "name": "Logistics / MDPI",
+      "url": "https://www.mdpi.com/2305-6290/8/2/43",
+      "date": "2024-04-12"
+    }
+  ],
+  "related": [
+    "whatsapptan-gelen-siparisler-nasil-duzenli-tutulur",
+    "otomasyondan-once-neyi-netlestirmelisiniz"
+  ],
+  "relatedServices": [
+    "is-akisi-otomasyonu"
+  ],
+  "cover": "/media/blog/toptancida-yanlis-urun-ve-eksik-kalem-nasil-azalir.jpg"
+}
