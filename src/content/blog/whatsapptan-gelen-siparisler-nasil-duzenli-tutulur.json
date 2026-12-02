@@ -5,6 +5,7 @@
   "topic": "toptanci-siparis",
   "author": "Orkeflow Ekibi",
   "publishedAt": "2026-11-24",
+  "updatedAt": "2026-12-02",
   "body": [
     {
       "type": "p",
@@ -138,7 +139,16 @@
     },
     {
       "type": "p",
-      "text": "WhatsApp’tan gelen siparişleri teyitten ortak kayda kadar işinize uygun bir düzene bağlamak için Orkeflow’un İş akışı otomasyonu hizmetini inceleyin."
+      "text": "Bu düzenin nasıl otomatik işlediğini somut bir örnekle görebilirsiniz. Bir bayi kısaltmalarla “3 kl ayç yağ 5lt, 10 kl mak brg, 2 çvl şeker” yazdığında Orkeflow WhatsApp Sipariş Asistanı bu mesajı üç satıra ayırır. Satırları ürün listesindeki Ayçiçek Yağı 5 L, Makarna Burgu 500 g ve Toz Şeker 5 kg ile eşleştirir. Bayiye ürünleri, miktarları ve bayiye özel iskontoyu gösteren tek bir özet gönderir. Bayi onayladığında sipariş SP ile başlayan bir numarayla kaydedilir. Personel kontrolü açıksa kayıt önce “Kontrol bekliyor” durumuna düşer ve ekip onaylamadan hazırlığa geçmez. Yazıda elle kurduğunuz adımlar burada da aynıdır: tek şablon, yazılı teyit, numaralı ortak kayıt ve açık durum."
+    },
+    {
+      "type": "note",
+      "title": "Asistanın emin olmadığı durumlar",
+      "text": "Bayi yalnızca “3 koli makarna” yazarsa ve listede birden fazla makarna varsa asistan tahmin yürütmez. Burgu, fiyonk ve spagetti seçeneklerini numaralı olarak sorar, bayi rakamla seçer. Bayi daha önce en fazla 20 koli aldığı bir üründen 200 koli yazarsa da özetten önce “Doğru mu?” diye sorulur."
+    },
+    {
+      "type": "p",
+      "text": "WhatsApp’tan gelen siparişleri teyitten numaralı kayda kadar bu düzene bağlamak için Orkeflow’un WhatsApp Sipariş Asistanı sayfasını ve iş akışı otomasyonu hizmetini inceleyin."
     }
   ],
   "sources": [
@@ -169,6 +179,7 @@
     }
   ],
   "related": [
+    "toptancida-yanlis-urun-ve-eksik-kalem-nasil-azalir",
     "otomasyondan-once-neyi-netlestirmelisiniz",
     "hangi-isler-otomasyona-uygundur"
   ],

@@ -1,4 +1,8 @@
+import { ArticleList } from "@/components/article-list";
+import { OrderExamples } from "@/components/order-examples";
 import { PageHead } from "@/components/page-head";
+import { orderExamples } from "@/content/siparis-ornekleri";
+import { postsByTopic } from "@/lib/blog/posts";
 import { CtaBand } from "@/components/cta-band";
 import { JsonLd } from "@/components/json-ld";
 import { QuestionBlocks, QuestionIndex } from "@/components/question-blocks";
@@ -29,6 +33,7 @@ const serviceJsonLd = {
 };
 
 export default function OrderAssistantPage() {
+  const articles = postsByTopic("toptanci-siparis");
   return (
     <>
       <JsonLd data={serviceJsonLd} />
@@ -41,6 +46,21 @@ export default function OrderAssistantPage() {
       </PageHead>
 
       <QuestionBlocks blocks={productBlocks} />
+
+      <OrderExamples examples={orderExamples} />
+
+      {articles.length > 0 ? (
+        <section aria-labelledby="ilgili-yazilar" className="section border-t border-rule">
+          <div className="shell">
+            <h2 id="ilgili-yazilar" className="t-h2">
+              Toptancı siparişleri üzerine yazılar
+            </h2>
+            <div className="mt-10">
+              <ArticleList items={articles} headingLevel={3} />
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <CtaBand
         source="siparis-asistani"
