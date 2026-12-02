@@ -73,6 +73,13 @@ export default function AboutPage() {
                   <p className="t-h3">{member.name}</p>
                   <p className="t-label mt-1">{member.role}</p>
                   {member.bio ? <p className="mt-3 text-mute">{member.bio}</p> : null}
+                  {member.linkedin ? (
+                    <p className="mt-3">
+                      <a href={member.linkedin} rel="me noopener" target="_blank" className="link-quiet inline-flex min-h-11 items-center">
+                        LinkedIn profili
+                      </a>
+                    </p>
+                  ) : null}
                 </li>
               ))}
             </ul>

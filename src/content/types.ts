@@ -123,6 +123,8 @@ export type TeamMember = {
   name: string;
   role: string;
   bio?: string;
+  /** Public profile given by the person; feeds the visible link and Person.sameAs. */
+  linkedin?: string;
 };
 
 /** A GEO block: a question heading whose first paragraph answers it directly. */

@@ -54,6 +54,15 @@ export function organizationJsonLd() {
     ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
     ...(siteConfig.contact.phone ? { telephone: siteConfig.contact.phone } : {}),
     ...(sameAs.length ? { sameAs } : {}),
-    ...(founder ? { founder: { "@type": "Person", name: founder.name, jobTitle: founder.role } } : {}),
+    ...(founder
+      ? {
+          founder: {
+            "@type": "Person",
+            name: founder.name,
+            jobTitle: founder.role,
+            ...(founder.linkedin ? { sameAs: [founder.linkedin] } : {}),
+          },
+        }
+      : {}),
   };
 }

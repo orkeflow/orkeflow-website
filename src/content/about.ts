@@ -35,5 +35,7 @@ export const team: TeamMember[] = [
     name: "Seccat Buğra Aygün",
     role: "Kurucu",
     bio: "Orkeflow'u kurdu. İşletmelere yapay zekâ ajanları, iş akışı otomasyonu, sistem entegrasyonları, raporlama, süreç danışmanlığı ve web sitesi hizmeti veriyor. Sistemleri Claude Code ile geliştiriyor. Kurulan her sistemde neyin canlıya çıkacağına kendisi karar veriyor.",
+    // Given by the founder on 2026-12-02 (LinkedIn "İletişim bilgileri"); slug is percent-encoded.
+    linkedin: "https://www.linkedin.com/in/seccat-bu%C4%9Fra-ayg%C3%BCn-79bb543a1",
   },
 ];
