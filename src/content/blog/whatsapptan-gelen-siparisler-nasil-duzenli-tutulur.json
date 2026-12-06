@@ -123,7 +123,7 @@
     },
     {
       "type": "p",
-      "text": "Hangi bilgilerin alınacağı, siparişin ne zaman onaylanmış sayılacağı ve kaydın kime iletileceği belli olduğunda tekrarlanan adımları otomatikleştirmeyi değerlendirin. Otomasyon, bu adımların belirlediğiniz kurallara göre her seferinde elle yapılmadan yürütülmesidir. Orkeflow’un toptancılar için geliştirdiği WhatsApp Sipariş Asistanı, bayinin serbest yazdığı ürünleri toptancının ürün listesiyle eşleştirir. Hangi ürünün kastedildiğinden emin olamadığında seçimi bayiye bırakır ve ona seçenekleri gösterir."
+      "text": "Hangi bilgilerin alınacağı, siparişin ne zaman onaylanmış sayılacağı ve kaydın kime iletileceği belli olduğunda tekrarlanan adımları otomatikleştirmeyi değerlendirin. Otomasyon, bu adımların belirlediğiniz kurallara göre her seferinde elle yapılmadan yürütülmesidir. Orkeflow’un toptancılar için geliştirdiği Tezgah Yazılı Sipariş, siparişi serbest mesaj yerine Telegram'daki düğmelere taşır: bayi ürünü ve miktarı toptancının kendi listesinden seçer, belirsiz ürün adı baştan oluşmaz."
     },
     {
       "type": "p",
@@ -139,16 +139,16 @@
     },
     {
       "type": "p",
-      "text": "Bu düzenin nasıl otomatik işlediğini somut bir örnekle görebilirsiniz. Bir bayi kısaltmalarla “3 kl ayç yağ 5lt, 10 kl mak brg, 2 çvl şeker” yazdığında Orkeflow WhatsApp Sipariş Asistanı bu mesajı üç satıra ayırır. Satırları ürün listesindeki Ayçiçek Yağı 5 L, Makarna Burgu 500 g ve Toz Şeker 5 kg ile eşleştirir. Bayiye ürünleri, miktarları ve bayiye özel iskontoyu gösteren tek bir özet gönderir. Bayi onayladığında sipariş SP ile başlayan bir numarayla kaydedilir. Personel kontrolü açıksa kayıt önce “Kontrol bekliyor” durumuna düşer ve ekip onaylamadan hazırlığa geçmez. Yazıda elle kurduğunuz adımlar burada da aynıdır: tek şablon, yazılı teyit, numaralı ortak kayıt ve açık durum."
+      "text": "Bu düzenin nasıl otomatik işlediğini somut bir örnekle görebilirsiniz. Tezgah Yazılı Sipariş sisteminde bayi Telegram'da işletmenin botunu açar, Yağ grubundan Ayçiçek Yağı 5 L'yi ve 3 koliyi, Makarna grubundan Makarna Burgu 500 g'yi ve 10 koliyi düğmeyle seçer. Bot, ürünleri, miktarları ve bayiye özel iskontoyu gösteren tek bir özet gösterir. Bayi onayladığında sipariş SP ile başlayan bir numarayla kaydedilir. Personel kontrolü açıksa kayıt önce “Kontrol bekliyor” durumuna düşer ve ekip onaylamadan hazırlığa geçmez. Yazıda elle kurduğunuz adımlar burada da aynıdır: tek şablon, yazılı teyit, numaralı ortak kayıt ve açık durum."
     },
     {
       "type": "note",
-      "title": "Asistanın emin olmadığı durumlar",
-      "text": "Bayi yalnızca “3 koli makarna” yazarsa ve listede birden fazla makarna varsa asistan tahmin yürütmez. Burgu, fiyonk ve spagetti seçeneklerini numaralı olarak sorar, bayi rakamla seçer. Bayi daha önce en fazla 20 koli aldığı bir üründen 200 koli yazarsa da özetten önce “Doğru mu?” diye sorulur."
+      "title": "Sistemin sorduğu durumlar",
+      "text": "Bayi stoktakinden fazlasını seçerse sistem siparişi kesmez; stoktaki miktarı ya da tanımlı alternatif ürünü düğmeyle önerir. Bayi daha önce en fazla 20 koli aldığı bir üründen 200 koli seçerse de özetten önce “Doğru mu?” diye sorulur."
     },
     {
       "type": "p",
-      "text": "WhatsApp’tan gelen siparişleri teyitten numaralı kayda kadar bu düzene bağlamak için Orkeflow’un WhatsApp Sipariş Asistanı sayfasını ve iş akışı otomasyonu hizmetini inceleyin."
+      "text": "Siparişleri teyitten numaralı kayda kadar bu düzene bağlamak için Orkeflow’un Tezgah Yazılı Sipariş sayfasını ve iş akışı otomasyonu hizmetini inceleyin."
     }
   ],
   "sources": [

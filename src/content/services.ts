@@ -96,14 +96,14 @@ export const services: Service[] = [
       },
       {
         id: "canli-ornek",
-        question: "Canlıda çalışan bir yapay zekâ ajanı nasıl görünür?",
+        question: "Bir yapay zekâ ajanının ilkeleri gerçek bir üründe nasıl görünür?",
         paragraphs: [
-          "Kendi ürünümüz olan WhatsApp Sipariş Asistanı, toptancılar için canlıda çalışan bir yapay zekâ ajanıdır. Bayilerin WhatsApp'tan serbest yazdığı siparişi okur, ürünü listede bulur, belirsiz kalemi numaralı seçenekle sorar ve onaylanan siparişi numaralı olarak kaydeder.",
-          "Ajan tasarımının üç ilkesi bu üründe açıkça görülür. Birincisi, yapay zekâ yalnızca anlar: ürünü seçmek, fiyat, stok ve onay kuralla yapılır. İkincisi, rakam içeren serbest cevap müşteriye gitmez; asistan fiyat ya da teslim sözü veremez. Üçüncüsü, son kontrol personelde kalır: onaylanan sipariş “Kontrol bekliyor” durumuna düşer, personel düzeltir, onaylar ya da reddeder.",
-          "Ajan tahmin yerine soru sorar. Bir bayi daha önce aldığı en büyük miktarın 3 katından fazlasını yazarsa, sipariş özetinden önce teyit istenir. “Geçen seferki gibi” yazılan bir siparişte bayinin son siparişlerine bakılır ve eklenen ürün, hangi siparişten geldiğini gösteren numarayla görünür.",
-          "Sizin işinizdeki ajan farklı bir talebi okuyacaktır: bir e-posta, bir form ya da bir destek mesajı. Ama bu üç ilke aynı kalır.",
+          "Kendi sipariş ürünümüzün ilk sürümü, bayilerin WhatsApp'tan serbest yazdığı siparişi okuyan bir yapay zekâ ajanıydı. Ajan siparişi okur, ürünü listede bulur, belirsiz kalemi numaralı seçenekle sorar ve onaylanan siparişi numaralı olarak kaydederdi.",
+          "Ajan tasarımının üç ilkesi bu üründe açıkça görülür. Birincisi, yapay zekâ yalnızca anlar: ürünü seçmek, fiyat, stok ve onay kuralla yapılır. İkincisi, rakam içeren serbest cevap müşteriye gitmez; sistem fiyat ya da teslim sözü veremez. Üçüncüsü, son kontrol personelde kalır: onaylanan sipariş “Kontrol bekliyor” durumuna düşer, personel düzeltir, onaylar ya da reddeder.",
+          "Ürünün bugünkü adı Tezgah Yazılı Sipariş. Telegram sürümünde bayi siparişi düğmelerle verir; okunacak serbest metin kalmadığı için yapay zekâyı bu adımdan çıkardık. Bu da bir ajan kararıdır: yapay zekâ, serbest metnin olduğu yerde değer katar. Girdi zaten düzenliyse kural daha ucuz ve daha öngörülebilirdir.",
+          "Sizin işinizdeki ajan farklı bir talebi okuyacaktır: bir e-posta, bir form ya da bir destek mesajı. Ama bu ilkeler aynı kalır.",
         ],
-        link: { href: "/whatsapp-siparis-asistani", label: "WhatsApp Sipariş Asistanı'nın tüm ayrıntıları" },
+        link: { href: "/tezgah-yazili-siparis", label: "Tezgah Yazılı Sipariş'in tüm ayrıntıları" },
       },
     ],
   },
@@ -452,7 +452,7 @@ export const services: Service[] = [
 
 // The contact form's "İlgilendiğiniz hizmet" list; the API and lead e-mails read it too.
 export const serviceOptions: { value: ServiceSlug | "siparis-asistani" | "emin-degilim"; label: string }[] = [
-  { value: "siparis-asistani", label: "WhatsApp Sipariş Asistanı" },
+  { value: "siparis-asistani", label: "Tezgah Yazılı Sipariş" },
   ...services.map((s) => ({ value: s.slug, label: s.name })),
   { value: "emin-degilim", label: "Henüz emin değilim, sizi arayalım" },
 ];

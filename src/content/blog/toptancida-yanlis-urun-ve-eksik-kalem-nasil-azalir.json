@@ -106,7 +106,7 @@
     },
     {
       "type": "p",
-      "text": "Başlangıç noktanızı, hatanın ilk oluştuğu aşamaya göre seçin: belirsiz ürün adı sipariş alırken, yanlış ürün ya da miktar ise depoda doğrulanmalıdır. Orkeflow’un WhatsApp Sipariş Asistanı, bayinin serbest yazdığı ürünleri toptancının ürün listesiyle eşleştirir. Hangi ürünün kastedildiği belli olmadığında seçenekleri bayiye sorup siparişe girecek ürünü teyit eder. Bu teyit, sipariş kaydındaki belirsizliği gidermeye yöneliktir; depoda doğru ürünün alındığını kontrol etmenin yerini tutmaz."
+      "text": "Başlangıç noktanızı, hatanın ilk oluştuğu aşamaya göre seçin: belirsiz ürün adı sipariş alırken, yanlış ürün ya da miktar ise depoda doğrulanmalıdır. Orkeflow’un Tezgah Yazılı Sipariş sisteminde bayi ürünü toptancının kendi listesinden, Telegram'daki düğmelerle seçer; belirsiz ürün adı baştan oluşmaz. Bu seçim, sipariş kaydındaki belirsizliği gidermeye yöneliktir; depoda doğru ürünün alındığını kontrol etmenin yerini tutmaz."
     },
     {
       "type": "p",

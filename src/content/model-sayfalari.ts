@@ -19,11 +19,11 @@ export const claudeBlocks: QuestionBlock[] = [
     id: "nasil-kullaniyoruz",
     question: "Orkeflow Claude'u nasıl kullanıyor?",
     paragraphs: [
-      "Bu web sitesini, WhatsApp Sipariş Asistanı'nı ve kendi iç otomasyonlarımızı Claude Code ile geliştiriyoruz. Claude kodu yazar ve denemeleri çalıştırır; hangi değişikliğin canlıya çıkacağına bir insan karar verir.",
-      "Somut bir örnek: bu sitenin kodunu 400'ün üzerinde otomatik deneme korur ve her değişiklikten önce bu denemeler çalıştırılır. Sipariş asistanının kuralları da (olağan dışı miktar kontrolü, mükerrer sipariş engeli, “geçen seferki” siparişlerin bulunması) otomatik denemelerle korunur. Sipariş asistanında denemeler geçmeden yükleme yapılamaz; bir kural yanlışlıkla bozulursa değişiklik canlıya çıkmadan durur.",
-      "Canlıda çalışan sipariş asistanında bayinin mesajını anlayan model ise OpenAI'nin modelidir. Bunu bilerek ayrı tuttuk: geliştirme aracı ile ürünün içindeki model aynı şirketten olmak zorunda değildir. Her iş için hız, maliyet ve Türkçe metni anlama başarısına bakarak ayrı karar veririz.",
+      "Bu web sitesini, sipariş ürünümüz Tezgah Yazılı Sipariş'i ve kendi iç otomasyonlarımızı Claude Code ile geliştiriyoruz. Claude kodu yazar ve denemeleri çalıştırır; hangi değişikliğin canlıya çıkacağına bir insan karar verir.",
+      "Somut bir örnek: bu sitenin kodunu 400'ün üzerinde otomatik deneme korur ve her değişiklikten önce bu denemeler çalıştırılır. Sipariş ürünümüzün kuralları da (olağan dışı miktar kontrolü, mükerrer sipariş engeli, son siparişin tekrarlanması) otomatik denemelerle korunur. Sipariş ürününde denemeler geçmeden yükleme yapılamaz; bir kural yanlışlıkla bozulursa değişiklik canlıya çıkmadan durur.",
+      "Sipariş ürünümüzün serbest yazılan mesajları okuyan katmanında kullandığımız model ise OpenAI'nin modelidir. Bunu bilerek ayrı tuttuk: geliştirme aracı ile ürünün içindeki model aynı şirketten olmak zorunda değildir. Her iş için hız, maliyet ve Türkçe metni anlama başarısına bakarak ayrı karar veririz.",
     ],
-    link: { href: "/whatsapp-siparis-asistani", label: "WhatsApp Sipariş Asistanı nasıl çalışır?" },
+    link: { href: "/tezgah-yazili-siparis", label: "Tezgah Yazılı Sipariş nasıl çalışır?" },
   },
   {
     id: "claude-mu-chatgpt-mi",
@@ -49,7 +49,7 @@ export const claudeBlocks: QuestionBlock[] = [
     paragraphs: [
       "Evet, ama güvenilirliği kodu kimin yazdığı değil, nasıl denetlendiği belirler. Yapay zekânın yazdığı kod da insanın yazdığı kod gibi hata içerebilir; fark, hatanın canlıya çıkmadan yakalanıp yakalanmadığındadır.",
       "Bizim kurduğumuz sistemlerde üç kural değişmez. Birincisi, her değişiklikten önce otomatik denemeler çalıştırılır. İkincisi, canlıya alma kararı bir insanda kalır; Claude kodu yazar, ama neyin yayına çıkacağına biz karar veririz. Üçüncüsü, şifreler ve erişim anahtarları kodun içine yazılmaz; yalnızca sunucunun güvenli ayarlarında durur.",
-      "Canlıdaki sistem de kendini izler. Sipariş asistanında bir mesaj işlenirken hata çıkarsa sistem çökmez: hata kaydedilir, yöneticiye bildirilir ve panelde görünür. Böylece bir sorun, müşteri şikâyet etmeden önce fark edilir.",
+      "Canlıdaki sistem de kendini izler. Sipariş ürünümüzde bir mesaj işlenirken hata çıkarsa sistem çökmez: hata kaydedilir, yöneticiye bildirilir ve panelde görünür. Böylece bir sorun, müşteri şikâyet etmeden önce fark edilir.",
       "Bir otomasyonun güvenilir olup olmadığını anlamak için şunu sorabilirsiniz: bir değişiklik bozulduğunda bunu ilk kim fark eder? Cevap “müşteri” ise, sistemi kim yazmış olursa olsun eksik vardır.",
     ],
     source: "Kaynak: Anthropic, Claude Code belgeleri (erişim: Kasım 2026).",
@@ -63,16 +63,16 @@ export const openaiBlocks: QuestionBlock[] = [
     paragraphs: [
       "ChatGPT'yi şirket sistemlerine bağlamak, OpenAI'nin modelini bir çalışanın elle kullandığı sohbet ekranından çıkarıp işin kendisinin içine yerleştirmektir. Model arka planda çalışır: WhatsApp'a gelen mesajı, gelen e-postayı ya da bir formu okur ve sonucu doğrudan sizin sisteminize yazar.",
       "Fark basit bir örnekle görülür. Sohbet ekranında bir çalışan müşterinin mesajını kopyalar, ChatGPT'ye yapıştırır, cevabı okur ve sonucu elle bir yere yazar. Entegrasyonda bu kopyala ve yapıştır adımlarının hiçbiri yoktur. Bu, OpenAI'nin işletmeler için sunduğu bağlantı yoluyla (API) yapılır; ücreti sohbet aboneliğinden ayrıdır ve kullandıkça ödenir.",
-      "Canlıda çalışan WhatsApp Sipariş Asistanımız bu şekilde çalışır. Bayi siparişini yazdığında mesaj, ürün listesiyle birlikte OpenAI modeline gider; model hangi ürünün, kaç adet ve hangi birimle istendiğini sabit bir biçimde geri döner. Ürünün listeden seçilmesi, fiyat ve onay ise modele bırakılmaz, kuralla yapılır.",
+      "Sipariş ürünümüzün serbest yazılan siparişleri okuyan katmanı bu şekilde çalışır (Telegram sürümünde bayi düğmelerle seçtiği için bu katman devreye girmez). Bayi siparişini yazdığında mesaj, ürün listesiyle birlikte OpenAI modeline gider; model hangi ürünün, kaç adet ve hangi birimle istendiğini sabit bir biçimde geri döner. Ürünün listeden seçilmesi, fiyat ve onay ise modele bırakılmaz, kuralla yapılır.",
     ],
-    link: { href: "/whatsapp-siparis-asistani", label: "WhatsApp Sipariş Asistanı nasıl çalışır?" },
+    link: { href: "/tezgah-yazili-siparis", label: "Tezgah Yazılı Sipariş nasıl çalışır?" },
   },
   {
     id: "cevap-kontrolu",
     question: "OpenAI entegrasyonunda modelin cevabı nasıl kontrol altında tutulur?",
     paragraphs: [
       "Modelden serbest bir metin değil, önceden belirlenmiş bir şemaya uyan bir cevap istenir ve bu cevap kullanılmadan önce denetlenir. Şemaya uymayan cevap hiç kullanılmaz.",
-      "Sipariş asistanında model her mesaj için aynı alanları doldurur: bayinin yazdığı satır, aranan ürünü tarif eden kelimeler, miktar, birim ve bayinin geçmiş siparişine atıf yapıp yapmadığı. OpenAI'nin katı şema seçeneği açıktır; buna rağmen gelen cevap sistemimizde ikinci kez kontrol edilir. Bir alan eksik ya da yanlış türdeyse cevap reddedilir.",
+      "Bu katmanda model her mesaj için aynı alanları doldurur: bayinin yazdığı satır, aranan ürünü tarif eden kelimeler, miktar, birim ve bayinin geçmiş siparişine atıf yapıp yapmadığı. OpenAI'nin katı şema seçeneği açıktır; buna rağmen gelen cevap sistemimizde ikinci kez kontrol edilir. Bir alan eksik ya da yanlış türdeyse cevap reddedilir.",
       "Model hangi ürünün kastedildiğini tarif eder, ama ürünü listeden kendisi seçmez. Seçim, sizin ürün listeniz ve tanımladığınız eş anlamlılarla kuralla yapılır. Böylece model listede olmayan bir ürün uyduramaz.",
       "Modelin serbest yazdığı cümleler yalnızca sohbet ve konu dışı sorulara cevap olarak kullanılır. Bu cümlelerde bir rakam varsa cevap gönderilmez; fiyat, teslim saati ve indirim yalnızca sizin verinizden gelir.",
     ],
@@ -83,7 +83,7 @@ export const openaiBlocks: QuestionBlock[] = [
     question: "Şirket verisi OpenAI'ye gönderilince ne olur?",
     paragraphs: [
       "OpenAI'nin işletme bağlantısına (API) gönderilen veriler, şirketin kendi politikasına göre varsayılan olarak model eğitiminde kullanılmaz. Bu, sohbet ekranının ücretsiz sürümünden farklı bir kuraldır ve entegrasyonu tercih etmek için önemli bir sebeptir.",
-      "Biz buna iki önlem daha ekliyoruz. Birincisi, yalnızca işin gerektirdiği bilgi gönderilir: sipariş asistanında bu, bayinin mesajı, ürün listesi ve o bayinin siparişine dair gereken bağlamdır. İkincisi, cevabın OpenAI tarafında sonradan erişilmek üzere saklanmaması istenir; bu, her çağrıda açıkça kapatılan bir ayardır.",
+      "Biz buna iki önlem daha ekliyoruz. Birincisi, yalnızca işin gerektirdiği bilgi gönderilir: sipariş ürünümüzde bu, bayinin mesajı, ürün listesi ve o bayinin siparişine dair gereken bağlamdır. İkincisi, cevabın OpenAI tarafında sonradan erişilmek üzere saklanmaması istenir; bu, her çağrıda açıkça kapatılan bir ayardır.",
       "OpenAI, kötüye kullanımı denetlemek için gelen istekleri sınırlı bir süre tutabilir; bu süre ve koşulları şirketin veri politikasında yazılıdır. Çok hassas veriyle çalışan bir işletme için bu politikayı kurulumdan önce birlikte okumayı öneririz.",
       "Erişim anahtarı yalnızca sunucunun güvenli ayarlarında durur; koda, tarayıcıya ya da bir çalışanın bilgisayarına yazılmaz. Anahtar değiştirilmek istendiğinde sistemin geri kalanına dokunmak gerekmez.",
     ],
@@ -94,7 +94,7 @@ export const openaiBlocks: QuestionBlock[] = [
     question: "OpenAI önbelleği entegrasyonun maliyetini nasıl düşürür?",
     paragraphs: [
       "OpenAI, bir çağrının başında daha önce gönderilmiş metnin aynısını görürse o kısmı önbellekten okur ve daha düşük ücretle sayar. Maliyeti düşürmenin en etkili yolu, modele giden bilginin sırasını bu kurala göre dizmektir.",
-      "Sipariş asistanında her çağrı aynı sırayla kurulur: önce hiç değişmeyen talimat, sonra seyrek değişen ürün listesi, en sonda yalnızca o bayiye ve o mesaja özel bilgi. Böylece çağrının büyük kısmı bir önceki çağrıyla aynı başlar ve önbellekten okunabilir. Talimat değiştiğinde önbellek anahtarının sürümü de değiştirilir.",
+      "Sipariş ürünümüzde her çağrı aynı sırayla kurulur: önce hiç değişmeyen talimat, sonra seyrek değişen ürün listesi, en sonda yalnızca o bayiye ve o mesaja özel bilgi. Böylece çağrının büyük kısmı bir önceki çağrıyla aynı başlar ve önbellekten okunabilir. Talimat değiştiğinde önbellek anahtarının sürümü de değiştirilir.",
       "Her çağrıda kaç parça metnin önbellekten okunduğu, toplam süre ve kaçıncı denemede başarılı olunduğu kaydedilir. Böylece önbelleğin tutup tutmadığı tahmin edilmez, ölçülür.",
       "İkinci yöntem modelin işini küçük tutmaktır. Mesajı anlamak için küçük ve hızlı bir model ve düşük düşünme seviyesi yeterlidir; fiyat, stok ve onay gibi işler zaten kuralla yapıldığı için modele yük bindirmez.",
     ],
@@ -105,7 +105,7 @@ export const openaiBlocks: QuestionBlock[] = [
     question: "OpenAI hizmeti çökerse otomasyon durur mu?",
     paragraphs: [
       "Doğru kurulmuş bir entegrasyonda durmaz. Model bir yardımcıdır; işin omurgası kuralla çalışır ve model cevap vermediğinde de çalışmaya devam eder.",
-      "Sipariş asistanında OpenAI'ye yapılan çağrı en fazla 20 saniye bekler. Cevap gelmezse, hizmet yoğunluk ya da sunucu hatası verirse çağrı bir kez daha denenir. İkinci deneme de başarısız olursa mesaj kural tabanlı yoldan okunur: ürün eşleştirme, miktar ve birim okuma, numaralı seçenek sorma ve onay aynen çalışır. Yalnızca “geçen haftaki yağdan” gibi serbest cümleleri anlama yeteneği o mesaj için azalır.",
+      "Sipariş ürünümüzde OpenAI'ye yapılan çağrı en fazla 20 saniye bekler. Cevap gelmezse, hizmet yoğunluk ya da sunucu hatası verirse çağrı bir kez daha denenir. İkinci deneme de başarısız olursa mesaj kural tabanlı yoldan okunur: ürün eşleştirme, miktar ve birim okuma, numaralı seçenek sorma ve onay aynen çalışır. Yalnızca “geçen haftaki yağdan” gibi serbest cümleleri anlama yeteneği o mesaj için azalır.",
       "Her başarısız çağrı kaydedilir, böylece hizmetteki bir sorun fark edilmeden kalmaz. Yapay zekâ katmanı istenirse tek bir ayarla tamamen kapatılabilir; sistem o zaman yalnızca kuralla çalışır. Bir entegrasyon kurarken sorulması gereken soru şudur: model bir saat cevap vermezse müşterim ne görür?",
     ],
   },

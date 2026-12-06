@@ -10,12 +10,12 @@ import { productBlocks } from "@/content/siparis-asistani";
 import { absoluteUrl, siteConfig } from "@/lib/site-config";
 import { pageMetadata } from "@/lib/seo";
 
-const PATH = "/whatsapp-siparis-asistani";
+const PATH = "/tezgah-yazili-siparis";
 const DESCRIPTION =
-  "Bayileriniz WhatsApp'tan nasıl yazıyorsa öyle sipariş verir. Asistan ürünü eşleştirir, stoğu kontrol eder, onaylanan siparişi numaralı kaydeder.";
+  "Bayileriniz Telegram'dan, yazı yazmadan düğmelerle sipariş verir. Stok ve iskonto hesaplanır, onaylanan sipariş numaralı kaydedilir ve size bildirilir.";
 
 export const metadata = pageMetadata({
-  title: "WhatsApp Sipariş Otomasyonu: Toptancılar için Asistan",
+  title: "Telegram Sipariş Botu: Toptancılar için Tezgah Yazılı Sipariş",
   description: DESCRIPTION,
   path: PATH,
 });
@@ -23,8 +23,8 @@ export const metadata = pageMetadata({
 const serviceJsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "WhatsApp Sipariş Asistanı",
-  serviceType: "WhatsApp sipariş otomasyonu",
+  name: "Tezgah Yazılı Sipariş",
+  serviceType: "Telegram sipariş botu",
   description: DESCRIPTION,
   url: absoluteUrl(PATH),
   areaServed: { "@type": "Country", name: "Türkiye" },
@@ -38,9 +38,9 @@ export default function OrderAssistantPage() {
     <>
       <JsonLd data={serviceJsonLd} />
       <PageHead
-        crumbs={[{ name: "WhatsApp Sipariş Asistanı", path: PATH }]}
-        title="WhatsApp Sipariş Asistanı"
-        lead="Bayileriniz WhatsApp'tan nasıl yazıyorsa öyle sipariş verir. Asistan mesajı okur, ürünü listenizde bulur, stoğu ve iskontoyu hesaplar; bayi onayladığında sipariş numaralı olarak panelinize düşer."
+        crumbs={[{ name: "Tezgah Yazılı Sipariş", path: PATH }]}
+        title="Tezgah Yazılı Sipariş"
+        lead="Bayileriniz siparişi işletmenizin kendi Telegram botundan, yazı yazmadan düğmelerle verir: önce grup, sonra ürün ve miktar. Stok ve iskonto hesaplanır; bayi onayladığında sipariş numaralı olarak panelinize düşer, size düğmeli bildirim gelir."
       >
         <QuestionIndex blocks={productBlocks} />
       </PageHead>
@@ -65,8 +65,8 @@ export default function OrderAssistantPage() {
       <CtaBand
         source="siparis-asistani"
         service="siparis-asistani"
-        title="Siparişlerinizi WhatsApp'tan almaya devam edin, yazma işini asistana bırakın."
-        text="Formda WhatsApp Sipariş Asistanı seçili gelir. Asistanın sizin işinize uyup uymadığını ilk görüşmede birlikte görelim."
+        title="Bayileriniz yazmadan sipariş versin, siz tek düğmeyle onaylayın."
+        text="Formda Tezgah Yazılı Sipariş seçili gelir. Sistemin sizin işinize uyup uymadığını ilk görüşmede birlikte görelim."
         secondary={{ href: "/hizmetler/yapay-zeka-ajanlari", label: "Yapay zekâ ajanları" }}
       />
     </>

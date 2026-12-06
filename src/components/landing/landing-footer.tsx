@@ -82,7 +82,7 @@ export function LandingFooter() {
               Hizmetlerimiz
             </h4>
             <ul className="space-y-0.5 text-sm">
-              {[{ href: "/whatsapp-siparis-asistani", label: "WhatsApp Sipariş Asistanı" }, ...footerServiceLinks].map((link) => (
+              {[{ href: "/tezgah-yazili-siparis", label: "Tezgah Yazılı Sipariş" }, ...footerServiceLinks].map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="inline-block py-1.5 hover:text-[#E6531D] transition-colors">
                     {link.label}

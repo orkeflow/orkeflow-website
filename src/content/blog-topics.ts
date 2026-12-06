@@ -16,7 +16,7 @@ export const topicIntros: Record<BlogTopic, { question: string; paragraphs: stri
     paragraphs: [
       "Bu başlık altındaki yazılar, siparişlerini WhatsApp, telefon ya da e-postayla alan toptancıların ve bayileriyle çalışan işletmelerin karşılaştığı sorunları ele alır: dağınık gelen siparişler, yanlış yazılan ürün adları ve adetler, stok ve sevkiyat bilgisini müşteriye zamanında iletmek.",
       "Yazılar, siparişi alan kişinin işini kolaylaştıran ve hatayı azaltan pratik adımlara odaklanır. Sipariş anında hangi bilginin mutlaka sorulması gerektiği, siparişin kim tarafından ve hangi noktada onaylandığı gibi konular, herhangi bir yazılım seçiminden önce netleşmesi gereken sorulardır. Her yazının sonunda başvurulan kaynaklar listelenir.",
-      "Bu yazıların arkasında kendi ürünümüz WhatsApp Sipariş Asistanı'nı geliştirirken karşılaştığımız sorular var. Serbest yazılan ürün adlarını, “geçen seferki gibi” diye verilen siparişleri ve bir bayinin her zamankinden çok yüksek yazdığı miktarları ayrı ayrı ele almak zorunda kaldık. Yazılarda bu deneyimden çıkan ve herhangi bir toptancının kendi sürecine uygulayabileceği kontrol noktalarını paylaşıyoruz.",
+      "Bu yazıların arkasında kendi sipariş ürünümüzü (bugünkü adıyla Tezgah Yazılı Sipariş) geliştirirken karşılaştığımız sorular var. Serbest yazılan ürün adlarını, “geçen seferki gibi” diye verilen siparişleri ve bir bayinin her zamankinden çok yüksek yazdığı miktarları ayrı ayrı ele almak zorunda kaldık. Yazılarda bu deneyimden çıkan ve herhangi bir toptancının kendi sürecine uygulayabileceği kontrol noktalarını paylaşıyoruz.",
     ],
   },
   otomasyon: {
@@ -37,7 +37,7 @@ export const topicIntros: Record<BlogTopic, { question: string; paragraphs: stri
 
 // Guide page each topic's articles link to, so every new post strengthens a target page.
 export const topicGuides: Partial<Record<BlogTopic, { href: string; label: string }>> = {
-  "toptanci-siparis": { href: "/whatsapp-siparis-asistani", label: "WhatsApp Sipariş Asistanı" },
+  "toptanci-siparis": { href: "/tezgah-yazili-siparis", label: "Tezgah Yazılı Sipariş" },
   "yapay-zeka": { href: "/isletmeler-icin-yapay-zeka", label: "İşletmeler için yapay zekâ" },
 };
 

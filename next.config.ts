@@ -28,6 +28,8 @@ const nextConfig: NextConfig = {
       // "Kaynaklar" became the blog on 2026-11-20; keep old links and rankings.
       { source: "/kaynaklar", destination: "/blog", permanent: true },
       { source: "/kaynaklar/:slug", destination: "/blog/:slug", permanent: true },
+      // 2026-12-07: the order product moved from WhatsApp to Telegram and was renamed; keep old links and rankings.
+      { source: "/whatsapp-siparis-asistani", destination: "/tezgah-yazili-siparis", permanent: true },
     ];
   },
   async headers() {

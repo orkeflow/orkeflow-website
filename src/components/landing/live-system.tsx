@@ -15,16 +15,16 @@ export function LiveSystem() {
               </span>
               Şu an canlıda
             </span>
-            <h2 className="mt-3 font-semibold text-xl md:text-2xl text-[#111111]">WhatsApp Sipariş Asistanı</h2>
+            <h2 className="mt-3 font-semibold text-xl md:text-2xl text-[#111111]">Tezgah Yazılı Sipariş</h2>
             <p className="mt-2 text-sm md:text-base leading-relaxed text-[#111111]/70">
-              Bayilerin WhatsApp&apos;tan yazdığı siparişi anlar, stoğu kontrol eder, panele düşürür.
+              Bayileriniz Telegram&apos;dan yazı yazmadan, düğmelerle sipariş verir; stok kontrol edilir, sipariş panele düşer.
             </p>
-            <a href="/whatsapp-siparis-asistani" className="mt-3 inline-block py-1.5 font-semibold text-sm text-[#E6531D] hover:underline">
+            <a href="/tezgah-yazili-siparis" className="mt-3 inline-block py-1.5 font-semibold text-sm text-[#E6531D] hover:underline">
               Nasıl çalıştığını görün <span aria-hidden="true">→</span>
             </a>
           </div>
           <div className="md:w-72 md:shrink-0 [&_.mini-flow]:mb-0">
-            <MiniFlow stops={["Mesaj", "Sipariş", "Panel"]} />
+            <MiniFlow stops={["Düğme", "Sipariş", "Panel"]} />
           </div>
         </Reveal>
 

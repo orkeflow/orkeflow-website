@@ -75,7 +75,7 @@ describe("POST /api/lead", () => {
 
 describe("serviceOptions", () => {
   it("lists the order assistant first and the not-sure option last", () => {
-    expect(serviceOptions[0]).toEqual({ value: "siparis-asistani", label: "WhatsApp Sipariş Asistanı" });
+    expect(serviceOptions[0]).toEqual({ value: "siparis-asistani", label: "Tezgah Yazılı Sipariş" });
     expect(serviceOptions.at(-1)?.value).toBe("emin-degilim");
     expect(serviceOptions).toHaveLength(8);
   });

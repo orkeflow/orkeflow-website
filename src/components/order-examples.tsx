@@ -1,8 +1,8 @@
 import type { ChatLine, OrderExample } from "@/content/siparis-ornekleri";
 
 const who: Record<ChatLine["from"], string> = {
-  bayi: "Bayi",
-  asistan: "Asistan",
+  bayi: "Bayi düğmeye dokunur",
+  asistan: "Bot",
   toptanci: "Size gelen bildirim",
 };
 
@@ -13,12 +13,12 @@ export function OrderExamples({ examples }: { examples: OrderExample[] }) {
       <div className="shell grid gap-8 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-5">
           <h2 id="ornek-konusmalar-baslik" className="t-h2">
-            Asistanla bir sipariş konuşması neye benzer?
+            Botla bir sipariş neye benzer?
           </h2>
           <div className="prose-flow mt-6 [&>*]:max-w-[68ch]">
             <p>
-              Aşağıdaki üç konuşmada asistanın cevapları birebir sistemin kendi çıktısıdır. Bayi mesajı yazar, asistan
-              ürünü listeden bulur, emin olmadığı yerde sorar ve özeti onaya sunar.
+              Aşağıdaki üç konuşmada botun ekranları ve düğmeleri birebir sistemin kendi çıktısıdır. Bayi hiç yazı
+              yazmaz: her satırda dokunduğu düğme görünür.
             </p>
             <p className="text-[0.9rem] text-mute">
               Bayi adları, ürünler ve fiyatlar deneme listesinden alınmıştır; gerçek bir müşteriye ait değildir.
@@ -42,6 +42,15 @@ export function OrderExamples({ examples }: { examples: OrderExample[] }) {
                   >
                     <p className="t-label">{who[line.from]}</p>
                     <p className="mt-1 whitespace-pre-line text-[0.95rem] text-ink">{line.text}</p>
+                    {line.buttons && line.buttons.length > 0 ? (
+                      <ul aria-label="Düğmeler" className="mt-3 flex flex-wrap gap-1.5">
+                        {line.buttons.map((button) => (
+                          <li key={button} className="rounded-[6px] border border-rule bg-surface px-2 py-1 text-[0.8rem] text-soft">
+                            {button}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
                   </li>
                 ))}
               </ol>
