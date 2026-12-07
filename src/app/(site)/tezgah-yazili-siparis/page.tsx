@@ -15,7 +15,7 @@ const DESCRIPTION =
   "Bayileriniz Telegram'dan, yazı yazmadan düğmelerle sipariş verir. Stok ve iskonto hesaplanır, onaylanan sipariş numaralı kaydedilir ve size bildirilir.";
 
 export const metadata = pageMetadata({
-  title: "Telegram Sipariş Botu: Toptancılar için Tezgah Yazılı Sipariş",
+  title: "Toptancı Telegram Sipariş Botu: Tezgah Yazılı Sipariş",
   description: DESCRIPTION,
   path: PATH,
 });
