@@ -1,0 +1,168 @@
+{
+  "slug": "bayi-siparisi-telegramdan-nasil-alinir",
+  "title": "Bayi siparişi Telegram'dan nasıl alınır?",
+  "summary": "Bayi, Telegram'da işletmenizin adını taşıyan botta ürün grubunu, ürünü ve miktarı düğmelerle seçer; siparişi onayladığında size anında bildirim gelir.",
+  "topic": "toptanci-siparis",
+  "author": "Orkeflow Ekibi",
+  "publishedAt": "2026-12-08",
+  "body": [
+    {
+      "type": "p",
+      "text": "Bayi siparişi, Telegram'da işletmenizin adını taşıyan bir botla alınır, yani bayi siparişini sohbet içinde adım adım yönlendiren bir hesap üzerinden verir. Bayi ürün grubunu, ürünü ve miktarı düğmelerle seçer, sepetini kontrol edip onaylar. Bot sipariş sisteminize bağlandığında, onaylanan sipariş numarasıyla kaydedilir ve size Telegram'dan anında bildirilir."
+    },
+    {
+      "type": "h2",
+      "id": "isletmenize-ait-telegram-botu-nasil-kurulur",
+      "text": "İşletmenize ait Telegram botu nasıl kurulur?"
+    },
+    {
+      "type": "p",
+      "text": "Telegram'da önce bir bot hesabı açılır, ardından bu hesap ürün listenizi okuyan ve siparişleri kaydeden sisteme bağlanır. Telegram'ın botlar için hazırladığı sık sorulan sorular sayfasına göre hesabı BotFather, yani Telegram'ın bot hesaplarını oluşturmak ve yönetmek için kullandığı bot üzerinden açarsınız. Orkeflow'un Tezgah Yazılı Sipariş çözümünde her işletmenin kendi botu olur ve bot işletmenin adını taşır."
+    },
+    {
+      "type": "p",
+      "text": "Örneğin bir bayi sizi arayıp siparişini söyledikten sonra eksik kalemleri ayrı bir mesajla gönderiyorsa, siparişi işletmenizin adını taşıyan botta başlatmasını isteyebilirsiniz. Bayi bu sohbeti açar ve siparişi listeden oluşturur. Sipariş kaydı bayinin kontrol edip onayladığı sepetten oluşur. Kaydı oluşturmak için telefonu kapattıktan sonra aldığınız nota ya da bayinin sonradan gönderdiği mesaja dönmeniz gerekmez."
+    },
+    {
+      "type": "p",
+      "text": "Hesabı açtıktan sonra botu sipariş alacak şekilde kurmanız gerekir. Telegram'ın açıklamasına göre çalışan bir bot geliştirmek programlama bilgisi gerektirir. Ürünleri gösterecek, bayiyi hesabıyla veya şubesiyle eşleştirecek ve onaylanan siparişi iletecek adımları ayrıca kurmanız gerekir. Kuruluma başlamadan önce siparişin hangi bayi hesabına yazılacağını ve bildirimi kimin alacağını belirleyin. Aynı bayinin farklı şubeleri varsa, örneğin siparişi veren kişinin hangi şube adına işlem yapacağını nasıl seçeceğini netleştirin. Bu karar botun adından ayrıdır: adı bayiye kiminle işlem yaptığını gösterir, şube eşleştirmesi ise size gelen kaydın nereye ait olduğunu belirler. Kurulumu denerken, örneğin bayi merkez şubesi adına sipariş verdiğinde kaydın o şubeye yazıldığını kontrol edin."
+    },
+    {
+      "type": "h2",
+      "id": "bayi-urun-grubunu-urunu-ve-miktari-nasil-secer",
+      "text": "Bayi ürün grubunu, ürünü ve miktarı nasıl seçer?"
+    },
+    {
+      "type": "p",
+      "text": "Bayi önce ürün grubuna, sonra ürüne, ardından miktara dokunur. Orkeflow'un kurduğu akışta gruplar ve ürünler toptancının kendi listesinden gelir, bayi de hazır miktarlardan veya ekrandaki rakam tuşlarından seçim yapar. Telegram'ın bot özellikleri belgesinde anlatılan satır içi düğmeler sayesinde bayi, her seçimi sohbete ayrı bir mesaj olarak yazmadan ilerler."
+    },
+    {
+      "type": "p",
+      "text": "Örneğin ambalaj malzemesi alan bir bayi, önce ambalaj grubunu açar, ardından almak istediği karton bardak çeşidini seçer. Hazır miktarlardan biri ihtiyacına uyuyorsa ona dokunur, uymuyorsa ekrandaki tuşlarla istediği miktarı girer. Telefonda yalnızca “bardak” dediğinde hangi çeşidin kastedildiğini sormanız gerekebilir. Bayi botta istediği çeşide dokunduğunda sistem o ürünü doğrudan liste üzerinden kayda geçirir. Böylece sistemin bayinin serbestçe yazdığı bir ürün adından hangi çeşidi istediğini çıkarması gerekmez."
+    },
+    {
+      "type": "p",
+      "text": "Düğmeler ürün listesini sadece olduğu gibi gösterir. Bu nedenle benzer ürünleri bayinin ayırt edebileceği adlarla listeleyin ve miktarın neyi ifade ettiğini ürünle birlikte belirtin. Bayi koliyi seçtiğini düşünürken siz adedi esas alıyorsanız, ürün doğru olsa da miktar beklentiniz farklı olur. Ürün gruplarını hazırlarken de bayinin ürünü nerede arayacağını düşünün. Sizin listenizde farklı adla duran bir grup, bayi için açık olmayabilir. Son olarak, listedeki ürün seçeneklerini kimin güncel tutacağını belirleyin. Bayi yalnızca listede bulunan ürünü seçebildiği için, yeni bir ürünün siparişe açılması önce listeye eklenmesine bağlıdır."
+    },
+    {
+      "type": "h2",
+      "id": "bayi-siparisini-onaylamadan-once-neyi-kontrol-eder",
+      "text": "Bayi siparişini onaylamadan önce neyi kontrol eder?"
+    },
+    {
+      "type": "p",
+      "text": "Bayi sepetinde seçtiği ürünleri ve miktarları görür, istemediği kalemi çıkarır ve sipariş özetini kontrol eder. Orkeflow'un akışında bu özet stok ve iskonto, yani indirim bilgisi hesaba katılarak hazırlanır. Sipariş, bayi “Onayla” düğmesine bastığında numarasıyla kaydedilir."
+    },
+    {
+      "type": "p",
+      "text": "Örneğin bayi karton bardakla birlikte kapağı da seçmiş, ama elinde yeterince kapak olduğunu son anda hatırlamış olabilir. Kapağı sepetten çıkarıp kalan siparişi gözden geçirebilir. Bardak için istediği miktar stokta yoksa, sistem stoktaki miktarı veya sizin önceden belirlediğiniz alternatif ürünü düğmeyle önerir. Bayi öneriyi gördükten sonra hangi ürünü ve miktarı onaylayacağına kendisi karar verir. Örneğin elindeki kapak önerilen bardağa uymuyorsa, ürünü değiştirmek yerine stokta kalan miktarla siparişi tamamlamayı seçebilir."
+    },
+    {
+      "type": "p",
+      "text": "Normalden çok yüksek bir miktar seçildiğinde Orkeflow'un akışı önce bayiye seçimini teyit ettirir. Ayrıca aynı siparişin yeniden kaydedilmesini engeller. Bunlar ayrı kontrollerdir: teyit, seçilen miktarın gerçekten istendiğini sormak içindir; tekrar kaydını önlemek ise aynı siparişin yeniden işleme girmemesi içindir. Son siparişi düğmeyle tekrarlama başka bir işlemdir. Bayi bu seçeneği önceki siparişini yeniden vermek istediğinde kullanabilir."
+    },
+    {
+      "type": "p",
+      "text": "Özet adımını tasarlarken bayinin hangi durumda karar vermesi gerektiğini belirleyin. Stok yetmiyorsa hangi ürünün önerilebileceğine siz karar verirsiniz. Sistem sepet özetini hazırlarken stok ve iskonto bilgisini sizin listenizden alır. Bayi sepeti onayladığında sipariş kayda girer; siparişi teslim etmek üzere kabul edip etmeyeceğinize siz ayrıca karar verirsiniz."
+    },
+    {
+      "type": "h2",
+      "id": "onaylanan-siparis-toptanciya-nasil-aninda-ulasir",
+      "text": "Onaylanan sipariş toptancıya nasıl anında ulaşır?"
+    },
+    {
+      "type": "p",
+      "text": "Bayi siparişi onayladığında, botun bağlı olduğu sistem kaydı oluşturur ve bildirimi belirlediğiniz yere gönderir. Orkeflow'un akışında onaylanan sipariş toptancıya Telegram'dan anında bildirilir. Toptancı, bildirimdeki düğmelerle siparişi kabul edebilir veya gerekçesiyle reddedebilir; son karar insanda kalır."
+    },
+    {
+      "type": "p",
+      "text": "Örneğin bir bayi siparişini bitirdiğinde onaylanan siparişin bildirimini alırsınız. Bayinin son olarak hangi miktarı istediğini öğrenmek için ayrı bir sohbet açıp son mesajını aramanız gerekmez. Sipariş koşullarınıza uyuyorsa bildirim üzerinden onay verirsiniz. Karşılayamayacağınız bir durum varsa ret nedenini belirtirsiniz. Bayinin onayı siparişin kayda girmesini, sizin onayınız ise işletmenizin siparişi kabul etmesini sağlar."
+    },
+    {
+      "type": "p",
+      "text": "Telegram'ın botlar için hazırladığı sık sorulan sorular sayfası, botta gerçekleşen işlemlerin bağlı sisteme nasıl aktarılabildiğini açıklar. Siparişin sizin sipariş ekranınıza ulaşması için botla sipariş sisteminiz arasındaki aktarımı kurmanız gerekir. Bayi düğmeye bastığında ne yapılacağı ve bildirimin nereye gideceği kurulumda tanımlanır. Bildirimi alan kişiyle siparişi kabul edecek kişinin aynı olup olmayacağını da o aşamada belirleyin. Kurulumda bildirimin gideceği yeri seçerken siparişi kimin inceleyip karara bağlayacağını esas alın; gelen mesajı başka bir yere kopyalamak tek başına yeterli olmaz."
+    },
+    {
+      "type": "p",
+      "text": "Anlık bildirimle gelen siparişe karar verirsiniz. Gün sonu özetinde ise günün siparişlerini bir arada görüp hepsini topluca gözden geçirebilirsiniz. Orkeflow'un akışında gün sonu özetini Telegram'dan, e-postadan veya her iki kanaldan almayı seçebilirsiniz."
+    },
+    {
+      "type": "h2",
+      "id": "bot-mevcut-stok-veya-siparis-programina-baglanabilir-mi",
+      "text": "Bot mevcut stok veya sipariş programına bağlanabilir mi?"
+    },
+    {
+      "type": "p",
+      "text": "Evet, kullandığınız program gerekli bilgilerin alınmasına veya sipariş kaydının gönderilmesine izin veriyorsa bot bu programa bağlanabilir. Ürün ve stok bilgisini okumakla programa yeni sipariş yazmak farklı işlemlerdir. Bu yüzden hangi bilginin nereden alınacağını ve onaylanan siparişin nereye yazılacağını ayrı ayrı belirleyin."
+    },
+    {
+      "type": "p",
+      "text": "Örneğin depo ekibiniz stok miktarını mevcut programda güncelliyorsa, önce botun bu bilgiyi nereden ve nasıl alacağını netleştirin. Siparişleri de aynı programda yürütmek istiyorsanız, onaylanan siparişin orada kayıt olarak açılması için ayrıca bağlantı kurulması gerekir. Telegram bildirimi botun size haber vermesini sağlar; kullandığınız programda sipariş açabilmesi, o programa kayıt gönderebilen bir bağlantıya bağlıdır."
+    },
+    {
+      "type": "p",
+      "text": "İş akışı otomasyonu, tekrar eden adımların ve araçlar arasındaki elle aktarımların sizin belirlediğiniz kurallarla yürütülmesidir. Bu sipariş akışında işe, elle tekrar etmek istemediğiniz adımı belirleyerek başlayın. Önceliğiniz dağınık siparişleri toplamaksa bayinin seçimini kayda almak ve yetkiliye bildirmek yeterli olabilir. Siparişi mevcut programa bir daha elle girmek istemiyorsanız o programa doğrudan kayıt gönderip gönderemeyeceğinizi kontrol edin."
+    },
+    {
+      "type": "p",
+      "text": "Orkeflow'da siparişleri, ürünleri ve bayileri aynı yönetim ekranından görebilirsiniz. Mevcut programınıza da bağlantı istiyorsanız, hangi listenin esas alınacağını baştan kararlaştırın. Örneğin stok bilgisi başka bir yerde güncelleniyorsa, önce botun bayiye göstereceği miktarı belirlemek için o bilgiyi ne zaman aldığını kontrol edin. Kurulumda ürün listesinden seçim yapmayı, siparişin kaydedilmesini ve bildirimin doğru kişiye gitmesini birlikte deneyin. Bağlantı kurulacaksa kaydın mevcut programda da oluştuğunu kontrol edin."
+    },
+    {
+      "type": "h2",
+      "id": "bayi-siparisi-alirken-hangi-kisisel-veriler-istenmeli",
+      "text": "Bayi siparişi alırken hangi kişisel veriler istenmeli?"
+    },
+    {
+      "type": "p",
+      "text": "Siparişi doğru bayi hesabıyla eşleştirmek ve işlemek için gerekli bilgilerle sınırlı kalın. Kişisel Verileri Koruma Kurumunun açıkladığı ilkelere göre, kişisel veriler belirli, açık ve meşru amaçlarla işlenmeli, amaçla bağlantılı ve ölçülü tutulmalı, gerektiği süre kadar saklanmalıdır. Bayiye hangi kişisel veriyi ne için kullandığınızı açıklayın."
+    },
+    {
+      "type": "p",
+      "text": "Örneğin bir bayinin siparişini mevcut hesabı ve şubesiyle eşleştirebiliyorsanız, her siparişte aynı kişiden iletişim bilgilerini yeniden istemenizin gerekli olup olmadığını değerlendirin. Siparişi teslim alan ekibin ihtiyacı ile siparişi kabul eden yetkilinin ihtiyacı da aynı olmayabilir. Telegram bildirimine hangi bilgilerin gireceğini belirlerken bildirimi kimin göreceğini ve karar vermek için neyi bilmesi gerektiğini düşünün."
+    },
+    {
+      "type": "p",
+      "text": "Telegram'ın gizlilik politikasına göre, botla etkileşime geçtiğinizde botun geliştiricisine mesajınız ve herkese açık hesap bilgileriniz iletilebilir. Bot bir Telegram grubuna eklenirse erişim ayarına bağlı olarak grup mesajlarını da görebilir. Ürün grubu seçtirmekle botu bir sohbet grubuna eklemek farklı işlemlerdir. Ürün grubu, bayinin listede gördüğü bir kategoridir ve bunu göstermek için botu bayi sohbet grubuna eklemeniz gerekmez."
+    },
+    {
+      "type": "p",
+      "text": "Botu kullanıma açmadan önce istediğiniz her kişisel bilgi için ne işe yaradığını, kimlerin göreceğini ve ne kadar süre saklanması gerektiğini belirleyin. Bayi veya şube eşleştirmesinde kullanmadığınız ve siparişin işlenmesi için gerekmeyen bilgileri sırf ileride işe yarayabilir diye istemeyin."
+    },
+    {
+      "type": "p",
+      "text": "Bu sipariş akışının işletmenize nasıl uyarlanabileceğini görmek için Orkeflow'un Tezgah Yazılı Sipariş sayfasını inceleyin."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Telegram, Bots FAQ",
+      "url": "https://core.telegram.org/bots/faq",
+      "date": "2026-10-30"
+    },
+    {
+      "name": "Telegram, Telegram Bot Features",
+      "url": "https://core.telegram.org/bots/features.md",
+      "date": "2026-10-15"
+    },
+    {
+      "name": "Telegram, Telegram Privacy Policy",
+      "url": "https://telegram.org/privacy?setln=kk",
+      "date": "2026-08-21"
+    },
+    {
+      "name": "KVKK, 100 Soruda Kişisel Verilerin Korunması Kanunu",
+      "url": "https://www.kvkk.gov.tr/SharedFolderServer/CMSFiles/f906cf38-c5be-40a8-a46b-0fa8958bd59d.pdf",
+      "date": "2018-04"
+    }
+  ],
+  "related": [
+    "toptancida-yanlis-urun-ve-eksik-kalem-nasil-azalir",
+    "whatsapptan-gelen-siparisler-nasil-duzenli-tutulur",
+    "otomasyondan-once-neyi-netlestirmelisiniz"
+  ],
+  "relatedServices": [
+    "is-akisi-otomasyonu",
+    "entegrasyonlar"
+  ],
+  "cover": "/media/blog/bayi-siparisi-telegramdan-nasil-alinir.jpg"
+}
