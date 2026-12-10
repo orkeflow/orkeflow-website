@@ -1,0 +1,149 @@
+{
+  "slug": "yilbasi-oncesi-bayi-siparisleri-karismadan-nasil-toplanir",
+  "title": "Yılbaşı öncesi bayi siparişleri karışmadan nasıl toplanır?",
+  "summary": "Yılbaşı öncesi bayi taleplerini ortak listede toplayın, ayrılan stoğu düşüp miktarı kontrol edin, son onayı ekibinize bırakıp günü özetle kapatın.",
+  "topic": "toptanci-siparis",
+  "author": "Orkeflow Ekibi",
+  "publishedAt": "2026-12-10",
+  "body": [
+    {
+      "type": "p",
+      "text": "Yılbaşı öncesi bayi siparişlerini karışmadan toplamak için tüm talepleri numaralı sipariş kayıtlarında birleştirin, karşılanabilir stoğu kontrol edin ve sevkiyat öncesi son onayı yetkili bir çalışana bırakın. Tekrar geldiğinden şüphelendiğiniz talepleri mevcut kayıtla karşılaştırın. Gün sonunda siparişleri satış kayıtlarıyla karşılaştırıp açık kalan işleri sorumlularıyla birlikte belirleyin."
+    },
+    {
+      "type": "h2",
+      "id": "farkli-kanallardan-gelen-siparisler-nerede-toplanmali",
+      "text": "Farklı kanallardan gelen siparişler nerede toplanmalı?"
+    },
+    {
+      "type": "p",
+      "text": "Telefonla, mesajla veya e-postayla gelen her talebi satış ve depo ekiplerinin bakabildiği ortak bir sipariş listesine alın. Her kayıtta sipariş numarası, bayi adı, ürün, miktar ve siparişin durumu yer alsın. Talebin hangi kanaldan geldiğini de kayda yazın. Örneğin bayi mesajla ürün listesini gönderip miktarları e-postayla bildirirse çalışan, e-postadaki miktarları ilgili ürün satırlarına işler ve hangi bilgiyi nereden aldığını kayda ekler. Bayi daha sonra listedeki bir ürünü sorduğunda başka bir çalışan sipariş numarasından kaydı açabilir ve gerekirse ilgili yazışmaya dönebilir."
+    },
+    {
+      "type": "p",
+      "text": "Örneğin bir bayi sabah telefonla koli siparişi verir, öğleden sonra aynı ürünün miktarını değiştirmek için e-posta gönderir. Satış ekibi bayinin hangi siparişi kastettiğini doğrular ve mevcut kaydı günceller. Depo, hazırlığa başlamadan önce güncel miktarı aynı kayıttan görür. Hazırlık başlamışsa satış ekibi değişikliği depoya da bildirir ve hangi miktarın hazırlanacağını birlikte netleştirir."
+    },
+    {
+      "type": "p",
+      "text": "Kayıt sorumluluğunu siparişin geldiği anda belirleyin. Telefona bakan çalışan talebi görüşme sırasında kayda alabilir. Ortak e-posta kutusuna düşen talepleri ise o gün kutuyu takip eden çalışan işleyebilir. Ürün adı belirsizse toptancının ürün listesinden ilgili seçenekleri bayiye gösterip hangisini istediğini sorun. Bayinin kullandığı ifade ile depodaki ürün adı farklıysa doğrulanan ürün kodunu ortak kayda ekleyin."
+    },
+    {
+      "type": "p",
+      "text": "Listeyi açan çalışan, siparişin stok kontrolünde mi, onay bekliyor mu, yoksa hazırlıkta mı olduğunu görebilsin. İlk kayıt sırasında ürün veya miktar eksikse hangi bilginin beklendiğini yazın. Bu ayrım, vardiya değiştiğinde yeni çalışanın bayiye hangi soruyla döneceğini ve deponun hangi siparişi hazırlamaya başlayabileceğini gösterir. Örneğin koli içeriği farklı ambalaj seçenekleri varsa bayinin hangi ambalajı istediğini ve bildirdiği miktarın koliye mi, tekil ürüne mi karşılık geldiğini teyit edin. Bayi yanıt verdiğinde doğrulanan ambalajı ve sipariş birimini ürün satırına ekleyin. Görüşmeyi devralan çalışan, bayinin kullandığı ifadeyi yeniden yorumlamak zorunda kalmadan stok kontrolüne geçebilir."
+    },
+    {
+      "type": "h2",
+      "id": "ayni-bayi-siparisinin-yeniden-kaydedilmesi-nasil-onlenir",
+      "text": "Aynı bayi siparişinin yeniden kaydedilmesi nasıl önlenir?"
+    },
+    {
+      "type": "p",
+      "text": "Yeni bir talep geldiğinde önce varsa sipariş numarasını arayın, ardından aynı bayinin açık kayıtlarındaki ürün ve miktarları karşılaştırın. Talep mevcut bir kayda benziyorsa hazırlığı bekletin ve bayiden bunun ek sipariş mi, değişiklik mi, yoksa önceki talebin tekrarı mı olduğunu sorun. FulfillBros, birbirine benzeyen siparişlerin ayrı talepler olabileceğini ve şüpheli kayıtların sevkiyat öncesinde bir çalışan tarafından incelenmesini öneriyor."
+    },
+    {
+      "type": "p",
+      "text": "Örneğin bayi telefonla bir koli siparişi verir, ardından mesajla aynı ürün ve miktarı gönderir. Kaydı alan çalışan, bayiye açık sipariş numarasını bildirip mesajın bu siparişe ait olup olmadığını sorar. Mesaj önceki talebi doğruluyorsa yanıtı mevcut kayda işler. Bayi ek koli istediğini söylüyorsa ek talebi kayda alır ve toplam miktarı stok kontrolüne gönderir. Bayinin istediği önceki miktarı değiştirmekse çalışan açık sipariş kaydına yeni miktarı yazar."
+    },
+    {
+      "type": "p",
+      "text": "Sipariş numarasını bayiye ilk kayıt sırasında iletin. Bayi daha sonra miktarı değiştirmek ya da siparişin durumunu sormak istediğinde bu numarayı paylaşabilir. Ekip de aynı ürünleri düzenli alan bir bayinin talepleri arasında hangi kayda bakacağını daha kolay belirler. Numara iletilmemişse çalışanın bayiden ürün ve miktarı doğrulamasını isteyin ve sonucu ortak kayda yazın."
+    },
+    {
+      "type": "p",
+      "text": "Şüpheli kayıtlar için kimin bayiye ulaşacağını ve kimin hazırlığı yeniden başlatacağını önceden belirleyin. Bayiden dönüş gelene kadar hangi siparişin beklediği listede görünsün. Teyit geldiğinde kararı ve gerekçesini kayda ekleyin. Böylece satış ekibi bayiye aynı soruyu yeniden sormadan ilerleyebilir, depo da hangi miktarı hazırlayacağını kayıttan görebilir."
+    },
+    {
+      "type": "h2",
+      "id": "stok-yetmediginde-bayiye-hangi-miktar-sunulmali",
+      "text": "Stok yetmediğinde bayiye hangi miktar sunulmalı?"
+    },
+    {
+      "type": "p",
+      "text": "Rafınızdaki miktardan açık siparişlere ayırdığınız stoğu ve varsa işletmenizin ayırdığı güvenlik payını çıkarıp bayiye kalan miktarı sunun. Güvenlik payı, talep ya da tedarikteki belirsizlikler için satışa ayırmadan elinizde tuttuğunuz miktardır. Orkeflow’un Tezgah Yazılı Sipariş çözümü, stok yetmediğinde bayiye stoktaki miktarı ya da toptancının belirlediği alternatif ürünü düğmeyle önerir."
+    },
+    {
+      "type": "p",
+      "text": "Örneğin depoda bir ürünün kolileri duruyor olabilir, ancak bunların bir kısmı daha önce onaylanan bayi siparişleri için ayrılmıştır. Yeni bayi, kalan miktardan fazlasını isterse elinizde karşılayabildiğiniz miktarı bildirin. Uygun bir alternatif varsa hangi ürünü önerebileceğinizi kendi listenizden kontrol edin. Bayi kısmi miktarı ya da alternatifi kabul ederse hazırlık kaydını kabul edilen ürün ve miktarla güncelleyin."
+    },
+    {
+      "type": "p",
+      "text": "Nokbil Yazılım, stok kontrolünde fiziksel miktarla birlikte açık siparişlere ayrılan miktarın ve güvenlik payının hesaba katılmasını öneriyor. Geçmiş satışları, yılbaşı öncesi hangi ürünlerin stoğunu daha yakından izleyeceğinizi belirlemek için kullanabilirsiniz. Örneğin önceki yılın siparişlerinde belirli bir ürünün talebi dönem sonuna doğru artmışsa satış ekibi o ürün için bayiye miktar bildirmeden önce depodaki güncel miktarı kontrol edebilir."
+    },
+    {
+      "type": "p",
+      "text": "Bir sipariş için stoğun hangi aşamada ayrılacağını ekibinizle belirleyin. Bayi miktarı değiştirdiğinde ayrılan stoğu da güncelleyin. Sipariş iptal olursa ürünün yeniden satışa açılıp açılmayacağını kontrol edin. Depodaki miktar kayıttakiyle uyuşmadığında veya ürün kodu belirsiz kaldığında hazırlığı bekletin. Depo, ürünü ve miktarı doğruladıktan sonra satış ekibi bayiye karşılanabilecek miktarı bildirebilir."
+    },
+    {
+      "type": "h2",
+      "id": "gun-sonu-ozeti-hangi-kayitlari-karsilastirmali",
+      "text": "Gün sonu özeti hangi kayıtları karşılaştırmalı?"
+    },
+    {
+      "type": "p",
+      "text": "Gün sonunda alınan siparişleri satış kayıtlarıyla karşılaştırın ve her siparişin durumunu ortak listede doğrulayın. Özeti hazırlarken iptalleri, iadeleri, eşleşmeyen kayıtları ve stok nedeniyle bekleyen siparişleri ayrı ayrı yazın. ÖdemePro’nun günlük mutabakat rehberi, kayıtların karşılaştırılmasını ve farkların ayrıca işaretlenmesini öneriyor. Mutabakat, kayıtların birbiriyle uyuşup uyuşmadığını kontrol etme işidir."
+    },
+    {
+      "type": "p",
+      "text": "Örneğin gün sonunda ortak listede bir bayi siparişi görüyorsunuz, ancak satış kaydında karşılığını bulamıyorsunuz. Önce sipariş numarası üzerinden durumunu kontrol edin. Bayiden miktar teyidi bekleniyorsa bu bilgiyi özete yazın. Sipariş hazırlanmışsa satış kaydının neden oluşmadığını sorumlusuyla araştırın. Eşleşmeyen satırın yanına bulduğunuz nedeni ve ertesi gün yapılacak işi ekleyin."
+    },
+    {
+      "type": "p",
+      "text": "Stok tarafında, onaylanan siparişler için ayrılan ürünleri ve miktar değişikliklerini kontrol edin. Gün içinde iptal edilen bir sipariş varsa onun için ayrılmış miktarın stok kaydına nasıl yansıdığına bakın. Sebebi araştırılan bir fark varsa ilgili ürün kodunu ve sipariş numarasını birlikte yazın. Ertesi sabah kontrolü devralan çalışan, farkın hangi ürün ve hangi sipariş için araştırıldığını bu kayıttan görebilir."
+    },
+    {
+      "type": "p",
+      "text": "Özeti hazırlayacak kişiyi ve açık kalan kayıtlara kimin döneceğini belirleyin. Orkeflow’da gün sonu özeti, toptancının seçimine göre e-postayla, siparişlerin alındığı mesajlaşma kanalından veya her iki yolla gönderilebilir. Özeti alan ekibin açık işleri devralabilmesi için sipariş numarası, bekleme nedeni ve sıradaki adım ortak kayıtta yer alsın. Sabah işe başlarken özellikle bayi teyidi ve stok sayımı bekleyen kayıtları gözden geçirin."
+    },
+    {
+      "type": "h2",
+      "id": "otomasyon-hangi-isleri-ustlenmeli-son-onayi-kim-vermeli",
+      "text": "Otomasyon hangi işleri üstlenmeli, son onayı kim vermeli?"
+    },
+    {
+      "type": "p",
+      "text": "İş akışı otomasyonu, tekrar eden adımların belirlediğiniz kurallara göre yürütülmesidir. Siparişin kayda alınması, ilgili ekibe bildirilmesi ve gün sonu özetinin iletilmesi bu akışa bağlanabilir. Orkeflow’un sipariş çözümünde bayi sepetini onaylayınca sipariş numaralı olarak kaydolur ve toptancıya bildirim gider. Siparişi kabul etme ya da gerekçesiyle reddetme kararı toptancıdaki yetkili çalışana aittir."
+    },
+    {
+      "type": "p",
+      "text": "Örneğin bir bayi alışılmışın çok üzerinde miktar seçtiğinde sistem önce bayiye seçimini teyit ettirir. Talep toptancıya ulaştığında yetkili çalışan ürün kodunu, istenen miktarı ve o siparişe ayrılabilecek stoğu kontrol eder. Bayi miktarı bilerek girmişse ve stok karşılıyorsa çalışan siparişi onaylayabilir. Stok yetmiyorsa eldeki miktarı veya uygun alternatifi bayiyle netleştirir. Depo, onaylanan ürün ve miktar üzerinden hazırlığa başlar."
+    },
+    {
+      "type": "p",
+      "text": "Yoğun dönem başlamadan önce hangi kayıtların insan kontrolüne gideceğini belirleyin. Aynı sipariş olabileceğine dair işaret, ürün kodunda uyuşmazlık veya karşılanamayan miktar inceleme nedeni olabilir. İş akışını kendi ürün listenize, stok ayırma düzeninize ve onay yetkilerinize göre kurun. Kontrolü yapan çalışan, kayda baktığında hangi bilginin doğrulanması gerektiğini ve bayiye hangi konuda döneceğini görebilsin."
+    },
+    {
+      "type": "p",
+      "text": "Sipariş hazırlık sırasında değişirse yeni miktarı ortak kayda işleyin ve depoya bildirin. Sevkiyat bekletilmişse hazırlığın yeniden başlayıp başlamayacağına dair kararı ortak sipariş kaydına yazın. Gün bitiminde karar verilemeyen talepleri özete aktarın ve ertesi gün kimin takip edeceğini yazın."
+    },
+    {
+      "type": "p",
+      "text": "Bayi siparişlerinin nasıl kayda alındığını, stok yetersizliğinde bayiye hangi seçeneklerin sunulduğunu ve son onayın nasıl verildiğini görmek için Orkeflow’un Tezgah Yazılı Sipariş sayfasını inceleyin."
+    }
+  ],
+  "sources": [
+    {
+      "name": "FulfillBros – E-ticaret siparişlerinde istisna yönetimi ve insan kontrolü kuralları",
+      "url": "https://www.fulfillbros.com/blog/when-should-automated-orders-be-sent-for-manual-review.html",
+      "date": "2026-08-17"
+    },
+    {
+      "name": "Nokbil Yazılım – E-ticarette stok ve sipariş entegrasyonu hataları",
+      "url": "https://nokbilyazilim.com/en/blog/e-ticarette-stok-ve-siparis-entegrasyonu-hatalari",
+      "date": "2026-09-16"
+    },
+    {
+      "name": "ÖdemePro – Günlük Mutabakat Nasıl Yapılır? Gün Sonu Rehberi",
+      "url": "https://odemepro.com/blog/gunluk-mutabakat-nasil-yapilir",
+      "date": "2026-11-21"
+    }
+  ],
+  "related": [
+    "bayi-siparisi-telegramdan-nasil-alinir",
+    "toptancida-yanlis-urun-ve-eksik-kalem-nasil-azalir",
+    "whatsapptan-gelen-siparisler-nasil-duzenli-tutulur"
+  ],
+  "relatedServices": [
+    "is-akisi-otomasyonu"
+  ],
+  "cover": "/media/blog/yilbasi-oncesi-bayi-siparisleri-karismadan-nasil-toplanir.jpg"
+}
