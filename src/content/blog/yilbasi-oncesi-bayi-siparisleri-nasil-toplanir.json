@@ -1,0 +1,228 @@
+{
+  "slug": "yilbasi-oncesi-bayi-siparisleri-nasil-toplanir",
+  "title": "Yılbaşı öncesi artan bayi siparişleri karışmadan nasıl toplanır?",
+  "summary": "Bayi siparişlerini tek yerde numaralı olarak toplayın, stok durumunu kontrol edin ve gün sonunda bekleyen siparişleri gözden geçirin.",
+  "topic": "toptanci-siparis",
+  "author": "Orkeflow Ekibi",
+  "publishedAt": "2026-12-15",
+  "body": [
+    {
+      "type": "p",
+      "text": "Yılbaşı öncesi artan bayi siparişlerini karışmadan toplamak için her siparişi tek yerde numaralı olarak kaydedin ve onaydan önce stok durumunu kontrol edin. Aynı sipariş yeniden geldiğinde mevcut kaydı bulun. Gün sonunda bekleyen siparişleri ve stok yetmeyen ürünleri gözden geçirin. Sevkiyat öncesindeki son kararı siz verin."
+    },
+    {
+      "type": "h2",
+      "id": "bayilerden-gelen-siparisler-kaybolmadan-nasil-toplanir",
+      "text": "Bayilerden gelen siparişler kaybolmadan nasıl toplanır?"
+    },
+    {
+      "type": "p",
+      "text": "Telefon, mesaj ve e-posta yoluyla gelen siparişleri aynı sipariş listesinde toplayın. Her kayıtta bayi adını, ürün kodunu, miktarı, teslimat bilgisini ve siparişin durumunu görebilin. Orkeflow'un Tezgah Yazılı Sipariş çözümünde bayiler siparişlerini işletmenizin adını taşıyan Telegram botundan verir."
+    },
+    {
+      "type": "p",
+      "text": "Diyelim ki bir bayi siparişini size telefonda iletti, teslimat bilgisini de ardından e-postayla gönderdi. Gün içinde başka bayilerden de mesajla sipariş aldınız. Akşam telefonla aldığınız siparişi kontrol ederken teslimat bilgisini bulmak için gelen e-postalara dönmeniz gerekebilir. Bu bilgiyi ilgili sipariş kaydına eklerseniz kontrol sırasında ürünleri ve teslimat bilgisini bir arada görürsünüz."
+    },
+    {
+      "type": "p",
+      "text": "Siparişleri farklı kanallardan almaya devam ediyorsanız her yeni talebi kaydederken sipariş kaydında şu soruların her birinin cevabı olsun."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Siparişi hangi bayi verdi?",
+        "İstenen ürünün kodu listedeki hangi ürüne karşılık geliyor?",
+        "Bayi her üründen ne kadar istiyor?",
+        "Teslimat bilgisi tamam mı?",
+        "Sipariş onay bekliyor mu, yoksa onaylandı mı?"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Bayilerin siparişi doğrudan kendi ürün listenizden vermesini de sağlayabilirsiniz. Telegram botunda bayi önce ürün grubunu, ardından ürünü seçer. Miktarı hazır seçeneklerden belirler ya da ekrandaki rakam tuşlarıyla girer. Ürün adını kendisi yazmadığı için siparişte hangi ürünü kastettiği konusunda belirsizlik oluşmaz."
+    },
+    {
+      "type": "p",
+      "text": "Bayi sepetini gözden geçirir ve istemediği kalemi çıkarabilir. Özeti kontrol edip “Onayla” düğmesine bastığında sipariş numaralı olarak kaydolur. Siz de siparişleri, ürünleri ve bayileri tek sayfalık yönetim ekranından takip edebilirsiniz. Böylece bir bayi siparişini sorduğunda ilgili kaydı açıp hangi aşamada olduğunu kontrol edebilirsiniz."
+    },
+    {
+      "type": "h2",
+      "id": "ayni-bayi-siparisinin-iki-kez-yazilmasi-nasil-onlenir",
+      "text": "Aynı bayi siparişinin iki kez yazılması nasıl önlenir?"
+    },
+    {
+      "type": "p",
+      "text": "Her siparişe yalnız o siparişte kullanılan bir numara verin. Aynı numarayla yeniden gelen sipariş için yeni kayıt açmayın. Sistem aynı siparişin iki kez kaydedilmesini engeller."
+    },
+    {
+      "type": "p",
+      "text": "Örneğin bir bayi yılbaşı öncesinde verdiği siparişin size ulaşıp ulaşmadığını öğrenmek için ürün listesini tekrar göndersin. Listeyi doğrudan yeni sipariş olarak kaydederseniz aynı ürünler hazırlık listesine iki kez girebilir. Önce bayinin mevcut siparişini açın. Bayinin gönderdiği ürün listesinin daha önce verdiği bu siparişe ait olup olmadığını kontrol edin."
+    },
+    {
+      "type": "p",
+      "text": "Bayi daha önce aldığı ürünlerden yeniden isteyebilir. Ürünlerin ve miktarların aynı olması, gelen talebin yanlışlıkla tekrarlandığını göstermeye yetmez. Bayi yeni bir sipariş vermek istiyorsa bu talebin ayrı bir sipariş numarasıyla kayda girmesi gerekir."
+    },
+    {
+      "type": "p",
+      "text": "Bayi, Telegram botunda son siparişini tek düğmeyle tekrarlayabilir. Bu özellik, aynı ürünleri yeniden almak isteyen bayinin ürünleri baştan seçmesine gerek bırakmaz. Bayi sepetindeki kalemleri kontrol edebilir ve istemediklerini çıkarabilir. Sipariş vermeden önce karşısına çıkan özetten miktarları da gözden geçirebilir."
+    },
+    {
+      "type": "p",
+      "text": "Telefonla ya da mesajla gelen bir talepte sipariş numarası yoksa bayi adından mevcut kayıtları bulun. Ürün kodlarını ve miktarları karşılaştırın. Bayinin önceki siparişini mi sorduğu, yoksa aynı ürünlerden yeniden mi istediği anlaşılmıyorsa kendisinden teyit alın."
+    },
+    {
+      "type": "p",
+      "text": "Gün sonu toplamlarını kontrol ederken de tekrar şüphesi olan kayıtları inceleyin. Özellikle aynı bayinin benzer siparişlerinde kararınızı yalnızca ürün listesine bakarak vermeyin. Sipariş numarasını ve bayinin teyidini birlikte değerlendirin."
+    },
+    {
+      "type": "h2",
+      "id": "siparis-alinirken-stok-yetmeyen-urunler-nasil-yonetilir",
+      "text": "Sipariş alınırken stok yetmeyen ürünler nasıl yönetilir?"
+    },
+    {
+      "type": "p",
+      "text": "Bayinin istediği miktarı siparişi onaylamadan önce mevcut stokla karşılaştırın. Stok yetmezse karşılayabileceğiniz miktarı ya da önceden belirlediğiniz alternatif ürünü bayiye sunun. Bot bu seçenekleri bayiye düğmelerle gösterir."
+    },
+    {
+      "type": "p",
+      "text": "Yılbaşı öncesinde aynı ürün için farklı bayilerden sipariş alabilirsiniz. Depodaki miktar her bayinin talebini ayrı ayrı karşılamaya yetebilir. Ancak siparişleri birlikte değerlendirdiğinizde elinizdeki ürün hepsine yetmeyebilir. Bu durumda hangi sipariş için ne kadar ürün ayırdığınızı bilmeniz gerekir."
+    },
+    {
+      "type": "p",
+      "text": "Stok durumunu kontrol ettiğinizde ürün o sipariş için kendiliğinden ayrılmaz. Siparişi kabul ettiğinizde bayinin istediği miktarı stoktan o sipariş için ayırmanıza stok rezervasyonu denir. Böylece başka bir bayinin siparişini değerlendirirken daha önce ayırdığınız ürünleri de hesaba katabilirsiniz."
+    },
+    {
+      "type": "p",
+      "text": "Sipariş akışınızı kurarken stoku ne zaman kontrol edeceğinizi ve hangi koşullarda sipariş için ürün ayıracağınızı belirleyin."
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Bayinin seçtiği miktarı karşılayıp karşılayamadığınızı kontrol edin.",
+        "Stok yetersizse mevcut miktarı veya uygun alternatif ürünü bayiye gösterin.",
+        "Siparişi kabul ettiğinizde ilgili miktarı o sipariş için ayırın.",
+        "Sipariş iptal edilirse ya da tamamlanamazsa ayırdığınız miktarı yeniden kullanılabilir duruma getirin.",
+        "Stoku azalan ürünleri gözden geçirip ne zaman yeniden ürün sipariş etmeniz gerektiğini değerlendirin."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Alternatif ürünleri yoğunluk başlamadan önce kendi listenizden belirleyebilirsiniz. Böylece bir ürün tükendiğinde bayiye hangi seçeneği sunacağınıza her siparişte yeniden karar vermeniz gerekmez. Bayinin hangi ürünü seçtiğini son kontrolde ayrıca inceleyin."
+    },
+    {
+      "type": "note",
+      "title": "Stok bilgisinin güncelliği neden önemli?",
+      "text": "Sistem stok bilgisini sizin listenizden alır. Listedeki miktarların güncel olduğunu düzenli olarak kontrol edin. Sistem bayiye teslim sözü vermez."
+    },
+    {
+      "type": "h2",
+      "id": "gun-sonu-siparis-ozetinde-hangi-bilgiler-bulunmali",
+      "text": "Gün sonu sipariş özetinde hangi bilgiler bulunmalı?"
+    },
+    {
+      "type": "p",
+      "text": "Gün sonu özetinde sipariş toplamlarını, ürünlere göre dağılımı, stokta olmayan ürünleri ve takip bekleyen siparişleri birlikte değerlendirin. Toplamları doğruladıktan sonra ertesi güne kalan işleri kaydedin. Gün sonu özetinin Telegram'a, e-postaya ya da ikisine birden gelmesini seçebilirsiniz."
+    },
+    {
+      "type": "p",
+      "text": "Diyelim ki gün boyunca farklı bayilerden aynı ürün için sipariş aldınız. Elinizdeki stok bazı siparişleri karşılamaya yetti, diğerlerinde ise bayilere alternatif ürün sundunuz. Akşam yalnızca toplam sipariş miktarına bakarsanız hangi bayinin alternatif ürün konusunda karar vermesini beklediğinizi göremeyebilirsiniz."
+    },
+    {
+      "type": "p",
+      "text": "Gün sonu özetini hazırlarken ertesi sabah işe nereden başlayacağınızı düşünün. Raporda günün sipariş toplamlarının yanında hangi siparişlerin neden beklediğini de görmek isteyebilirsiniz."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Gün boyunca kayda giren siparişlerin toplamı.",
+        "Ürün kodlarına göre sipariş edilen miktarlar.",
+        "Farklı kanallardan sipariş alıyorsanız her kanaldan gelen siparişlerin dağılımı.",
+        "Stokta bulunmayan veya talebi karşılamaya yetmeyen ürünler.",
+        "Bayi teyidi ya da sizin onayınızı bekleyen siparişler.",
+        "Tekrar kaydedilmiş olabileceği için kontrol edilmesi gereken siparişler."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Özeti paylaşmadan önce sipariş listesindeki kayıtlarla rapordaki toplamları karşılaştırın. Aynı siparişin yeniden kaydedildiğini fark ederseniz ilgili sipariş numarasını kontrol edin. Ürün toplamlarını incelerken stok yetersizliği nedeniyle bekleyen miktarları da ayrı değerlendirin."
+    },
+    {
+      "type": "p",
+      "text": "Ertesi güne kalan işleri kaydederken bayi adının yanına sipariş numarasını ve bekleyen işlemi yazın. Örneğin alternatif ürün için bayiden cevap bekliyorsanız bunu açıkça belirtin. Sabah ilgili siparişi açtığınızda hangi konuda teyit almanız gerektiğini görebilirsiniz."
+    },
+    {
+      "type": "p",
+      "text": "Stoku azalan ürünleri de günün sipariş dağılımıyla birlikte inceleyin. Bu ürünlerin her birinden gün boyunca ne kadar sipariş aldığınızı bilmek, ne zaman yeniden ürün sipariş edeceğinizi planlarken işinize yarar."
+    },
+    {
+      "type": "h2",
+      "id": "siparisler-otomatik-toplanirken-son-kontrolu-kim-yapmali",
+      "text": "Siparişler otomatik toplanırken son kontrolü kim yapmalı?"
+    },
+    {
+      "type": "p",
+      "text": "Siparişleri toplama ve stok durumunu işaretleme işini otomasyona bırakabilirsiniz. Bayiye kesin teyit vermeden veya ürünleri sevkiyata göndermeden önce son kontrolü siz ya da ekibinizden sorumlu bir kişi yapmalı. Orkeflow'un kurduğu iş akışlarında önemli adımlarda son karar insanda kalır."
+    },
+    {
+      "type": "p",
+      "text": "Yılbaşı öncesinde bir bayi, sipariş verirken alışılmışın çok üzerinde bir miktar seçebilir. Bayi gerçekten daha fazla ürün almak istiyor olabilir ya da miktarı girerken yanlış tuşa basmış olabilir. Telegram botu böyle bir durumda önce bayiden seçtiği miktarı teyit etmesini ister."
+    },
+    {
+      "type": "p",
+      "text": "Bayi siparişini onayladığında size anında Telegram bildirimi gelir. Bildirimdeki düğmelerden siparişi onaylayabilir ya da sebebini belirterek reddedebilirsiniz. Bayinin sepetini onaylamasıyla sizin siparişi kabul etmeniz ayrı adımlardır."
+    },
+    {
+      "type": "p",
+      "text": "Son kontrolde sipariş kaydını incelerken özellikle şu soruların cevaplarını arayın."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Aynı sipariş numarasıyla daha önce işlem yapıldı mı?",
+        "Alışılmışın üzerindeki miktarı bayi teyit etti mi?",
+        "Daha önce kabul edilen siparişler için ayrılan ürünler hesaba katıldı mı?",
+        "Stok yetmediğinde bayinin seçtiği miktar veya alternatif ürün kayda doğru geçti mi?",
+        "Teslimat bilgisi siparişi hazırlamak için yeterli mi?"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "İş akışı otomasyonu, her gün aynı sırayla yaptığınız işleri belirlediğiniz kurallara göre yürütür. Orkeflow bu akışı işletmenizin çalışma biçimine göre kurar. Hangi durumlarda bayiden teyit isteneceğini ve hangi siparişlerin sizin kararınızı bekleyeceğini işinize göre belirleyebilirsiniz."
+    },
+    {
+      "type": "p",
+      "text": "Gün içinde karar veremediğiniz siparişleri gün sonu kontrolüne dahil edin. Bekleme sebebini ilgili kayda ekleyin. Böylece ertesi gün siparişi yeniden incelerken bayiden cevap mı beklediğinizi, yoksa stok durumunu mu kontrol etmeniz gerektiğini görebilirsiniz."
+    },
+    {
+      "type": "p",
+      "text": "Bayinin ürün seçiminden sizin son onayınıza kadar siparişin nasıl ilerlediğini görmek için Orkeflow'un Tezgah Yazılı Sipariş sayfasını inceleyin."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Thinksoft, Two-Way Stock and Order Synchronisation",
+      "url": "https://www.thinksoft.com.tr/en/blog/blog-pazaryeri-stok-siparis-senkron",
+      "date": "2026-07-29"
+    },
+    {
+      "name": "FineReport, How to Create a Daily Sales Report: Step-by-Step Guide + Free Template",
+      "url": "https://www.fanruan.com/en/blog/how-to-create-a-daily-sales-report",
+      "date": "2026-06-03"
+    },
+    {
+      "name": "UKAD Group, Ecommerce ERP integration: how to keep orders, stock and prices in sync",
+      "url": "https://ukad-group.com/blog/ecommerce-erp-integration-how-to-keep-orders-stock-and-prices-in-sync",
+      "date": "2026-11-26"
+    }
+  ],
+  "related": [
+    "bayi-siparisi-telegramdan-nasil-alinir",
+    "toptancida-yanlis-urun-ve-eksik-kalem-nasil-azalir",
+    "whatsapptan-gelen-siparisler-nasil-duzenli-tutulur"
+  ],
+  "relatedServices": [
+    "is-akisi-otomasyonu",
+    "raporlama"
+  ],
+  "cover": "/media/blog/yilbasi-oncesi-bayi-siparisleri-nasil-toplanir.jpg"
+}
