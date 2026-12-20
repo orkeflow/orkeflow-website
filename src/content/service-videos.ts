@@ -13,7 +13,7 @@ export const serviceVideos: ServiceVideo[] = [
   {
     slug: "yapay-zeka-ajanlari",
     durationSeconds: 32,
-    uploadDate: "2026-11-24",
+    uploadDate: "2026-11-24T12:00:00+03:00",
     transcript: [
       "Destek kutusuna düşen her e-postayı bugün biri okuyor ve hangi ekibe gideceğine karar veriyor.",
       "Yapay zekâ ajanı bu ilk okumayı sizin belirlediğiniz sınırlar içinde yapar.",
@@ -25,7 +25,7 @@ export const serviceVideos: ServiceVideo[] = [
   {
     slug: "is-akisi-otomasyonu",
     durationSeconds: 31,
-    uploadDate: "2026-11-24",
+    uploadDate: "2026-11-24T12:00:00+03:00",
     transcript: [
       "Teklif onaylandığında biri müşteri kaydını açıyor, faturalamaya haber veriyor, sonra ekibe ayrıca mesaj atıyor.",
       "İş akışı otomasyonu bu adımları her seferinde aynı sırayla kendisi yürütür.",
@@ -37,7 +37,7 @@ export const serviceVideos: ServiceVideo[] = [
   {
     slug: "entegrasyonlar",
     durationSeconds: 28,
-    uploadDate: "2026-11-24",
+    uploadDate: "2026-11-24T12:00:00+03:00",
     transcript: [
       "Aynı müşteri bir araçta bir adresle, öbür araçta başka bir adresle kayıtlı.",
       "Entegrasyonla araçlarınız birbirine bağlanır ve aynı bilgi her yerde aynı kalır.",
@@ -49,7 +49,7 @@ export const serviceVideos: ServiceVideo[] = [
   {
     slug: "raporlama",
     durationSeconds: 27,
-    uploadDate: "2026-11-24",
+    uploadDate: "2026-11-24T12:00:00+03:00",
     transcript: [
       "Her pazartesi sabahı üç ayrı araçtan dosya indirip aynı tabloya yapıştıran biri var.",
       "Raporlama akışı bu veriyi sizin yerinize toplar ve kontrol eder.",
@@ -61,7 +61,7 @@ export const serviceVideos: ServiceVideo[] = [
   {
     slug: "surec-danismanligi",
     durationSeconds: 29,
-    uploadDate: "2026-11-24",
+    uploadDate: "2026-11-24T12:00:00+03:00",
     transcript: [
       "Çoğu şirkette süreç, onu yürüten çalışanların hafızasında duruyor.",
       "Süreç danışmanlığında önce ekibinizle görüşüp bugünkü adımları tek bir haritaya dökeriz.",
@@ -73,7 +73,7 @@ export const serviceVideos: ServiceVideo[] = [
   {
     slug: "web-sitesi-olusturma",
     durationSeconds: 28,
-    uploadDate: "2026-11-24",
+    uploadDate: "2026-11-24T12:00:00+03:00",
     transcript: [
       "Müşteriniz sizi internette arıyor ve güncel bir bilgiye ulaşamıyor.",
       "Telefonda hızlı açılan, işinizi anlatan bir web sitesi kuruyoruz.",

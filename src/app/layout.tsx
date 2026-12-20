@@ -5,6 +5,7 @@ import "@fontsource/barlow/600.css";
 import "@fontsource/barlow/700.css";
 import "./globals.css";
 import { isIndexable, siteConfig } from "@/lib/site-config";
+import { defaultOgImage } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
@@ -26,7 +27,9 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     locale: siteConfig.locale,
     type: "website",
+    images: [defaultOgImage],
   },
+  twitter: { card: "summary_large_image", images: [defaultOgImage.url] },
   formatDetection: { telephone: false, email: false, address: false },
 };
 

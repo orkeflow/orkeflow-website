@@ -39,6 +39,7 @@ export const topicIntros: Record<BlogTopic, { question: string; paragraphs: stri
 export const topicGuides: Partial<Record<BlogTopic, { href: string; label: string }>> = {
   "toptanci-siparis": { href: "/tezgah-yazili-siparis", label: "Tezgah Yazılı Sipariş" },
   "yapay-zeka": { href: "/isletmeler-icin-yapay-zeka", label: "İşletmeler için yapay zekâ" },
+  otomasyon: { href: "/claude-ile-is-otomasyonu", label: "Claude ile iş otomasyonu" },
 };
 
 export function isBlogTopic(value: string): value is BlogTopic {

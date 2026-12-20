@@ -23,11 +23,13 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
+  const image = { url: `/blog/${slug}/opengraph-image`, width: 1200, height: 630, alt: post.title };
   const base = pageMetadata({
     title: post.title,
     description: trimDescription(post.summary),
     path: `/blog/${slug}`,
     type: "article",
+    image,
   });
   // Search results cut titles past ~65 characters; long post titles drop the " | Orkeflow" suffix.
   const title = `${post.title} | Orkeflow`.length > 65 ? { absolute: post.title } : post.title;
@@ -38,7 +40,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
     openGraph: {
       ...base.openGraph,
       type: "article",
-      images: [{ url: `/blog/${slug}/opengraph-image`, width: 1200, height: 630, alt: post.title }],
+      images: [image],
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt ?? post.publishedAt,
     },

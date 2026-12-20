@@ -26,7 +26,11 @@ export async function generateMetadata({ params }: PageProps<"/hizmetler/[slug]"
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return {};
-  return pageMetadata({ title: service.name, description: service.summary, path: `/hizmetler/${slug}` });
+  return pageMetadata({
+    title: service.seoTitle ?? service.name,
+    description: service.seoDescription ?? service.summary,
+    path: `/hizmetler/${slug}`,
+  });
 }
 
 export default async function ServicePage({ params }: PageProps<"/hizmetler/[slug]">) {

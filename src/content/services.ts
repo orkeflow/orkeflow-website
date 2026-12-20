@@ -4,6 +4,9 @@ export const services: Service[] = [
   {
     slug: "yapay-zeka-ajanlari",
     name: "Yapay zekâ ajanları",
+    seoTitle: "Yapay Zekâ Ajanı Kurulumu: Adımlar ve Sınırlar",
+    seoDescription:
+      "Yapay zekâ ajanı kurulumu altı adımda ilerler: iş seçimi, bilgi kaynakları, karar sınırları, taslak modunda deneme, kayıt ve otomatik mod. Son karar sizde.",
     summary:
       "Gelen talepleri okuyan, sınıflandıran ve sizin belirlediğiniz sınırlar içinde bir sonraki adımı başlatan dijital ajanlar.",
     usage:

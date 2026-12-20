@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
-import { organizationJsonLd } from "@/lib/seo";
+import { defaultOgImage, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 import { DiagnosticShuffler } from "@/components/landing/diagnostic-shuffler";
 import { TelemetryTypewriter } from "@/components/landing/telemetry-typewriter";
@@ -26,13 +26,15 @@ export const viewport: Viewport = { themeColor: "#0e0e12", colorScheme: "light" 
 export const metadata: Metadata = {
   title: "Yapay Zekâ ile İş Otomasyonu ve Ajan Sistemleri",
   description:
-    "Orkeflow, yapay zekâ ajanları ve akıllı otomasyon ile iş süreçlerinizi dönüştürür. Sistem kurulumu, entegrasyon ve süreç danışmanlığı.",
+    "Orkeflow, işletmelere yapay zekâ ajanları ve iş akışı otomasyonu kurar. Toptancılar için Tezgah Yazılı Sipariş, entegrasyon ve süreç danışmanlığı sunar.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Yapay Zekâ ile İş Otomasyonu ve Ajan Sistemleri | Orkeflow",
     description: siteConfig.description,
     url: "/",
+    images: [defaultOgImage],
   },
+  twitter: { card: "summary_large_image", images: [defaultOgImage.url] },
 };
 
 // Stagger helpers for the CSS motion layer (landing-motion.css).
@@ -42,15 +44,15 @@ const w = (i: number) => ({ "--w": i }) as CSSProperties;
 const PROCESS_STEPS = [
   {
     title: "Keşif & Analiz",
-    body: "İş süreçlerinizi birlikte haritalandırıyoruz. Hangi adımlar tekrar ediyor, nerede zaman kayboluyor, nereyi otomatikleştirsek en çok değer üretir — darboğazları netleştiriyoruz.",
+    body: "İş süreçlerinizi birlikte haritalandırıyoruz. Hangi adımlar tekrar ediyor, nerede zaman kayboluyor, nereyi otomatikleştirsek en çok değer üretir, darboğazları netleştiriyoruz.",
   },
   {
     title: "Tasarım & Prototip",
-    body: "Otomasyonun akış şemasını ve mimarisini tasarlıyoruz. Hangi API ve model nerede devreye girecek, insan onayı nerede gerekecek — her detayı önceden modelliyoruz.",
+    body: "Otomasyonun akış şemasını ve mimarisini tasarlıyoruz. Hangi araç ve model nerede devreye girecek, insan onayı nerede gerekecek, her detayı önceden modelliyoruz.",
   },
   {
     title: "Geliştirme & Kurulum",
-    body: "Otomasyonları kuruyor, YZ ajanlarını eğitiyor ve tüm sistemi entegre ediyoruz. Her adımda test senaryolarıyla canlıya hazır hale getiriyoruz.",
+    body: "Otomasyonları kuruyor, yapay zekâ ajanlarını eğitiyor ve tüm sistemi entegre ediyoruz. Her adımda test senaryolarıyla canlıya hazır hale getiriyoruz.",
   },
   {
     title: "Teslim & Destek",
@@ -62,6 +64,7 @@ export default function HomePage() {
   return (
     <div className="relative w-full overflow-hidden bg-[#F5F3EE] text-[#111111]">
       <JsonLd data={organizationJsonLd()} />
+      <JsonLd data={websiteJsonLd()} />
 
       {/* ========== 1. HERO SECTION ========== */}
       <section
@@ -105,18 +108,20 @@ export default function HomePage() {
           </div>
 
           {/* Heading */}
-          <h1 style={d(120)} className="hero-in mb-2 font-semibold text-2xl md:text-4xl tracking-tight text-white/90">
-            Sistemi kur,
+          <h1>
+            <span style={d(120)} className="hero-in mb-2 block font-semibold text-2xl md:text-4xl tracking-tight text-white/90">
+              Sistemi kur,
+            </span>{" "}
+            <span className="block font-medium tracking-tight text-5xl md:text-7xl lg:text-8xl leading-[0.95] text-white">
+              <span className="hero-word text-[#E6531D]" style={d(260)}>Otomasyonu</span>{" "}
+              <span className="hero-word" style={d(400)}>başlat.</span>
+            </span>
           </h1>
-          <p className="font-medium tracking-tight text-5xl md:text-7xl lg:text-8xl leading-[0.95] text-white">
-            <span className="hero-word text-[#E6531D]" style={d(260)}>Otomasyonu</span>{" "}
-            <span className="hero-word" style={d(400)}>başlat.</span>
-          </p>
 
           <p style={d(540)} className="hero-in mt-6 max-w-xl text-base md:text-lg leading-relaxed text-white/60">
-            YZ ajanları, iş akışı otomasyonları ve akıllı entegrasyonlarla{" "}
+            Yapay zekâ ajanları, iş akışı otomasyonları ve akıllı entegrasyonlarla{" "}
             <br className="hidden md:block" />
-            tekrar eden işleri makinelere bırakın — siz büyümeye odaklanın.
+            tekrar eden işleri makinelere bırakın, siz büyümeye odaklanın.
           </p>
 
           {/* CTAs */}
@@ -226,7 +231,7 @@ export default function HomePage() {
                   </Link>
                 </h3>
                 <p className="text-sm text-[#111111]/70 leading-relaxed">
-                  CRM, ERP, e-ticaret — kullandığınız tüm yazılımları köprüleyerek tek bir senkronize altyapı kuruyoruz.
+                  Müşteri kayıtları, muhasebe, e-ticaret: kullandığınız tüm yazılımları köprüleyerek tek bir senkronize altyapı kuruyoruz.
                 </p>
               </div>
             </Reveal>
@@ -301,7 +306,7 @@ export default function HomePage() {
           </Reveal>
           <Reveal as="p" delay={700} className="mt-8 max-w-2xl text-base md:text-lg text-white/50 leading-relaxed">
             Ölçülebilir sonuçlar. Net teslimatlar. Kurulan sistem sizin
-            mülkünüzdür — biz desteği tamamlasak bile kesintisiz çalışmaya devam eder.
+            mülkünüzdür. Biz desteği tamamlasak bile kesintisiz çalışmaya devam eder.
           </Reveal>
         </div>
       </section>
@@ -334,7 +339,7 @@ export default function HomePage() {
             Ne tür işler <span className="text-[#E6531D]">otomatikleşir?</span>
           </Reveal>
           <Reveal as="p" delay={160} className="mb-16 max-w-xl text-[#111111]/70 leading-relaxed">
-            Sektör fark etmez — veri girdisi, karar aşaması veya çıktısı olan her
+            Sektör fark etmez. Veri girdisi, karar aşaması veya çıktısı olan her
             süreç yapay zekâ ile otomatikleştirilebilir.
           </Reveal>
 
@@ -348,7 +353,7 @@ export default function HomePage() {
                   Müşteri Desteği
                 </span>
               </div>
-              <MiniFlow stops={["Mesaj", "YZ yanıtı", "Yetkili"]} />
+              <MiniFlow stops={["Mesaj", "Yapay zekâ yanıtı", "Yetkili"]} />
               <h3 className="mb-2 font-semibold text-xl text-[#111111]">
                 7/24 Akıllı Destek Botu
               </h3>
@@ -388,14 +393,14 @@ export default function HomePage() {
                   Raporlama
                 </span>
               </div>
-              <MiniFlow stops={["Veri", "Özet", "Slack"]} />
+              <MiniFlow stops={["Veri", "Özet", "E-posta"]} />
               <h3 className="mb-2 font-semibold text-xl text-[#111111]">
                 Otomatik Rapor Üretimi
               </h3>
               <p className="text-sm md:text-base text-[#111111]/70 leading-relaxed">
                 Haftalık ciro, reklam harcaması, stok durumu veya ekip
-                performansı — her pazartesi otomatik üretilsin, özet çıkarılsın
-                ve yöneticilere e-posta/Slack ile iletilsin.
+                performansı. Her pazartesi otomatik üretilsin, özet çıkarılsın
+                ve yöneticilere e-postayla iletilsin.
               </p>
             </Reveal>
 
@@ -440,7 +445,7 @@ export default function HomePage() {
               <p className="mb-4 text-[#111111]/70 leading-relaxed">
                 Orkeflow olarak inanıyoruz ki her işletme, doğru sistemlerle çok
                 daha az insan eforuyla çok daha fazlasını başarabilir. Amacımız
-                karmaşık yazılımlar satmak değil —{" "}
+                karmaşık yazılımlar satmak değil,{" "}
                 <strong className="text-[#111111]">
                   işinizi gerçekten hafifleten akıllı sistemler kurmak.
                 </strong>
@@ -482,7 +487,7 @@ export default function HomePage() {
                   <div>
                     <p className="font-semibold text-lg text-white">Orkeflow</p>
                     <p className="font-medium text-xs text-white/50">
-                      YZ & Otomasyon Ajansı
+                      Yapay Zekâ & Otomasyon Ajansı
                     </p>
                   </div>
                 </div>
@@ -493,7 +498,7 @@ export default function HomePage() {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="font-medium text-xs text-white/50">Odak</span>
-                    <span className="font-semibold">YZ Ajanları & Otomasyon</span>
+                    <span className="font-semibold">Yapay Zekâ Ajanları & Otomasyon</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="font-medium text-xs text-white/50">Durum</span>

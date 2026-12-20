@@ -52,7 +52,7 @@ const videoJsonLd = {
   description: DESCRIPTION,
   thumbnailUrl: absoluteUrl(`${VIDEO}.jpg`),
   contentUrl: absoluteUrl(`${VIDEO}.mp4`),
-  uploadDate: "2026-12-07",
+  uploadDate: "2026-12-07T12:00:00+03:00",
   duration: `PT${VIDEO_SECONDS}S`,
   inLanguage: "tr",
   transcript: VIDEO_TRANSCRIPT.join(" "),

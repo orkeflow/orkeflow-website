@@ -2,16 +2,29 @@ import type { Metadata } from "next";
 import { absoluteUrl, siteConfig } from "./site-config";
 import { team } from "@/content/about";
 
+export type OgImage = { url: string; width: number; height: number; alt: string };
+
+// Site-wide share card (src/app/opengraph-image.tsx). Pages that set their own openGraph object
+// replace the parent's, so every page has to name the image explicitly.
+export const defaultOgImage: OgImage = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "Orkeflow: Tekrarlayan işleri akıllı akışlara dönüştürün.",
+};
+
 export function pageMetadata({
   title,
   description,
   path,
   type = "website",
+  image = defaultOgImage,
 }: {
   title: string;
   description: string;
   path: string;
   type?: "website" | "article";
+  image?: OgImage;
 }): Metadata {
   return {
     title,
@@ -24,7 +37,19 @@ export function pageMetadata({
       type,
       siteName: siteConfig.name,
       locale: siteConfig.locale,
+      images: [image],
     },
+    twitter: { card: "summary_large_image", images: [image.url] },
+  };
+}
+
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.name,
+    url: absoluteUrl("/"),
+    inLanguage: "tr",
   };
 }
 

@@ -46,6 +46,10 @@ export type Service = {
   faqs: Faq[];
   /** Optional GEO blocks shown before the FAQ. */
   guide?: QuestionBlock[];
+  /** Optional search-result title, when the target search differs from the page name. */
+  seoTitle?: string;
+  /** Optional search-result description (150-160 chars); falls back to summary. */
+  seoDescription?: string;
 };
 
 export type ScenarioTeam = "satis" | "destek" | "e-ticaret" | "operasyon";
