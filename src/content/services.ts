@@ -103,7 +103,7 @@ export const services: Service[] = [
         paragraphs: [
           "Kendi sipariş ürünümüzün ilk sürümü, bayilerin WhatsApp'tan serbest yazdığı siparişi okuyan bir yapay zekâ ajanıydı. Ajan siparişi okur, ürünü listede bulur, belirsiz kalemi numaralı seçenekle sorar ve onaylanan siparişi numaralı olarak kaydederdi.",
           "Ajan tasarımının üç ilkesi bu üründe açıkça görülür. Birincisi, yapay zekâ yalnızca anlar: ürünü seçmek, fiyat, stok ve onay kuralla yapılır. İkincisi, rakam içeren serbest cevap müşteriye gitmez; sistem fiyat ya da teslim sözü veremez. Üçüncüsü, son kontrol personelde kalır: onaylanan sipariş “Kontrol bekliyor” durumuna düşer, personel düzeltir, onaylar ya da reddeder.",
-          "Ürünün bugünkü adı Tezgah Yazılı Sipariş. Telegram sürümünde bayi siparişi düğmelerle verir; okunacak serbest metin kalmadığı için yapay zekâyı bu adımdan çıkardık. Bu da bir ajan kararıdır: yapay zekâ, serbest metnin olduğu yerde değer katar. Girdi zaten düzenliyse kural daha ucuz ve daha öngörülebilirdir.",
+          "Ürünün bugünkü adı Tezgah Yazılı Sipariş. Bayi Telegram'da siparişi düğmelerle ya da yazarak verir. Düğmeli siparişte okunacak serbest metin olmadığı için yapay zekâ kullanılmaz; yazılan siparişi anlamak için kullanılabilir. Bu da bir ajan kararıdır: yapay zekâ, serbest metnin olduğu yerde değer katar. Girdi zaten düzenliyse kural daha ucuz ve daha öngörülebilirdir.",
           "Sizin işinizdeki ajan farklı bir talebi okuyacaktır: bir e-posta, bir form ya da bir destek mesajı. Ama bu ilkeler aynı kalır.",
         ],
         link: { href: "/tezgah-yazili-siparis", label: "Tezgah Yazılı Sipariş'in tüm ayrıntıları" },

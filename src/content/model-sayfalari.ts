@@ -63,7 +63,7 @@ export const openaiBlocks: QuestionBlock[] = [
     paragraphs: [
       "ChatGPT'yi şirket sistemlerine bağlamak, OpenAI'nin modelini bir çalışanın elle kullandığı sohbet ekranından çıkarıp işin kendisinin içine yerleştirmektir. Model arka planda çalışır: WhatsApp'a gelen mesajı, gelen e-postayı ya da bir formu okur ve sonucu doğrudan sizin sisteminize yazar.",
       "Fark basit bir örnekle görülür. Sohbet ekranında bir çalışan müşterinin mesajını kopyalar, ChatGPT'ye yapıştırır, cevabı okur ve sonucu elle bir yere yazar. Entegrasyonda bu kopyala ve yapıştır adımlarının hiçbiri yoktur. Bu, OpenAI'nin işletmeler için sunduğu bağlantı yoluyla (API) yapılır; ücreti sohbet aboneliğinden ayrıdır ve kullandıkça ödenir.",
-      "Sipariş ürünümüzün serbest yazılan siparişleri okuyan katmanı bu şekilde çalışır (Telegram sürümünde bayi düğmelerle seçtiği için bu katman devreye girmez). Bayi siparişini yazdığında mesaj, ürün listesiyle birlikte OpenAI modeline gider; model hangi ürünün, kaç adet ve hangi birimle istendiğini sabit bir biçimde geri döner. Ürünün listeden seçilmesi, fiyat ve onay ise modele bırakılmaz, kuralla yapılır.",
+      "Sipariş ürünümüzün serbest yazılan siparişleri okuyan katmanı bu şekilde çalışır (bayi ürünü düğmelerle seçtiğinde bu katman devreye girmez). Bayi siparişini yazdığında mesaj, ürün listesiyle birlikte OpenAI modeline gider; model hangi ürünün, kaç adet ve hangi birimle istendiğini sabit bir biçimde geri döner. Ürünün listeden seçilmesi, fiyat ve onay ise modele bırakılmaz, kuralla yapılır.",
     ],
     link: { href: "/tezgah-yazili-siparis", label: "Tezgah Yazılı Sipariş nasıl çalışır?" },
   },

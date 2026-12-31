@@ -19,7 +19,7 @@ export const aiGuideBlocks: QuestionBlock[] = [
       "Satış ve sipariş verisinden gün sonu ya da hafta sonu özeti yazmak",
     ],
     after: [
-      "Genel kural şudur: yapay zekâ anlamayı üstlenir, karar ve rakam kuralda kalır. Girdisi zaten düzenli olan bir iş için, örneğin bir formdan gelen sabit alanlar için, yapay zekâya hiç gerek yoktur; klasik otomasyon daha ucuz ve daha öngörülebilirdir. Sipariş ürünümüzün Telegram sürümü (Tezgah Yazılı Sipariş) bu yüzden siparişte yapay zekâ kullanmaz: bayi ürünü ve miktarı düğmeyle seçtiği için okunacak serbest metin kalmaz.",
+      "Genel kural şudur: yapay zekâ anlamayı üstlenir, karar ve rakam kuralda kalır. Girdisi zaten düzenli olan bir iş için, örneğin bir formdan gelen sabit alanlar için, yapay zekâya hiç gerek yoktur; klasik otomasyon daha ucuz ve daha öngörülebilirdir. Sipariş ürünümüz Tezgah Yazılı Sipariş'te ikisi yan yana durur: bayi ürünü ve miktarı düğmeyle seçtiğinde okunacak serbest metin olmaz, yapay zekâ da kullanılmaz. Bayi siparişini yazdığında ise mesajı anlamak için yapay zekâ kullanılabilir.",
     ],
     link: { href: "/tezgah-yazili-siparis", label: "Tezgah Yazılı Sipariş nasıl çalışır?" },
   },
