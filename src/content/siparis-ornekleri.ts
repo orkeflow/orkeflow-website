@@ -10,7 +10,7 @@ export const orderExamples: OrderExample[] = [
   {
     "id": "dugmeli-siparis",
     "title": "Düğmelerle verilen sipariş",
-    "note": "Bayi hiç yazı yazmaz: grubu, ürünü ve miktarı seçer, sepeti onaylar. Sipariş numaralı kaydedilir, size düğmeli bildirim gelir.",
+    "note": "Bayi grubu, ürünü ve miktarı seçer, sepeti onaylar. Sipariş numaralı kaydedilir, size düğmeli bildirim gelir.",
     "lines": [
       {
         "from": "asistan",

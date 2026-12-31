@@ -17,8 +17,8 @@ export function OrderExamples({ examples }: { examples: OrderExample[] }) {
           </h2>
           <div className="prose-flow mt-6 [&>*]:max-w-[68ch]">
             <p>
-              Aşağıdaki üç konuşmada botun ekranları ve düğmeleri birebir sistemin kendi çıktısıdır. Bayi hiç yazı
-              yazmaz: her satırda dokunduğu düğme görünür.
+              Aşağıdaki üç konuşmada botun ekranları ve düğmeleri birebir sistemin kendi çıktısıdır. Bu
+              örneklerde bayi düğmeleri kullanır; her satırda dokunduğu düğme görünür.
             </p>
             <p className="text-[0.9rem] text-mute">
               Bayi adları, ürünler ve fiyatlar deneme listesinden alınmıştır; gerçek bir müşteriye ait değildir.

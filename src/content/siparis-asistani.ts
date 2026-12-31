@@ -1,6 +1,6 @@
 // Tezgah Yazılı Sipariş product page (formerly "WhatsApp Sipariş Asistanı"; since 2026-12-07 the product runs on
-// Telegram with button-only ordering). Every rule below is how the live product behaves
-// (Projeler/Whatsapp_Siparis_Asistani: app/menu.py, app/telegram.py, README.md). No customer counts,
+// Telegram; ordering by buttons or, since 2026-12-20, by typing). Every rule below is how the live product behaves
+// (the Tezgah repo: README.md, app/menu.py, app/akis.py). No customer counts,
 // setup durations or prices: the owner has not given any for the site.
 
 import type { QuestionBlock } from "./types";
@@ -10,9 +10,9 @@ export const productBlocks: QuestionBlock[] = [
     id: "nedir",
     question: "Tezgah Yazılı Sipariş nedir?",
     paragraphs: [
-      "Tezgah Yazılı Sipariş, bayilerinizin ve müşterilerinizin siparişi Telegram'dan, yazı yazmadan, düğmelerle verdiği bir sipariş sistemidir. Her işletmenin kendi Telegram botu olur ve bot işletmenin adını taşır. Bayi botu açar, ürün grubunu, ürünü ve miktarı düğmeyle seçer, sepetini kontrol edip onaylar.",
+      "Tezgah Yazılı Sipariş, bayilerinizin ve müşterilerinizin siparişi Telegram'dan, düğmelerle ya da yazarak verdiği bir sipariş sistemidir. Her işletmenin kendi Telegram botu olur ve bot işletmenin adını taşır. Bayi botu açar, ürünü ve miktarı düğmeyle seçer ya da “5 koli yağ, 2 çuval şeker” gibi yazar, özetini kontrol edip onaylar.",
       "Ürünler ve fiyatlar sizin ürün listenizden gelir. Stok ve bayiye özel iskonto hesaplanır, bayiye fiyatlı bir özet gider. Bayi Onayla düğmesine bastığında sipariş numaralı olarak kaydedilir ve size Telegram'dan anında bildirilir.",
-      "Bugün birçok toptancıda sipariş, telefonla ya da mesajla serbest yazılarak geliyor: biri mesajları okuyor, ürün adını tahmin ediyor, siparişi deftere ya da programa geçiriyor. Düğmeli siparişte yanlış okunacak bir yazı yoktur. Bayi yalnızca sizin listenizdeki ürünleri seçebilir. Siparişin doğru olup olmadığına dair son söz yine sizdedir; bunun nasıl işlediği aşağıda anlatılıyor.",
+      "Bugün birçok toptancıda sipariş, telefonla ya da mesajla serbest yazılarak geliyor: biri mesajları okuyor, ürün adını tahmin ediyor, siparişi deftere ya da programa geçiriyor. Tezgah'ta bu işi bot yapar. Ürün her zaman sizin listenizden alınır; bot hangi ürünün istendiğinden emin değilse tahmin etmez, bayiye sorar. Siparişin doğru olup olmadığına dair son söz yine sizdedir; bunun nasıl işlediği aşağıda anlatılıyor.",
     ],
   },
   {
@@ -20,7 +20,7 @@ export const productBlocks: QuestionBlock[] = [
     ordered: true,
     question: "Bir sipariş adım adım nasıl ilerler?",
     paragraphs: [
-      "Bir sipariş, bayinin botu ilk açışından sizin onayınıza kadar şu adımlarla ilerler. Bayi hiçbir adımda yazı yazmaz; her şey ekrandaki düğmelerle yapılır.",
+      "Bir sipariş, bayinin botu ilk açışından sizin onayınıza kadar şu adımlarla ilerler. Aşağıdaki adımlar düğmeli siparişi anlatır; siparişini yazan bayi doğrudan özete ulaşır.",
     ],
     list: [
       "Bayi botu ilk kez açtığında “Numaramı paylaş” düğmesine bir kez basar. Telegram, bayinin kendi numarasını yalnızca bota iletir; numara bayi listenizdeyse bayi tanınır. Başkasının numarası kabul edilmez.",
@@ -36,11 +36,11 @@ export const productBlocks: QuestionBlock[] = [
   },
   {
     id: "neden-dugme",
-    question: "Siparişte neden yazı yerine düğme kullanılıyor?",
+    question: "Bayi siparişi düğmeyle mi, yazarak mı verir?",
     paragraphs: [
-      "Serbest yazılan bir siparişte en sık hata okuma hatasıdır: “3 kl ayç yağ” hangi ayçiçek yağı, “makarna” hangi makarna? Bu belirsizliği bir insan da, bir yazılım da tahminle çözmeye çalışır ve tahmin bazen yanlış çıkar. Düğmeli siparişte bu soru hiç doğmaz, çünkü bayi ürünü sizin listenizden seçer.",
-      "Ürünün ilk sürümü, bayilerin WhatsApp'tan serbest yazdığı siparişi yapay zekâyla okuyordu. Telegram sürümünde bu adımı kaldırdık. Ürün ve miktar baştan belli olduğu için siparişte yapay zekânın karar vereceği bir yer kalmadı; fiyat, stok, özet ve onay sizin verinize bağlı kurallarla yapılır.",
-      "Bayi yine de bota bir şey yazarsa yazı işleme alınmaz; bot menüyü yeniden gösterir. Ekranın altında her zaman duran “Menü” düğmesi, bayiyi hangi adımda olursa olsun ana menüye getirir. Gezinme ekranları yeni mesaj olarak birikmez, aynı mesajın yerine gelir; sohbet kalabalıklaşmaz.",
+      "İkisi de olur; bayi hangisi kolayına geliyorsa onu kullanır. Serbest yazılan bir siparişte en sık hata okuma hatasıdır: “3 kl ayç yağ” hangi ayçiçek yağı, “makarna” hangi makarna? Düğmeli siparişte bu soru hiç doğmaz, çünkü bayi ürünü sizin listenizden seçer. Yazılı siparişte ise bot belirsiz kalemi bayiye sorar.",
+      "Bot yazım hatalarını, Türkçe karaktersiz yazımı ve “kl” gibi kısaltmaları tanır. Bayi sepetini de yazarak düzeltebilir: “yağı çıkar” ya da “yağı 5 koli yap” yazması yeterlidir. Yazılan mesajı anlamak için yapay zekâ kullanılabilir; ürün, fiyat, stok ve onay ise her zaman sizin verinize bağlı kurallarla yapılır.",
+      "Yazılan sipariş de kendiliğinden kesinleşmez: bot önce fiyatlı özeti gösterir, sipariş ancak bayi onaylayınca kaydedilir. Ekranın altında her zaman duran “Menü” düğmesi, bayiyi hangi adımda olursa olsun ana menüye getirir. Gezinme ekranları yeni mesaj olarak birikmez, aynı mesajın yerine gelir; sohbet kalabalıklaşmaz.",
       "Düzenli aynı ürünleri alan bayiler için “Son siparişimi tekrarla” düğmesi vardır. Bayinin son siparişi sepete gelir, her kalemin yanında hangi siparişten geldiği yazar; bayi onaylamadan önce kalem çıkarıp ekleyebilir.",
     ],
   },
@@ -48,7 +48,7 @@ export const productBlocks: QuestionBlock[] = [
     id: "hata-onleme",
     question: "Yanlış miktar ve stok sorunu nasıl önlenir?",
     paragraphs: [
-      "Ürün düğmeyle seçildiği için yanlış ürün riski en baştan azalır. Geriye miktar ve stok kalır; sistem bunlar için dört kontrol yapar.",
+      "Ürün her zaman sizin listenizden alındığı ve belirsiz kalem bayiye sorulduğu için yanlış ürün riski en baştan azalır. Geriye miktar ve stok kalır; sistem bunlar için dört kontrol yapar.",
     ],
     list: [
       "Olağan dışı miktar: Bayi bir üründe daha önce aldığı en büyük miktarın 3 katından fazlasını (ve en az 5 adet fazlasını) seçerse, özetten önce sorulur: “Su 0,5 L için 200 koli seçtiniz, daha önce en fazla 20 koli alındı. Doğru mu?” Bayi düğmeyle teyit eder, miktarı değiştirir ya da kalemi çıkarır. Bayinin o üründe geçmişi yoksa bütün bayilerin geçmişi ölçü alınır.",
@@ -83,7 +83,7 @@ export const productBlocks: QuestionBlock[] = [
     id: "sinirlar",
     question: "Tezgah Yazılı Sipariş neleri yapmaz?",
     paragraphs: [
-      "Sistem serbest yazılmış, sesli ya da fotoğraflı siparişi okumaz; bayi siparişi düğmelerle verir. Fiyat pazarlığı yapmaz, teslim saati ya da indirim sözü vermez, stoğu eksiye düşürmez.",
+      "Bot sesli mesajı ve fotoğraflı siparişi okumaz; bayi siparişi düğmelerle ya da yazarak verir. Fiyat pazarlığı yapmaz, teslim saati ya da indirim sözü vermez, stoğu eksiye düşürmez.",
       "Stok takibi, ürüne stok miktarı girdiğinizde çalışır. Onaylanan sipariş stoktan düşer, iptal edilen siparişin stoğu geri eklenir. Stoğunu boş bıraktığınız ürünlerde stok takibi yapılmaz.",
       "Bayilerinizin telefonunda Telegram olmalıdır. Uygulama ücretsizdir, ama bayilerinizin bir kez kurması ve botu açması gerekir. Bot bayiyi, Telegram hesabının kayıtlı olduğu telefon numarasıyla tanır; bayi listenizdeki numara bu numarayla aynı olmalıdır.",
       "Bu sınırları baştan yazmamızın sebebi basit: bir sipariş sisteminde en pahalı hata, sistemin yapmadığı bir işi yaptığını sanmaktır.",

@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const PATH = "/tezgah-yazili-siparis";
 const DESCRIPTION =
-  "Bayileriniz Telegram'dan, yazı yazmadan düğmelerle sipariş verir. Stok ve iskonto hesaplanır, onaylanan sipariş numaralı kaydedilir ve size bildirilir.";
+  "Bayileriniz Telegram'dan düğmelerle ya da yazarak sipariş verir. Stok ve iskonto hesaplanır, onaylanan sipariş numaralı kaydedilir ve size bildirilir.";
 
 export const metadata = pageMetadata({
   title: "Toptancı Telegram Sipariş Botu: Tezgah Yazılı Sipariş",
@@ -66,8 +66,13 @@ export default function OrderAssistantPage() {
       <PageHead
         crumbs={[{ name: "Tezgah Yazılı Sipariş", path: PATH }]}
         title="Tezgah Yazılı Sipariş"
-        lead="Bayileriniz siparişi işletmenizin kendi Telegram botundan, yazı yazmadan düğmelerle verir: önce grup, sonra ürün ve miktar. Stok ve iskonto hesaplanır; bayi onayladığında sipariş numaralı olarak panelinize düşer, size düğmeli bildirim gelir."
+        lead="Bayileriniz siparişi işletmenizin kendi Telegram botundan verir: ürünü ve miktarı düğmelerle seçer ya da siparişini yazar. Stok ve iskonto hesaplanır; bayi onayladığında sipariş numaralı olarak panelinize düşer, size düğmeli bildirim gelir."
       >
+        <p className="mt-6">
+          <a href="https://tezgah.orkeflow.com/" className="btn btn-ghost">
+            Tezgah&apos;ın kendi sayfasını açın
+          </a>
+        </p>
         <QuestionIndex blocks={productBlocks} />
       </PageHead>
 
@@ -80,7 +85,8 @@ export default function OrderAssistantPage() {
             </h2>
             <p className="measure mt-6 text-mute">
               Bayinin Telegram&apos;da düğmelerle sipariş vermesi, size gelen bildirim ve gün sonu raporu. Sesli
-              anlatım, yazılar videonun içinde.
+              anlatım, yazılar videonun içinde. Video düğmeli siparişi gösterir; bayi isterse siparişini yazarak da
+              verebilir.
             </p>
             <details className="mt-6 border-t border-rule pt-4">
               <summary className="cursor-pointer font-medium text-ink">Videonun metni</summary>
@@ -128,7 +134,7 @@ export default function OrderAssistantPage() {
       <CtaBand
         source="siparis-asistani"
         service="siparis-asistani"
-        title="Bayileriniz yazmadan sipariş versin, siz tek düğmeyle onaylayın."
+        title="Bayileriniz Telegram'dan sipariş versin, siz tek düğmeyle onaylayın."
         text="Formda Tezgah Yazılı Sipariş seçili gelir. Sistemin sizin işinize uyup uymadığını ilk görüşmede birlikte görelim."
         secondary={{ href: "/hizmetler/yapay-zeka-ajanlari", label: "Yapay zekâ ajanları" }}
       />
