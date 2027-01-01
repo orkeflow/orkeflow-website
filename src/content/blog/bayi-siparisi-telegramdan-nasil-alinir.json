@@ -1,14 +1,15 @@
 {
   "slug": "bayi-siparisi-telegramdan-nasil-alinir",
   "title": "Bayi siparişi Telegram'dan nasıl alınır?",
-  "summary": "Bayi, Telegram'da işletmenizin adını taşıyan botta ürün grubunu, ürünü ve miktarı düğmelerle seçer; siparişi onayladığında size anında bildirim gelir.",
+  "summary": "Bayi, Telegram'da işletmenizin adını taşıyan botta siparişini düğmelerle seçer ya da yazar; onayladığında size anında bildirim gelir.",
   "topic": "toptanci-siparis",
   "author": "Orkeflow Ekibi",
   "publishedAt": "2026-12-08",
+  "updatedAt": "2027-01-01",
   "body": [
     {
       "type": "p",
-      "text": "Bayi siparişi, Telegram'da işletmenizin adını taşıyan bir botla alınır, yani bayi siparişini sohbet içinde adım adım yönlendiren bir hesap üzerinden verir. Bayi ürün grubunu, ürünü ve miktarı düğmelerle seçer, sepetini kontrol edip onaylar. Bot sipariş sisteminize bağlandığında, onaylanan sipariş numarasıyla kaydedilir ve size Telegram'dan anında bildirilir."
+      "text": "Bayi siparişi, Telegram'da işletmenizin adını taşıyan bir botla alınır, yani bayi siparişini sohbet içinde adım adım yönlendiren bir hesap üzerinden verir. Bayi ürün grubunu, ürünü ve miktarı düğmelerle seçer ya da siparişini yazar, sonra sepetini kontrol edip onaylar. Bot sipariş sisteminize bağlandığında, onaylanan sipariş numarasıyla kaydedilir ve size Telegram'dan anında bildirilir."
     },
     {
       "type": "h2",
@@ -34,7 +35,7 @@
     },
     {
       "type": "p",
-      "text": "Bayi önce ürün grubuna, sonra ürüne, ardından miktara dokunur. Orkeflow'un kurduğu akışta gruplar ve ürünler toptancının kendi listesinden gelir, bayi de hazır miktarlardan veya ekrandaki rakam tuşlarından seçim yapar. Telegram'ın bot özellikleri belgesinde anlatılan satır içi düğmeler sayesinde bayi, her seçimi sohbete ayrı bir mesaj olarak yazmadan ilerler."
+      "text": "Bayi düğmeleri kullanıyorsa önce ürün grubuna, sonra ürüne, ardından miktara dokunur. Orkeflow'un kurduğu akışta gruplar ve ürünler toptancının kendi listesinden gelir, bayi de hazır miktarlardan veya ekrandaki rakam tuşlarından seçim yapar. Telegram'ın bot özellikleri belgesinde anlatılan satır içi düğmeler sayesinde bayi, her seçimi sohbete ayrı bir mesaj olarak yazmadan ilerler. Tezgah Yazılı Sipariş'te bayi isterse siparişini “5 koli yağ, 2 çuval şeker” gibi yazarak da verebilir. Bot belirsiz kalan ürünü bayiye sorar ve siparişi kaydetmeden önce özeti gösterir."
     },
     {
       "type": "p",

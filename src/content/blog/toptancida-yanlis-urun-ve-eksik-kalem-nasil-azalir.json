@@ -5,6 +5,7 @@
   "topic": "toptanci-siparis",
   "author": "Orkeflow Ekibi",
   "publishedAt": "2026-12-01",
+  "updatedAt": "2027-01-01",
   "body": [
     {
       "type": "p",
@@ -106,7 +107,7 @@
     },
     {
       "type": "p",
-      "text": "Başlangıç noktanızı, hatanın ilk oluştuğu aşamaya göre seçin: belirsiz ürün adı sipariş alırken, yanlış ürün ya da miktar ise depoda doğrulanmalıdır. Orkeflow’un Tezgah Yazılı Sipariş sisteminde bayi ürünü toptancının kendi listesinden, Telegram'daki düğmelerle seçer; belirsiz ürün adı baştan oluşmaz. Bu seçim, sipariş kaydındaki belirsizliği gidermeye yöneliktir; depoda doğru ürünün alındığını kontrol etmenin yerini tutmaz."
+      "text": "Başlangıç noktanızı, hatanın ilk oluştuğu aşamaya göre seçin: belirsiz ürün adı sipariş alırken, yanlış ürün ya da miktar ise depoda doğrulanmalıdır. Orkeflow’un Tezgah Yazılı Sipariş sisteminde bayi siparişini Telegram'da düğmelerle ya da yazarak verir. Düğmeyle seçtiğinde ürün toptancının kendi listesinden gelir, belirsiz ürün adı baştan oluşmaz. Yazdığında ise bot belirsiz kalan ürünü bayiye sorar. Bu adım, sipariş kaydındaki belirsizliği gidermeye yöneliktir; depoda doğru ürünün alındığını kontrol etmenin yerini tutmaz."
     },
     {
       "type": "p",
