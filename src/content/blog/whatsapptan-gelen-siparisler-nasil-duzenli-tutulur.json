@@ -127,11 +127,11 @@
     },
     {
       "type": "p",
-      "text": "Örneğin bayi «Geçen seferki yağdan gönderin» yazdığında asistan önceki siparişlere bakabilir. Mesajdaki ürün net değilse bayiye seçenek sorar. Bilgiler netleştiğinde sipariş özetini gönderir ve bayi «Onayla» düğmesine bastığında sipariş numaralı olarak kaydolur. Bayi sipariş vermek için zaten bildiği WhatsApp’ı her zamanki gibi kullanmaya devam eder."
+      "text": "Örneğin bayi Telegram botuna «Geçen seferki yağdan gönderin» yazdığında bot önceki siparişlere bakabilir. Mesajdaki ürün net değilse bayiye seçenek sorar. Bilgiler netleştiğinde sipariş özetini gönderir ve bayi «Onayla» düğmesine bastığında sipariş numaralı olarak kaydolur. WhatsApp’tan gelmeye devam eden siparişleri ise bu yazıda anlatılan şablon ve ortak kayıtla izlersiniz."
     },
     {
       "type": "p",
-      "text": "Sipariş akışının bir bölümünü otomatikleştirip bazı adımları ekip kontrolünde bırakabilirsiniz. Örneğin asistan, bayi alışılmışın çok üzerinde bir miktar yazarsa önce bayiden teyit ister. Personel siparişi inceleyebilir, düzeltebilir veya reddedebilir. Böylece hangi bilgilerin sistem tarafından işleneceğini ve hangi durumların ekip kontrolüne gideceğini ayrı ayrı belirleyebilirsiniz. Önce ürün adlarının ve ambalaj bilgilerinin ürün listenizde nasıl tutulduğunu gözden geçirin. Ekibiniz aynı ürünü farklı adlarla kaydediyorsa hangi adın kullanılacağını netleştirin."
+      "text": "Sipariş akışının bir bölümünü otomatikleştirip bazı adımları ekip kontrolünde bırakabilirsiniz. Örneğin bot, bayi alışılmışın çok üzerinde bir miktar yazarsa önce bayiden teyit ister. Personel siparişi inceleyebilir, düzeltebilir veya reddedebilir. Böylece hangi bilgilerin sistem tarafından işleneceğini ve hangi durumların ekip kontrolüne gideceğini ayrı ayrı belirleyebilirsiniz. Önce ürün adlarının ve ambalaj bilgilerinin ürün listenizde nasıl tutulduğunu gözden geçirin. Ekibiniz aynı ürünü farklı adlarla kaydediyorsa hangi adın kullanılacağını netleştirin."
     },
     {
       "type": "p",
